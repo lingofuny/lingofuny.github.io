@@ -1,0 +1,807 @@
+<div class="bg-white rounded-xl p-6 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="title-font text-2xl text-purple-600">🛒 Toko Avatar</h2>
+                    <button onclick="closeAvatarShop()" class="btn-danger px-4 py-2">✕</button>
+                </div>
+                
+                <div class="mb-6 p-4 bg-blue-50 rounded-lg">
+                    <p class="text-center font-bold text-blue-700">⭐ Skor Anda: <span id="avatarShopScore">0</span></p>
+                </div>
+                
+                <!-- Notification for default cat avatar -->
+                <div class="mb-6 p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-400">
+                    <p class="text-center font-bold text-yellow-700">🐱 Avatar kucing default sudah tersedia secara gratis! Beli avatar lain untuk menggantinya.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-6">
+                    <!-- Default Cat Avatar (Free) -->
+                    <div id="defaultCatAvatar" class="card-category bg-gradient-to-br from-gray-300 to-gray-500 p-4 rounded-lg text-center border-2 border-yellow-400">
+                        <div class="text-4xl mb-2">🐱</div>
+                        <h4 class="font-bold mb-2">Kucing Default</h4>
+                        <p class="text-sm mb-3">Gratis</p>
+                        <button onclick="selectAvatar('cat', '🐱')" class="btn-success w-full text-sm">Gunakan</button>
+                    </div>
+                    
+                    <!-- Superhero Avatars -->
+                    <div id="superhero1-card" class="card-category bg-gradient-to-br from-red-400 to-red-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">🦸</div>
+                        <h4 class="font-bold mb-2">Superhero</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('superhero1', 100, '🦸')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <div id="superhero2-card" class="card-category bg-gradient-to-br from-blue-400 to-blue-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">🦹</div>
+                        <h4 class="font-bold mb-2">Supervillain</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('superhero2', 100, '🦹')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <div id="superhero3-card" class="card-category bg-gradient-to-br from-yellow-400 to-yellow-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">🦸‍♀️</div>
+                        <h4 class="font-bold mb-2">Heroine</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('superhero3', 100, '🦸‍♀️')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <div id="superhero4-card" class="card-category bg-gradient-to-br from-green-400 to-green-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">🦹‍♀️</div>
+                        <h4 class="font-bold mb-2">Villainess</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('superhero4', 100, '🦹‍♀️')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <!-- Profession Avatars -->
+                    <div id="profesi1-card" class="card-category bg-gradient-to-br from-purple-400 to-purple-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">👨‍⚕️</div>
+                        <h4 class="font-bold mb-2">Dokter</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('profesi1', 100, '👨‍⚕️')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <div id="profesi2-card" class="card-category bg-gradient-to-br from-pink-400 to-pink-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">👩‍🏫</div>
+                        <h4 class="font-bold mb-2">Guru</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('profesi2', 100, '👩‍🏫')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <div id="profesi3-card" class="card-category bg-gradient-to-br from-indigo-400 to-indigo-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">👮</div>
+                        <h4 class="font-bold mb-2">Polisi</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('profesi3', 100, '👮')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <div id="profesi4-card" class="card-category bg-gradient-to-br from-teal-400 to-teal-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">👨‍🍳</div>
+                        <h4 class="font-bold mb-2">Koki</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('profesi4', 100, '👨‍🍳')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <!-- Animal Avatars -->
+                    <div id="animal1-card" class="card-category bg-gradient-to-br from-orange-400 to-orange-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">🦁</div>
+                        <h4 class="font-bold mb-2">Singa</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('animal1', 100, '🦁')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <div id="animal2-card" class="card-category bg-gradient-to-br from-cyan-400 to-cyan-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">🐘</div>
+                        <h4 class="font-bold mb-2">Gajah</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('animal2', 100, '🐘')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <div id="animal3-card" class="card-category bg-gradient-to-br from-lime-400 to-lime-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">🐧</div>
+                        <h4 class="font-bold mb-2">Pinguin</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('animal3', 100, '🐧')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                    
+                    <div id="animal4-card" class="card-category bg-gradient-to-br from-gray-400 to-gray-600 p-4 rounded-lg text-center">
+                        <div class="text-4xl mb-2">🦄</div>
+                        <h4 class="font-bold mb-2">Unicorn</h4>
+                        <p class="text-sm mb-3">100 ⭐</p>
+                        <button onclick="purchaseAvatar('animal4', 100, '🦄')" class="btn-success w-full text-sm">Beli</button>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button onclick="closeAvatarShop()" class="btn-secondary px-6 py-2">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game Data
+        // Level-specific game data
+        const levelGameData = {
+            1: {
+                hewan: ['🐔', '🐄', '🦆', '🐦', '🐟'],
+                alat_sekolah: ['✏️', '📚', '🖍️', '🎒', '✂️'],
+                transportasi: ['🚂', '✈️', '🚢', '🚗', '🚲'],
+                rumah: ['meja_img', 'kursi_img', '🛏️', '🚿', '🗑️'],
+                makanan: ['🍎', '🍔', '🍌', '🍟', '🍞']
+            },
+            2: {
+                ruangan: ['kamar_tidur_img', 'kamar_mandi_img', '🛋️', 'dapur_img', '🚗'],
+                keluarga: ['👩', '👨', '👦', '👴', '👵'],
+                kata_kerja: ['makan_img', 'minum_img', 'mandi_img', 'tidur_img', 'baca_buku_img', 'dapur_img', 'sikat_gigi_img'],
+                angka: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'],
+                warna: ['🔴', '🟡', '🟢', '🔵', '⚫', '⚪'],
+                profesi: ['👨‍⚕️', '👩‍🏫', '👮', '👨‍🍳', '👩‍🌾', '👨‍🔧'],
+                sayuran: ['🍎', '🍌', '🍊', '🍇', '🍓', '🍉']
+            }
+        };
+        
+        // Combined game data for backward compatibility
+        const gameData = {
+            hewan: ['🐔', '🐄', '🦆', '🐦', '🐟'],
+            alat_sekolah: ['✏️', '📚', '🖍️', '🎒', '✂️'],
+            transportasi: ['🚂', '✈️', '🚢', '🚗', '🚲'],
+            rumah: ['meja_img', 'kursi_img', '🛏️', '🚿', '🗑️'],
+            makanan: ['🍎', '🍔', '🍌', '🍟', '🍞'],
+            ruangan: ['kamar_tidur_img', 'kamar_mandi_img', '🛋️', 'dapur_img', '🚗'],
+            keluarga: ['👩', '👨', '👦', '👴', '👵'],
+            kata_kerja: ['makan_img', 'minum_img', 'mandi_img', 'tidur_img', 'baca_buku_img', 'dapur_img', 'sikat_gigi_img'],
+            angka: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'],
+            warna: ['🔴', '🟡', '🟢', '🔵', '⚫', '⚪'],
+            profesi: ['👨‍⚕️', '👩‍🏫', '👮', '👨‍🍳', '👩‍🌾', '👨‍🔧'],
+            sayuran: ['🍎', '🍌', '🍊', '🍇', '🍓', '🍉']
+        };
+
+        const itemNames = {
+            '🐔': 'Ayam', '🐄': 'Sapi', '🦆': 'Bebek', '🐦': 'Burung', '🐟': 'Ikan',
+            '✏️': 'Pensil', '📚': 'Buku', '🖍️': 'Crayon', '🎒': 'Tas', '✂️': 'Gunting',
+            '🚂': 'Kereta', '✈️': 'Pesawat', '🚢': 'Kapal', '🚲': 'Sepeda',
+            'meja_img': 'Meja', 'kursi_img': 'Kursi', '🛏️': 'Tempat tidur', '🚿': 'Wastafel', '🗑️': 'Tempat sampah',
+            '🍎': 'Apel', '🍔': 'Burger', '🍌': 'Pisang', '🍟': 'Kentang Goreng', '🍞': 'Roti',
+            '👩': 'Mama', '👨': 'Papa', '👦': 'Kakak', '👴': 'Kakek', '👵': 'Nenek',
+            'kamar_tidur_img': 'Kamar tidur', 'kamar_mandi_img': 'Kamar mandi', '🛋️': 'Ruang tamu', 'dapur_img': 'Dapur', '🚗': 'Garasi',
+            'makan_img': 'Makan', 'minum_img': 'Minum', 'mandi_img': 'Mandi', 'tidur_img': 'Tidur', 'baca_buku_img': 'Baca Buku', 'sikat_gigi_img': 'Sikat Gigi',
+            '1️⃣': 'Satu', '2️⃣': 'Dua', '3️⃣': 'Tiga', '4️⃣': 'Empat', '5️⃣': 'Lima', 
+            '6️⃣': 'Enam', '7️⃣': 'Tujuh', '8️⃣': 'Delapan', '9️⃣': 'Sembilan', '🔟': 'Sepuluh',
+            '🔴': 'Merah', '🟡': 'Kuning', '🟢': 'Hijau', '🔵': 'Biru', '⚫': 'Hitam', '⚪': 'Putih',
+            '👨‍⚕️': 'Dokter', '👩‍🏫': 'Guru', '👮': 'Polisi', '👨‍🍳': 'Koki', '👩‍🌾': 'Petani', '👨‍🔧': 'Montir',
+            '🍊': 'Jeruk', '🍇': 'Anggur', '🍓': 'Stroberi', '🍉': 'Semangka'
+        };
+
+        const categoryTitles = {
+            'hewan': '🐾 Hewan',
+            'alat_sekolah': '📝 Alat Sekolah',
+            'transportasi': '🚗 Transportasi',
+            'rumah': '🏠 Benda di Rumah',
+            'makanan': '🍎 Makanan',
+            'ruangan': '🏠 Ruangan di Rumah',
+            'keluarga': '👨‍👩‍👧‍👦 Orang Terdekat',
+            'kata_kerja': '🏃 Kata Kerja',
+            'angka': '🔢 Angka 1-10',
+            'warna': '🎨 Warna',
+            'profesi': '👨‍⚕️ Profesi',
+            'sayuran': '🥕 Sayuran'
+        };
+
+        const categoryColors = {
+            'hewan': 'from-green-200 to-green-300',
+            'alat_sekolah': 'from-blue-400 to-blue-600',
+            'transportasi': 'from-purple-400 to-purple-600',
+            'rumah': 'from-yellow-400 to-yellow-600',
+            'makanan': 'from-red-400 to-red-600',
+            'ruangan': 'from-orange-400 to-orange-600',
+            'keluarga': 'from-pink-400 to-pink-600',
+            'kata_kerja': 'from-indigo-400 to-indigo-600',
+            'angka': 'from-teal-400 to-teal-600',
+            'warna': 'from-gray-400 to-gray-600',
+            'profesi': 'from-cyan-400 to-cyan-600',
+            'sayuran': 'from-lime-400 to-lime-600'
+        };
+
+        // Game State
+        let currentLevel = 1;
+        let currentGameType = '';
+        let gameScore = 0;
+        let totalScore = 0; // Initialize to 0 instead of localStorage value for fresh start
+        let unlockedLevels = JSON.parse(localStorage.getItem('lingoFunLevels')) || [1];
+        let currentRound = 0;
+        let maxRounds = 6;
+        let currentItems = [];
+        let correctAnswers = 0;
+        
+        // Game Results Tracking
+        let gameResults = {
+            matching: [],
+            identification: [],
+            labeling: []
+        };
+        
+        // Current game session results
+        let currentSessionResults = {
+            matching: [],
+            identification: [],
+            labeling: []
+        };
+        
+        // Your Google Cloud Text-to-Speech API Key
+        const GOOGLE_TTS_API_KEY = 'AIzaSyB0rTblD3yveKIVEEaHMBtu7rGI3Af2ql8'; 
+
+        // Function to calculate current day based on date
+        function calculateCurrentDay() {
+            const userProfile = localStorage.getItem('userProfile');
+            if (!userProfile) return 1;
+            
+            const user = JSON.parse(userProfile);
+            const userProgress = localStorage.getItem(`userProgress_${user.profileKey}`);
+            
+            if (userProgress) {
+                const progress = JSON.parse(userProgress);
+                const lastLoginDate = progress.lastLoginDate;
+                const currentDay = progress.currentDay || 1;
+                
+                if (lastLoginDate) {
+                    // Calculate days since last login
+                    const lastDate = new Date(lastLoginDate);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0); // Reset time part for comparison
+                    lastDate.setHours(0, 0, 0, 0);
+                    
+                    const timeDiff = today.getTime() - lastDate.getTime();
+                    const dayDiff = Math.floor(timeDiff / (1000 * 3600 * 24));
+                    
+                    // If it's a new day, increment the day counter
+                    if (dayDiff > 0) {
+                        const newDay = currentDay + dayDiff;
+                        progress.currentDay = newDay;
+                        progress.lastLoginDate = today.toISOString();
+                        localStorage.setItem(`userProgress_${user.profileKey}`, JSON.stringify(progress));
+                        return newDay;
+                    }
+                    
+                    return currentDay;
+                } else {
+                    // First time setting lastLoginDate
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    progress.lastLoginDate = today.toISOString();
+                    localStorage.setItem(`userProgress_${user.profileKey}`, JSON.stringify(progress));
+                    return currentDay;
+                }
+            } else {
+                // No progress yet, initialize
+                const user = JSON.parse(userProfile);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const progress = {
+                    totalScore: 0,
+                    currentDay: 1,
+                    lastLoginDate: today.toISOString(),
+                    unlockedLevels: [1]
+                };
+                localStorage.setItem(`userProgress_${user.profileKey}`, JSON.stringify(progress));
+                return 1;
+            }
+        }
+
+        // Initialize game
+        function initGame() {
+            // Load user profile from localStorage
+            const userProfile = localStorage.getItem('userProfile');
+            
+            // If no user profile, redirect to login
+            if (!userProfile) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Parse user profile
+            const user = JSON.parse(userProfile);
+            
+            // Calculate current day based on date
+            const currentDay = calculateCurrentDay();
+            
+            // Load user progress
+            const userProgress = localStorage.getItem(`userProgress_${user.profileKey}`);
+            if (userProgress) {
+                const progress = JSON.parse(userProgress);
+                totalScore = progress.totalScore || 0;
+                unlockedLevels = progress.unlockedLevels || [1];
+                
+                // Update UI with loaded data
+                document.getElementById('totalScore').textContent = totalScore;
+                document.getElementById('currentLevel').textContent = currentDay;
+                
+                // Load user's selected avatar if exists
+                if (progress.currentAvatar) {
+                    updateMainCharacter(progress.currentAvatar.emoji);
+                }
+            } else {
+                // Initialize default values
+                totalScore = 0;
+                unlockedLevels = [1];
+                document.getElementById('totalScore').textContent = totalScore;
+                document.getElementById('currentLevel').textContent = currentDay;
+            }
+            
+            updateLevelButtons();
+            
+            // Load voices for Web Speech API
+            loadVoices();
+            
+            // Play welcome message when game loads
+            setTimeout(() => {
+                const welcomeText = `Halo ${user.namaLengkap} dari kelas ${user.kelas}! Hari ke-${currentDay}, skor kamu adalah ${totalScore}. Ayo belajar bersama! Semangat ya! Aku yakin kamu pasti bisa jadi juara belajar bahasa Indonesia!`;
+                speakText(welcomeText);
+            }, 1000);
+        }
+        
+        // Function to show feedback modal
+        function showFeedback(title, message) {
+            const modal = document.getElementById('feedbackModal');
+            const content = document.getElementById('feedbackContent');
+            
+            content.innerHTML = `
+                <h3 class="text-xl font-bold mb-4">${title}</h3>
+                <p class="text-gray-700">${message}</p>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeFeedback() {
+            document.getElementById('feedbackModal').classList.add('hidden');
+        }
+
+        // Function to load and initialize voices for Web Speech API
+        function loadVoices() {
+            // Function to set up voices once they're available
+            function setupVoices() {
+                const voices = speechSynthesis.getVoices();
+                console.log('Voices loaded:', voices.length);
+                // Log available Indonesian voices
+                const indonesianVoices = voices.filter(voice => 
+                    voice.lang.includes('id') || voice.name.includes('Indonesian') || voice.lang.includes('ID')
+                );
+                console.log('Indonesian voices available:', indonesianVoices);
+                
+                // If we have Indonesian voices, show a message
+                if (indonesianVoices.length > 0) {
+                    console.log('Indonesian voices found, TTS will use local voice');
+                } else {
+                    console.warn('No Indonesian voices found, TTS may use accented English');
+                }
+            }
+            
+            // Check if voices are already loaded
+            if (speechSynthesis.getVoices().length > 0) {
+                setupVoices();
+                return;
+            }
+            
+            // Wait for voices to be loaded
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = setupVoices;
+            }
+        }
+
+        function updateLevelButtons() {
+            const level2Btn = document.getElementById('level2Btn');
+            const level3Btn = document.getElementById('level3Btn');
+            
+            // Unlock levels based on completion, not day-based system
+            if (unlockedLevels.includes(2)) {
+                level2Btn.disabled = false;
+                // Change to unlocked style
+                level2Btn.classList.remove('locked');
+                level2Btn.classList.add('level-unlocked');
+                level2Btn.querySelector('span').textContent = 'Terbuka';
+                level2Btn.querySelector('span').className = 'bg-white text-green-500 px-2 py-1 rounded text-xs';
+                level2Btn.querySelector('.text-4xl').textContent = '⭐';
+                // Remove cursor-not-allowed class to enable normal cursor
+                level2Btn.classList.remove('cursor-not-allowed');
+                level2Btn.classList.add('cursor-pointer');
+            }
+            
+            if (unlockedLevels.includes(3)) {
+                level3Btn.disabled = false;
+                // Change to unlocked style
+                level3Btn.classList.remove('locked');
+                level3Btn.classList.add('level-unlocked');
+                level3Btn.querySelector('span').textContent = 'Terbuka';
+                level3Btn.querySelector('span').className = 'bg-white text-green-500 px-2 py-1 rounded text-xs';
+                level3Btn.querySelector('.text-4xl').textContent = '🏆';
+                // Remove cursor-not-allowed class to enable normal cursor
+                level3Btn.classList.remove('cursor-not-allowed');
+                level3Btn.classList.add('cursor-pointer');
+            }
+        }
+
+        function backToCategoryOverview() {
+            // Stop any ongoing speech
+            stopCurrentSpeech();
+            
+            document.getElementById('categoryDetail').classList.add('hidden');
+            document.getElementById('categoryOverview').classList.remove('hidden');
+            document.getElementById('playButtonContainer').classList.remove('hidden');
+            updateCharacterSpeech('Pilih kategori lain yang ingin kamu pelajari! Ayo terus belajar!');
+            // Speak the message
+            speakText('Pilih kategori lain yang ingin kamu pelajari! Ayo terus belajar!');
+        }
+
+        function selectLevel(level) {
+            // Stop any ongoing speech
+            stopCurrentSpeech();
+            
+            if (!unlockedLevels.includes(level)) return;
+            
+            currentLevel = level;
+            document.getElementById('currentLevel').textContent = level;
+            document.getElementById('levelSelection').classList.add('hidden');
+            document.getElementById('gameArea').classList.remove('hidden');
+            
+            // Give welcome message for level selection
+            const welcomeMessages = {
+                1: "Selamat datang di Level 1! Kamu akan belajar mengenal berbagai benda seperti hewan, alat sekolah, transportasi, benda di rumah, dan makanan. Ayo mulai bermain!",
+                2: "Selamat datang di Level 2! Kamu akan belajar tentang ruangan di rumah, orang terdekat, kata kerja, angka, warna, profesi, dan buah-buahan. Ayo lanjutkan permainan!",
+                3: "Selamat datang di Level 3! Kamu akan belajar membuat kalimat. Ayo tunjukkan kemampuanmu!"
+            };
+            
+            const welcomeMessage = welcomeMessages[level] || `Selamat datang di Level ${level}! Ayo mulai bermain!`;
+            updateCharacterSpeech(welcomeMessage);
+            
+            // Speak the welcome message
+            speakText(welcomeMessage);
+            
+            // For Level 2, only show "Identifikasi benda" and "Melabel Benda"
+            if (level === 2) {
+                // Show a custom game selection for Level 2 with only two options
+                showLevel2GameSelection();
+            } 
+            // For Level 3, only show "Melabel Benda"
+            else if (level === 3) {
+                // Show a custom game selection for Level 3 with only one option
+                showLevel3GameSelection();
+            } 
+            else {
+                // For other levels, show all game types
+                document.getElementById('gameTypeSelection').classList.remove('hidden');
+            }
+        }
+
+        function showLevel2GameSelection() {
+            // Hide the default game type selection
+            document.getElementById('gameTypeSelection').classList.add('hidden');
+            
+            // Create a custom game selection for Level 2
+            const gameArea = document.getElementById('gameArea');
+            
+            // Check if custom selection already exists and remove it
+            const existingCustomSelection = document.getElementById('level2GameSelection');
+            if (existingCustomSelection) {
+                existingCustomSelection.remove();
+            }
+            
+            // Create custom selection container
+            const customSelection = document.createElement('div');
+            customSelection.id = 'level2GameSelection';
+            customSelection.className = 'bg-white rounded-xl shadow-xl p-8 mb-6 game-container';
+            customSelection.innerHTML = `
+                <h2 class="title-font text-2xl text-center mb-6 text-purple-600">Pilih Jenis Permainan Level 2</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button class="card-game card-hover p-4 rounded-xl" onclick="startGame('identification')">
+                        <div class="text-3xl mb-2">👆</div>
+                        <h3 class="font-bold">Identifikasi Benda</h3>
+                    </button>
+                    <button class="card-game card-hover p-4 rounded-xl" onclick="startGame('labeling')">
+                        <div class="text-3xl mb-2">🗣️</div>
+                        <h3 class="font-bold">Melabel Benda</h3>
+                    </button>
+                </div>
+                <div class="text-center mt-6">
+                    <button onclick="backToLevelSelectionFromGame()" class="btn-secondary px-4 py-2">
+                        Kembali ke Pemilihan Level
+                    </button>
+                </div>
+            `;
+            
+            // Insert the custom selection before other game sections
+            gameArea.insertBefore(customSelection, gameArea.firstChild);
+        }
+
+        function showLevel3GameSelection() {
+            // Hide the default game type selection
+            document.getElementById('gameTypeSelection').classList.add('hidden');
+            
+            // Create a custom game selection for Level 3
+            const gameArea = document.getElementById('gameArea');
+            
+            // Check if custom selection already exists and remove it
+            const existingCustomSelection = document.getElementById('level3GameSelection');
+            if (existingCustomSelection) {
+                existingCustomSelection.remove();
+            }
+            
+            // Create custom selection container
+            const customSelection = document.createElement('div');
+            customSelection.id = 'level3GameSelection';
+            customSelection.className = 'bg-white rounded-xl shadow-xl p-8 mb-6 game-container';
+            customSelection.innerHTML = `
+                <h2 class="title-font text-2xl text-center mb-6 text-purple-600">Pilih Jenis Permainan Level 3</h2>
+                <div class="grid grid-cols-1 gap-4">
+                    <button class="card-game card-hover p-4 rounded-xl" onclick="startLevel3LabelingGame()">
+                        <div class="text-3xl mb-2">🗣️</div>
+                        <h3 class="font-bold">Menggabungkan Kosa Kata</h3>
+                    </button>
+                </div>
+                <div class="text-center mt-6">
+                    <button onclick="backToLevelSelectionFromGame()" class="btn-secondary px-4 py-2">
+                        Kembali ke Pemilihan Level
+                    </button>
+                </div>
+            `;
+            
+            // Insert the custom selection before other game sections
+            gameArea.insertBefore(customSelection, gameArea.firstChild);
+        }
+
+        function startLevel3LabelingGame() {
+            // Hide the Level 3 game selection
+            const level3Selection = document.getElementById('level3GameSelection');
+            if (level3Selection) {
+                level3Selection.classList.add('hidden');
+            }
+            
+            // Show the labeling game
+            document.getElementById('labelingGame').classList.remove('hidden');
+            
+            // Set the current game type
+            currentGameType = 'labeling';
+            currentRound = 0;
+            gameScore = 0;
+            correctAnswers = 0;
+            
+            // Reset current session results for this game type
+            currentSessionResults.labeling = [];
+            
+            // Give welcome message for the game
+            updateCharacterSpeech("Permainan Menggabungkan Kosa Kata! Lihat gambar dan Gabungkan Katanya!");
+            speakText("Permainan Menggabungkan Kosa Kata! Lihat gambar dan Gabungkan Katanya!");
+            
+            // Update the game title for Level 3
+            document.querySelector('#labelingGame h3').textContent = 'Menggabungkan Kosa Kata';
+            
+            // Start the labeling game
+            startLabelingGame();
+        }
+
+        function backToGameSelectionFromLevel3() {
+            // Hide the labeling game
+            document.getElementById('labelingGame').classList.add('hidden');
+            
+            // Show the Level 3 game selection
+            const level3Selection = document.getElementById('level3GameSelection');
+            if (level3Selection) {
+                level3Selection.classList.remove('hidden');
+            }
+            
+            // Reset current session results for this game type
+            currentSessionResults.labeling = [];
+        }
+
+        function backToLevelSelectionFromGame() {
+            // Remove custom Level 2 selection if it exists
+            const customSelection2 = document.getElementById('level2GameSelection');
+            if (customSelection2) {
+                customSelection2.remove();
+            }
+            
+            // Remove custom Level 3 selection if it exists
+            const customSelection3 = document.getElementById('level3GameSelection');
+            if (customSelection3) {
+                customSelection3.remove();
+            }
+            
+            // Hide all game sections
+            document.getElementById('gameTypeSelection').classList.add('hidden');
+            document.getElementById('matchingGame').classList.add('hidden');
+            document.getElementById('identificationGame').classList.add('hidden');
+            document.getElementById('labelingGame').classList.add('hidden');
+            
+            // Show level selection
+            document.getElementById('levelSelection').classList.remove('hidden');
+        }
+
+        function startGame(gameType) {
+            // Stop any ongoing speech
+            stopCurrentSpeech();
+            
+            currentGameType = gameType;
+            currentRound = 0;
+            gameScore = 0;
+            correctAnswers = 0;
+            
+            // Hide all game sections first
+            document.getElementById('gameTypeSelection').classList.add('hidden');
+            document.getElementById('matchingGame').classList.add('hidden');
+            document.getElementById('identificationGame').classList.add('hidden');
+            document.getElementById('labelingGame').classList.add('hidden');
+            
+            // Remove custom Level 2 selection if it exists
+            const customSelection = document.getElementById('level2GameSelection');
+            if (customSelection) {
+                customSelection.remove();
+            }
+            
+            // Give welcome message for each game type
+            const gameMessages = {
+                'matching': "Permainan mencocokkan gambar! Tarik gambar ke tempat yang sama!",
+                'identification': "Permainan identifikasi benda! Dengarkan baik-baik dan tunjuk gambar yang benar!",
+                'labeling': "Permainan melabel benda! Lihat gambar dan katakan apa itu!"
+            };
+            
+            const gameMessage = gameMessages[gameType] || "Ayo mulai bermain!";
+            updateCharacterSpeech(gameMessage);
+            
+            if (gameType === 'matching') {
+                document.getElementById('matchingGame').classList.remove('hidden');
+                // Speak the game introduction
+                speakText("Permainan mencocokkan gambar! Tarik gambar ke tempat yang sama!");
+                startMatchingGame();
+            } else if (gameType === 'identification') {
+                document.getElementById('identificationGame').classList.remove('hidden');
+                // Speak the game introduction
+                speakText("Permainan identifikasi benda! Dengarkan baik-baik dan tunjuk gambar yang benar!");
+                startIdentificationGame();
+            } else if (gameType === 'labeling') {
+                document.getElementById('labelingGame').classList.remove('hidden');
+                // Speak the game introduction
+                speakText("Permainan melabel benda! Lihat gambar dan katakan apa itu!");
+                startLabelingGame();
+            }
+        }
+
+        function goToLevelSelection() {
+            // Stop any ongoing speech
+            stopCurrentSpeech();
+            
+            document.getElementById('vocabularySection').classList.add('hidden');
+            document.getElementById('levelSelection').classList.remove('hidden');
+            updateCharacterSpeech('Bagus! Sekarang kamu sudah mengenal kosa kata. Pilih level yang ingin kamu mainkan! Ayo tunjukkan kemampuanmu!');
+            // Speak the message
+            speakText('Bagus! Sekarang kamu sudah mengenal kosa kata. Pilih level yang ingin kamu mainkan! Ayo tunjukkan kemampuanmu!');
+        }
+
+        function backToVocabulary() {
+            // Stop any ongoing speech
+            stopCurrentSpeech();
+            
+            document.getElementById('levelSelection').classList.add('hidden');
+            document.getElementById('vocabularySection').classList.remove('hidden');
+            updateCharacterSpeech('Kembali ke pelajaran kosa kata. Ayo terus belajar dan raih skor tertinggi!');
+            // Speak the message
+            speakText('Kembali ke pelajaran kosa kata. Ayo terus belajar dan raih skor tertinggi!');
+        }
+
+        function backToLevelSelection() {
+            // Stop any ongoing speech
+            stopCurrentSpeech();
+            
+            // Remove results container if it exists
+            const resultsContainer = document.getElementById('gameResults');
+            if (resultsContainer) {
+                resultsContainer.remove();
+            }
+            
+            document.getElementById('gameArea').classList.add('hidden');
+            document.getElementById('levelSelection').classList.remove('hidden');
+            updateCharacterSpeech('Halo! Aku Lingo! Mari belajar bersama! Ayo terus semangat belajar!');
+            // Speak the message
+            speakText('Halo! Aku Lingo! Mari belajar bersama! Ayo terus semangat belajar!');
+            
+            // Reset current session results for next play
+            currentSessionResults = {
+                matching: [],
+                identification: [],
+                labeling: []
+            };
+        }
+
+        function startMatchingGame() {
+            currentRound++;
+            const roundSizes = [1, 2, 4, 6];
+            const currentSize = roundSizes[currentRound - 1];
+            
+            updateCharacterSpeech(`Putaran ${currentRound}: Cocokkan ${currentSize} gambar! Tarik gambar ke tempat yang sama! 🎯`);
+            
+            // Get random items from level-specific categories
+            let allItems = [];
+            if (levelGameData[currentLevel]) {
+                allItems = Object.values(levelGameData[currentLevel]).flat();
+            } else {
+                // Fallback to all categories if level not defined
+                allItems = Object.values(gameData).flat();
+            }
+            currentItems = shuffleArray(allItems).slice(0, currentSize);
+            
+            setupMatchingRound();
+        }
+
+        function setupMatchingRound() {
+            const dragContainer = document.getElementById('dragItems');
+            const dropContainer = document.getElementById('dropZones');
+            
+            dragContainer.innerHTML = '';
+            dropContainer.innerHTML = '';
+            
+            const shuffledItems = shuffleArray([...currentItems]);
+            
+            // Create drag items
+            shuffledItems.forEach((item, index) => {
+                const dragItem = document.createElement('div');
+                dragItem.className = 'drag-item bg-blue-100 p-4 rounded-lg text-center cursor-grab border-2 border-blue-300';
+                dragItem.draggable = true;
+                dragItem.dataset.item = item;
+                let dragItemContent = '';
+                if (item.endsWith('_img')) {
+                    // This is an image identifier, create image tag
+                    const imageUrls = {
+                        'sikat_gigi_img': 'https://iili.io/KAtlucu.png', // Brushing teeth
+                        'baca_buku_img': 'https://iili.io/KAtlA8b.png',   // Reading a book
+                        'dapur_img': 'https://iili.io/KAtlonS.png',       // Kitchen/cooking
+                        'tidur_img': 'https://iili.io/KAtlxM7.png',       // Sleeping
+                        'minum_img': 'https://iili.io/KAtl7Ax.png',       // Drinking
+                        'mandi_img': 'https://iili.io/KAtlatV.png',       // Bathing
+                        'makan_img': 'https://iili.io/KAtlloB.png',       // Eating
+                        'kompor_img': 'https://iili.io/K7m9LIp.png',      // Stove
+                        'kursi_img': 'https://iili.io/K7m9bEX.png',       // Chair
+                        'gelas_img': 'https://iili.io/K7m9SB1.png',       // Glass
+                        'piring_img': 'https://iili.io/K7m9QhN.png',      // Plate
+                        'meja_img': 'https://iili.io/K7m9vLP.png',        // Table
+                        'kipas_angin_img': 'https://iili.io/K7m9Pkv.png', // Fan
+                        'televisi_img': 'https://iili.io/K7m9UEF.png',    // Television
+                        'kamar_tidur_img': 'https://iili.io/K7mvsHb.png', // Bedroom
+                        'kamar_mandi_img': 'https://iili.io/K7mv4f9.png', // Bathroom
+                        'garasi_img': 'https://iili.io/K7mv6le.png',      // Garage
+                        'ruang_makan_img': 'https://iili.io/K7mvPUu.png'  // Dining room
+                    };
+                    dragItemContent = `<img src="${imageUrls[item]}" alt="${itemNames[item]}" class="w-12 h-12 mx-auto mb-2">`;
+                } else {
+                    // This is still an emoji
+                    dragItemContent = `<div class="text-4xl mb-2">${item}</div>`;
+                }
+                dragItem.innerHTML = `${dragItemContent}<p class="text-sm font-semibold">${itemNames[item]}</p>`;
+                
+                dragItem.addEventListener('dragstart', handleDragStart);
+                dragContainer.appendChild(dragItem);
+            });
+            
+            // Create drop zones with visual indicators
+            currentItems.forEach((item, index) => {
+                const dropZone = document.createElement('div');
+                dropZone.className = 'drop-zone bg-gray-100 p-4 rounded-lg text-center border-2 border-gray-300 flex flex-col items-center justify-center min-h-32';
+                dropZone.dataset.target = item; // Use 'target' to match handleDrop function
+                
+                // Add visual indicator for what should be dragged here
+                let dropZoneContent = '';
+                const itemName = itemNames[item] || item; // Fallback to item itself if name not found
+                
+                if (item && item.endsWith && item.endsWith('_img')) {
+                    // This is an image identifier, create image tag with placeholder styling
+                    const imageUrls = {
+                        'sikat_gigi_img': 'https://iili.io/KAtlucu.png',
+                        'baca_buku_img': 'https://iili.io/KAtlA8b.png',
+                        'dapur_img': 'https://iili.io/KAtlonS.png',
+                        'tidur_img': 'https://iili.io/KAtlxM7.png',
+                        'minum_img': 'https://iili.io/KAtl7Ax.png',
+                        'mandi_img': 'https://iili.io/KAtlatV.png',
+                        'makan_img': 'https://iili.io/KAtlloB.png',
+                        'kompor_img': 'https://iili.io/K7m9LIp.png',
+                        'kursi_img': 'https://iili.io/K7m9bEX.png',
+                        'gelas_img': 'https://iili.io/K7m9SB1.png',
+                        'piring_img': 'https://iili.io/K7m9QhN.png',
+                        'meja_img': 'https://iili.io/K7m9vLP.png',
+                        'kipas_angin_img': 'https://iili.io/K7m9Pkv.png',
+                        'televisi_img': 'https://i

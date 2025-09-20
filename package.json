@@ -1,0 +1,23 @@
+{
+  "name": "lingofun",
+  "version": "1.0.0",
+  "description": "LingoFun - Game Belajar Bahasa Indonesia",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "education",
+    "game",
+    "indonesian",
+    "language",
+    "learning"
+  ],
+  "author": "LingoFun Team",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}
