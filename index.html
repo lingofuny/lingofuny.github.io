@@ -1131,17 +1131,16 @@
                 hewan: ['🐔', '🐄', '🦆', '🐦', '🐟'],
                 alat_sekolah: ['✏️', '📚', '🖍️', '🎒', '✂️'],
                 transportasi: ['🚂', '✈️', '🚢', '🚗', '🚲'],
-                rumah: ['meja_img', 'kursi_img', '🛏️', '🚿', '🗑️'],
+                rumah: ['meja_img', 'kursi_img', '🛏️', 'televisi_img', '🗑️'],
                 makanan: ['🍎', '🍔', '🍌', '🍟', '🍞']
             },
             2: {
-                ruangan: ['kamar_tidur_img', 'kamar_mandi_img', '🛋️', 'dapur_img', 'garasi_img'],
                 keluarga: ['👩', '👨', '👦', '👴', '👵'],
                 kata_kerja: ['makan_img', 'minum_img', 'mandi_img', 'tidur_img', 'baca_buku_img', 'dapur_img', 'sikat_gigi_img'],
                 angka: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'],
                 warna: ['🔴', '🟡', '🟢', '🔵', '⚫', '⚪'],
                 profesi: ['👨‍⚕️', '👩‍🏫', '👮', '👨‍🍳', '👩‍🌾', '👨‍🔧'],
-                sayuran: ['🍎', '🍌', '🍊', '🍇', '🍓', '🍉']
+                sayuran: ['🥕', '🥬', '🌽', '🌶️', '🥦', '🧅'] // Changed to actual vegetables to ensure no overlap with Level 1
             },
             3: {
                 ruangan: ['kamar_tidur_img', 'kamar_mandi_img', '🛋️', 'dapur_img', 'garasi_img'],
@@ -1156,9 +1155,9 @@
         // Combined game data for backward compatibility
         const gameData = {
             hewan: ['🐔', '🐄', '🦆', '🐦', '🐟'],
-            alat_sekolah: ['✏️', '📚', '🖍️', '🎒', '✂️'],
+            alat_sekolah: ['✏️', '📚', ' crayon', '🎒', '✂️'],
             transportasi: ['🚂', '✈️', '🚢', '🚗', '🚲'],
-            rumah: ['meja_img', 'kursi_img', '🛏️', '🚿', '🗑️'],
+            rumah: ['meja_img', 'kursi_img', '🛏️', 'televisi_img', '🗑️'],
             makanan: ['🍎', '🍔', '🍌', '🍟', '🍞'],
             ruangan: ['kamar_tidur_img', 'kamar_mandi_img', '🛋️', 'dapur_img', 'garasi_img'],
             keluarga: ['👩', '👨', '👦', '👴', '👵'],
@@ -1173,16 +1172,16 @@
             '🐔': 'Ayam', '🐄': 'Sapi', '🦆': 'Bebek', '🐦': 'Burung', '🐟': 'Ikan',
             '✏️': 'Pensil', '📚': 'Buku', '🖍️': 'Crayon', '🎒': 'Tas', '✂️': 'Gunting',
             '🚂': 'Kereta', '✈️': 'Pesawat', '🚢': 'Kapal', '🚗': 'Mobil', '🚲': 'Sepeda',
-            'meja_img': 'Meja', 'kursi_img': 'Kursi', '🛏️': 'Tempat tidur', '🚿': 'Wastafel', '🗑️': 'Tempat sampah',
+            'meja_img': 'Meja', 'kursi_img': 'Kursi', '🛏️': 'Tempat tidur', 'televisi_img': 'Televisi', '🗑️': 'Tempat sampah',
             '🍎': 'Apel', '🍔': 'Burger', '🍌': 'Pisang', '🍟': 'Kentang Goreng', '🍞': 'Roti',
             '👩': 'Mama', '👨': 'Papa', '👦': 'Kakak', '👴': 'Kakek', '👵': 'Nenek',
-            'kamar_tidur_img': 'Kamar tidur', 'kamar_mandi_img': 'Kamar mandi', '🛋️': 'Ruang tamu', 'dapur_img': 'Dapur', 'garasi_img': 'Garasi',
-            'makan_img': 'Makan', 'minum_img': 'Minum', 'mandi_img': 'Mandi', 'tidur_img': 'Tidur', 'baca_buku_img': 'Baca Buku', 'sikat_gigi_img': 'Sikat Gigi',
+            'kamar_tidur_img': 'Kamar tidur', 'kamar_mandi_img': 'Kamar mandi', '🛋️': 'Ruang tamu', 'dapur_img': 'Memasak', 'garasi_img': 'Garasi',
+            'makan_img': 'Makan', 'minum_img': 'Minum', 'mandi_img': 'Mandi', 'tidur_img': 'Tidur', 'baca_buku_img': 'Baca Buku', 'sikat_gigi_img': 'Gosok Gigi',
             '1️⃣': 'Satu', '2️⃣': 'Dua', '3️⃣': 'Tiga', '4️⃣': 'Empat', '5️⃣': 'Lima', 
             '6️⃣': 'Enam', '7️⃣': 'Tujuh', '8️⃣': 'Delapan', '9️⃣': 'Sembilan', '🔟': 'Sepuluh',
             '🔴': 'Merah', '🟡': 'Kuning', '🟢': 'Hijau', '🔵': 'Biru', '⚫': 'Hitam', '⚪': 'Putih',
             '👨‍⚕️': 'Dokter', '👩‍🏫': 'Guru', '👮': 'Polisi', '👨‍🍳': 'Koki', '👩‍🌾': 'Petani', '👨‍🔧': 'Montir',
-            '🍊': 'Jeruk', '🍇': 'Anggur', '🍓': 'Stroberi', '🍉': 'Semangka'
+            '🥕': 'Wortel', '🥬': 'Selada', '🌽': 'Jagung', '🌶️': 'Cabai', '🥦': 'Brokoli', '🧅': 'Bawang'
         };
 
         const categoryTitles = {
@@ -1199,6 +1198,8 @@
             'profesi': '👨‍⚕️ Profesi',
             'sayuran': '🥕 Sayuran'
         };
+
+
 
         const categoryColors = {
             'hewan': 'from-green-200 to-green-300',
@@ -1552,19 +1553,33 @@
                         localStorage.setItem(`userProgress_${userProfile.profileKey}`, JSON.stringify(userProgress));
                     }
                     
-                    // Play TTS for all items
-                    playTTSForItem(item);
+                    // For kata_kerja category, add "Sedang" before item name in speech bubble
+                    if (category === 'kata_kerja') {
+                        const itemName = itemNames[item];
+                        updateCharacterSpeech(`Sedang ${itemName}`);
+                        // Play TTS for the modified text
+                        speakText(`Sedang ${itemName}`);
+                    } else {
+                        // Play TTS for all items
+                        playTTSForItem(item);
+                    }
                 };
                 
                 itemsContainer.appendChild(itemDiv);
             });
+            
+            // Give welcome message for category detail
+            updateCharacterSpeech(`Mari pelajari kategori ${categoryTitles[category]}! Klik setiap gambar untuk mendengar namanya!`);
+            // Speak the welcome message
+            speakText(`Mari pelajari kategori ${categoryTitles[category]}! Klik setiap gambar untuk mendengar namanya!`);
+        }
 
         // Helper function to get image URL
         function getImageUrl(item) {
             const imageUrls = {
                 'sikat_gigi_img': 'https://iili.io/KAtlucu.png', // Brushing teeth
                 'baca_buku_img': 'https://iili.io/KAtlA8b.png',   // Reading a book
-                'dapur_img': 'https://iili.io/KAtlonS.png',       // Kitchen/cooking
+                'dapur_img': 'https://iili.io/KYNerAv.png',       // Kitchen/cooking
                 'tidur_img': 'https://iili.io/KAtlxM7.png',       // Sleeping
                 'minum_img': 'https://iili.io/KAtl7Ax.png',       // Drinking
                 'mandi_img': 'https://iili.io/KAtlatV.png',       // Bathing
@@ -1587,7 +1602,6 @@
 
         function handleDragStart(e) {
             e.dataTransfer.setData('text/plain', e.target.dataset.item);
-        }
             
             // Give welcome message for category detail
             updateCharacterSpeech(`Mari pelajari kategori ${categoryTitles[category]}! Klik setiap gambar untuk mendengar namanya!`);
@@ -1636,7 +1650,7 @@
             // Give welcome message for level selection
             const welcomeMessages = {
                 1: "Selamat datang di Level 1! Kamu akan belajar mengenal berbagai benda seperti hewan, alat sekolah, transportasi, benda di rumah, dan makanan. Ayo mulai bermain!",
-                2: "Selamat datang di Level 2! Kamu akan belajar tentang ruangan di rumah, orang terdekat, kata kerja, angka, warna, profesi, dan buah-buahan. Ayo lanjutkan permainan!",
+                2: "Selamat datang di Level 2! Kamu akan belajar tentang orang terdekat, kata kerja, angka, warna, profesi, dan buah-buahan. Ayo lanjutkan permainan!",
                 3: "Selamat datang di Level 3! Kamu akan belajar membuat kalimat. Ayo tunjukkan kemampuanmu!"
             };
             
@@ -2029,7 +2043,7 @@
                     const imageUrls = {
                         'sikat_gigi_img': 'https://iili.io/KAtlucu.png', // Brushing teeth
                         'baca_buku_img': 'https://iili.io/KAtlA8b.png',   // Reading a book
-                        'dapur_img': 'https://iili.io/KAtlonS.png',       // Kitchen/cooking
+                        'dapur_img': 'https://iili.io/KYNerAv.png',       // Kitchen/cooking
                         'tidur_img': 'https://iili.io/KAtlxM7.png',       // Sleeping
                         'minum_img': 'https://iili.io/KAtl7Ax.png',       // Drinking
                         'mandi_img': 'https://iili.io/KAtlatV.png',       // Bathing
@@ -2071,7 +2085,7 @@
                     const imageUrls = {
                         'sikat_gigi_img': 'https://iili.io/KAtlucu.png',
                         'baca_buku_img': 'https://iili.io/KAtlA8b.png',
-                        'dapur_img': 'https://iili.io/KAtlonS.png',
+                        'dapur_img': 'https://iili.io/KYNerAv.png',
                         'tidur_img': 'https://iili.io/KAtlxM7.png',
                         'minum_img': 'https://iili.io/KAtl7Ax.png',
                         'mandi_img': 'https://iili.io/KAtlatV.png',
@@ -2161,7 +2175,7 @@
                     const imageUrls = {
                         'sikat_gigi_img': 'https://iili.io/KAtlucu.png', // Brushing teeth
                         'baca_buku_img': 'https://iili.io/KAtlA8b.png',   // Reading a book
-                        'dapur_img': 'https://iili.io/KAtlonS.png',       // Kitchen/cooking
+                        'dapur_img': 'https://iili.io/KYNerAv.png',       // Kitchen/cooking
                         'tidur_img': 'https://iili.io/KAtlxM7.png',       // Sleeping
                         'minum_img': 'https://iili.io/KAtl7Ax.png',       // Drinking
                         'mandi_img': 'https://iili.io/KAtlatV.png',       // Bathing
@@ -2364,7 +2378,7 @@
             const imageUrls = {
                 'sikat_gigi_img': 'https://iili.io/KAtlucu.png', // Brushing teeth
                 'baca_buku_img': 'https://iili.io/KAtlA8b.png',   // Reading a book
-                'dapur_img': 'https://iili.io/KAtlonS.png',       // Kitchen/cooking
+                'dapur_img': 'https://iili.io/KYNerAv.png',       // Kitchen/cooking
                 'tidur_img': 'https://iili.io/KAtlxM7.png',       // Sleeping
                 'minum_img': 'https://iili.io/KAtl7Ax.png',       // Drinking
                 'mandi_img': 'https://iili.io/KAtlatV.png',       // Bathing
@@ -2400,7 +2414,7 @@
                     const imageUrls = {
                         'sikat_gigi_img': 'https://iili.io/KAtlucu.png', // Brushing teeth
                         'baca_buku_img': 'https://iili.io/KAtlA8b.png',   // Reading a book
-                        'dapur_img': 'https://iili.io/KAtlonS.png',       // Kitchen/cooking
+                        'dapur_img': 'https://iili.io/KYNerAv.png',       // Kitchen/cooking
                         'tidur_img': 'https://iili.io/KAtlxM7.png',       // Sleeping
                         'minum_img': 'https://iili.io/KAtl7Ax.png',       // Drinking
                         'mandi_img': 'https://iili.io/KAtlatV.png',       // Bathing
@@ -2464,7 +2478,7 @@
                     const imageUrls = {
                         'sikat_gigi_img': 'https://iili.io/KAtlucu.png', // Brushing teeth
                         'baca_buku_img': 'https://iili.io/KAtlA8b.png',   // Reading a book
-                        'dapur_img': 'https://iili.io/KAtlonS.png',       // Kitchen/cooking
+                        'dapur_img': 'https://iili.io/KYNerAv.png',       // Kitchen/cooking
                         'tidur_img': 'https://iili.io/KAtlxM7.png',       // Sleeping
                         'minum_img': 'https://iili.io/KAtl7Ax.png',       // Drinking
                         'mandi_img': 'https://iili.io/KAtlatV.png',       // Bathing
@@ -2590,7 +2604,7 @@
                     const imageUrls = {
                         'sikat_gigi_img': 'https://iili.io/KAtlucu.png', // Brushing teeth
                         'baca_buku_img': 'https://iili.io/KAtlA8b.png',   // Reading a book
-                        'dapur_img': 'https://iili.io/KAtlonS.png',       // Kitchen/cooking
+                        'dapur_img': 'https://iili.io/KYNerAv.png',       // Kitchen/cooking
                         'tidur_img': 'https://iili.io/KAtlxM7.png',       // Sleeping
                         'minum_img': 'https://iili.io/KAtl7Ax.png',       // Drinking
                         'mandi_img': 'https://iili.io/KAtlatV.png',       // Bathing
@@ -2769,6 +2783,27 @@
                 allItems = Object.values(gameData).flat();
             }
             
+            // Helper function to get item category
+            function getItemCategory(item) {
+                // Check level-specific data first
+                if (levelGameData[currentLevel]) {
+                    for (const [category, items] of Object.entries(levelGameData[currentLevel])) {
+                        if (items.includes(item)) {
+                            return category;
+                        }
+                    }
+                }
+                
+                // Fallback to general game data
+                for (const [category, items] of Object.entries(gameData)) {
+                    if (items.includes(item)) {
+                        return category;
+                    }
+                }
+                
+                return null;
+            }
+            
             // For Level 3, we need specific combinations based on question number
             if (currentLevel === 3) {
                 // Define the category combinations for each question range
@@ -2857,8 +2892,23 @@
                 // Original single item logic for other levels
                 const currentItem = allItems[Math.floor(Math.random() * allItems.length)];
                 
-                // Speak the question "Apa ini?"
-                speakText("Apa ini?");
+                // For Level 2, change question based on item category
+                let questionText = "Apa ini?";
+                let spokenQuestion = "Apa ini?";
+                
+                if (currentLevel === 2) {
+                    const category = getItemCategory(currentItem);
+                    if (category === "ruangan") {
+                        questionText = "Di Mana?";
+                        spokenQuestion = "Di Mana?";
+                    } else if (category === "kata_kerja") {
+                        questionText = "Sedang Apa?";
+                        spokenQuestion = "Sedang Apa?";
+                    }
+                }
+                
+                // Speak the appropriate question
+                speakText(spokenQuestion);
                 
                 const imageContainer = document.getElementById('labelingImage');
                 imageContainer.innerHTML = `
@@ -2868,8 +2918,8 @@
                     </div>
                 `;
                 
-                // Update the speech bubble text for other levels (Level 1 and 2)
-                document.querySelector('#labelingGame .bubble p').innerHTML = '🔊 Apa ini?';
+                // Update the speech bubble text based on category for Level 2, otherwise default
+                document.querySelector('#labelingGame .bubble p').innerHTML = `🔊 ${questionText}`;
                 
                 // Store current item for recording result
                 imageContainer.dataset.currentItem = currentItem;
