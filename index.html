@@ -1480,45 +1480,7 @@
             speakText('Pilih kategori lain yang ingin kamu pelajari! Ayo terus belajar!');
         }
 
-        function selectLevel(level) {
-            // Stop any ongoing speech
-            stopCurrentSpeech();
-            
-            if (!unlockedLevels.includes(level)) return;
-            
-            currentLevel = level;
-            document.getElementById('currentLevel').textContent = level;
-            document.getElementById('levelSelection').classList.add('hidden');
-            document.getElementById('gameArea').classList.remove('hidden');
-            
-            // Give welcome message for level selection
-            const welcomeMessages = {
-                1: "Selamat datang di Level 1! Kamu akan belajar mengenal berbagai benda seperti hewan, alat sekolah, transportasi, benda di rumah, dan makanan. Ayo mulai bermain!",
-                2: "Selamat datang di Level 2! Kamu akan belajar tentang ruangan di rumah, orang terdekat, kata kerja, angka, warna, profesi, dan buah-buahan. Ayo lanjutkan permainan!",
-                3: "Selamat datang di Level 3! Kamu akan belajar membuat kalimat. Ayo tunjukkan kemampuanmu!"
-            };
-            
-            const welcomeMessage = welcomeMessages[level] || `Selamat datang di Level ${level}! Ayo mulai bermain!`;
-            updateCharacterSpeech(welcomeMessage);
-            
-            // Speak the welcome message
-            speakText(welcomeMessage);
-            
-            // For Level 2, only show "Identifikasi benda" and "Melabel Benda"
-            if (level === 2) {
-                // Show a custom game selection for Level 2 with only two options
-                showLevel2GameSelection();
-            } 
-            // For Level 3, only show "Melabel Benda"
-            else if (level === 3) {
-                // Show a custom game selection for Level 3 with only one option
-                showLevel3GameSelection();
-            } 
-            else {
-                // For other levels, show all game types
-                document.getElementById('gameTypeSelection').classList.remove('hidden');
-            }
-        }
+        // This function has been moved to line 1682 and should be removed to avoid duplication
 
         // Function to play TTS for any item
         function playTTSForItem(item) {
@@ -1668,6 +1630,8 @@
             speakText(`Mari pelajari kategori ${categoryTitles[category]}! Klik setiap gambar untuk mendengar namanya!`);
         }
 
+        // This function has been moved to line 1682 and should be removed to avoid duplication
+
         function backToCategoryOverview() {
             // Stop any ongoing speech
             stopCurrentSpeech();
@@ -1690,6 +1654,19 @@
             document.getElementById('currentLevel').textContent = level;
             document.getElementById('levelSelection').classList.add('hidden');
             document.getElementById('gameArea').classList.remove('hidden');
+            
+            // Reset game state for fresh start
+            currentRound = 0;
+            gameScore = 0;
+            correctAnswers = 0;
+            currentGameType = '';
+            
+            // Reset current session results for fresh start
+            currentSessionResults = {
+                matching: [],
+                identification: [],
+                labeling: []
+            };
             
             // Give welcome message for level selection
             const welcomeMessages = {
@@ -1724,6 +1701,11 @@
             // Hide the default game type selection
             document.getElementById('gameTypeSelection').classList.add('hidden');
             
+            // Hide all game sections to ensure clean state
+            document.getElementById('matchingGame').classList.add('hidden');
+            document.getElementById('identificationGame').classList.add('hidden');
+            document.getElementById('labelingGame').classList.add('hidden');
+            
             // Create a custom game selection for Level 2
             const gameArea = document.getElementById('gameArea');
             
@@ -1740,11 +1722,11 @@
             customSelection.innerHTML = `
                 <h2 class="title-font text-2xl text-center mb-6 text-purple-600">Pilih Jenis Permainan Level 2</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <button class="card-game card-hover p-4 rounded-xl" onclick="startGame('identification')">
+                    <button class="card-game card-hover p-4 rounded-xl" onclick="startFreshLevel2IdentificationGame()">
                         <div class="text-3xl mb-2">👆</div>
                         <h3 class="font-bold">Identifikasi Benda</h3>
                     </button>
-                    <button class="card-game card-hover p-4 rounded-xl" onclick="startGame('labeling')">
+                    <button class="card-game card-hover p-4 rounded-xl" onclick="startFreshLevel2LabelingGame()">
                         <div class="text-3xl mb-2">🗣️</div>
                         <h3 class="font-bold">Melabel Benda</h3>
                     </button>
@@ -1760,9 +1742,75 @@
             gameArea.insertBefore(customSelection, gameArea.firstChild);
         }
 
+        function startFreshLevel2IdentificationGame() {
+            // Hide the Level 2 game selection
+            const level2Selection = document.getElementById('level2GameSelection');
+            if (level2Selection) {
+                level2Selection.classList.add('hidden');
+            }
+            
+            // Show the identification game
+            document.getElementById('identificationGame').classList.remove('hidden');
+            
+            // Set the current game type
+            currentGameType = 'identification';
+            currentRound = 0;
+            gameScore = 0;
+            correctAnswers = 0;
+            
+            // Reset current session results for this game type
+            currentSessionResults.identification = [];
+            
+            // Give welcome message for the game
+            updateCharacterSpeech("Permainan Identifikasi Benda Level 2! Dengarkan baik-baik dan tunjuk gambar yang benar!");
+            speakText("Permainan Identifikasi Benda Level 2! Dengarkan baik-baik dan tunjuk gambar yang benar!");
+            
+            // Start the identification game with fresh state
+            startIdentificationGame();
+        }
+
+        function startFreshLevel2LabelingGame() {
+            // Hide the Level 2 game selection
+            const level2Selection = document.getElementById('level2GameSelection');
+            if (level2Selection) {
+                level2Selection.classList.add('hidden');
+            }
+            
+            // Show the labeling game
+            document.getElementById('labelingGame').classList.remove('hidden');
+            
+            // Set the current game type and mode
+            currentGameType = 'labeling';
+            currentGameMode = 'level2_labeling'; // Distinct mode for Level 2
+            currentRound = 0;
+            gameScore = 0;
+            correctAnswers = 0;
+            
+            // Reset current session results for this game type
+            currentSessionResults.labeling = [];
+            
+            // Give welcome message for the game
+            updateCharacterSpeech("Permainan Melabel Benda Level 2! Lihat gambar dan katakan apa itu!");
+            speakText("Permainan Melabel Benda Level 2! Lihat gambar dan katakan apa itu!");
+            
+            // Update the game title for Level 2 - should display "Apa Ini?" as per specification
+            document.querySelector('#labelingGame h3').textContent = 'Apa Ini?';
+            
+            // Update the speech bubble text for Level 2
+            document.querySelector('#labelingGame .bubble p').innerHTML = '🔊 Apa ini?';
+            
+            // Start the labeling game with fresh state
+            startLabelingGame();
+        }
+
         function showLevel3GameSelection() {
             // Hide the default game type selection
             document.getElementById('gameTypeSelection').classList.add('hidden');
+            
+            // Hide all game sections to ensure clean state
+            document.getElementById('matchingGame').classList.add('hidden');
+            document.getElementById('identificationGame').classList.add('hidden');
+            document.getElementById('labelingGame').classList.add('hidden');
             
             // Create a custom game selection for Level 3
             const gameArea = document.getElementById('gameArea');
@@ -1780,7 +1828,7 @@
             customSelection.innerHTML = `
                 <h2 class="title-font text-2xl text-center mb-6 text-purple-600">Pilih Jenis Permainan Level 3</h2>
                 <div class="grid grid-cols-1 gap-4">
-                    <button class="card-game card-hover p-4 rounded-xl" onclick="startLevel3LabelingGame()">
+                    <button class="card-game card-hover p-4 rounded-xl" onclick="startFreshLevel3LabelingGame()">
                         <div class="text-3xl mb-2">🗣️</div>
                         <h3 class="font-bold">Menggabungkan Kosa Kata</h3>
                     </button>
@@ -1796,7 +1844,7 @@
             gameArea.insertBefore(customSelection, gameArea.firstChild);
         }
 
-        function startLevel3LabelingGame() {
+        function startFreshLevel3LabelingGame() {
             // Hide the Level 3 game selection
             const level3Selection = document.getElementById('level3GameSelection');
             if (level3Selection) {
@@ -1822,7 +1870,7 @@
             // Update the game title for Level 3
             document.querySelector('#labelingGame h3').textContent = 'Menggabungkan Kosa Kata';
             
-            // Start the labeling game
+            // Start the labeling game with fresh state
             startLabelingGame();
         }
 
@@ -1883,6 +1931,19 @@
             if (customSelection) {
                 customSelection.remove();
             }
+            
+            // Remove custom Level 3 selection if it exists
+            const customSelection3 = document.getElementById('level3GameSelection');
+            if (customSelection3) {
+                customSelection3.remove();
+            }
+            
+            // Reset current session results for fresh start
+            currentSessionResults = {
+                matching: [],
+                identification: [],
+                labeling: []
+            };
             
             // Give welcome message for each game type
             const gameMessages = {
@@ -1960,7 +2021,8 @@
 
         function startMatchingGame() {
             currentRound++;
-            const roundSizes = [1, 2, 4, 6];
+            // For Level 2, use round sizes for 10 rounds (even though Level 2 doesn't use matching game)
+            const roundSizes = currentLevel === 2 ? [1, 1, 1, 1, 2, 2, 2, 2, 3, 3] : [1, 2, 4, 6];
             const currentSize = roundSizes[currentRound - 1];
             
             updateCharacterSpeech(`Putaran ${currentRound}: Cocokkan ${currentSize} gambar! Tarik gambar ke tempat yang sama! 🎯`);
@@ -2502,13 +2564,37 @@
 
         function startIdentificationGame() {
             currentRound++;
-            updateCharacterSpeech(`Mari bermain tebak gambar! Dengarkan baik-baik dan tunjuk gambar yang benar! 👆`);
+            
+            // For Level 2, use round sizes for 10 rounds
+            const roundSizes = currentLevel === 2 ? [1, 1, 1, 1, 2, 2, 2, 2, 3, 3] : [1, 2, 4, 6];
+            const currentSize = roundSizes[currentRound - 1];
+            
+            updateCharacterSpeech(`Putaran ${currentRound}: Identifikasi ${currentSize} gambar! Dengarkan baik-baik dan tunjuk gambar yang benar! 🎯`);
+            
+            // Get random items from level-specific categories
+            let allItems = [];
+            if (levelGameData[currentLevel]) {
+                allItems = Object.values(levelGameData[currentLevel]).flat();
+            } else {
+                // Fallback to all categories if level not defined
+                allItems = Object.values(gameData).flat();
+            }
+            currentItems = shuffleArray(allItems).slice(0, currentSize);
+            
             setupIdentificationRound();
         }
 
         function setupIdentificationRound() {
             // Stop any ongoing speech
             stopCurrentSpeech();
+            
+            // Re-enable all buttons in the identification game
+            const buttons = document.querySelectorAll('#identificationOptions button');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                // Remove any disabled styling that might have been applied
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            });
             
             // Get items from level-specific categories
             let allItems = [];
@@ -2610,7 +2696,9 @@
                 showFeedback(true, `Hebat! Kamu benar memilih ${itemNames[target]}! 🌟`);
                 
                 setTimeout(() => {
-                    if (currentRound < 10) {
+                    // Level 3 has 10 rounds, Level 2 has 10 rounds, Level 1 has 6 rounds
+                    const maxRounds = currentLevel === 3 ? 10 : (currentLevel === 2 ? 10 : 6);
+                    if (currentRound < maxRounds) {
                         document.getElementById('nextIdentificationBtn').classList.remove('hidden');
                     } else {
                         completeGame();
@@ -2628,6 +2716,8 @@
                 setTimeout(() => {
                     buttons.forEach(btn => {
                         btn.disabled = false;
+                        // Remove disabled styling
+                        btn.classList.remove('opacity-50', 'cursor-not-allowed');
                         // Reset button colors
                         if (btn !== clickedButton) {
                             btn.classList.remove('from-red-400', 'to-red-600', 'from-green-400', 'to-green-600');
@@ -2645,29 +2735,50 @@
             }
             
             document.getElementById('nextIdentificationBtn').classList.add('hidden');
+            // Re-enable all buttons in the identification game
+            const buttons = document.querySelectorAll('#identificationOptions button');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                // Remove any disabled styling that might have been applied
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            });
             startIdentificationGame();
         }
 
         function startLabelingGame() {
             currentRound++;
             
+            // For Level 2, use round sizes for 10 rounds
+            const roundSizes = currentLevel === 2 ? [1, 1, 1, 1, 2, 2, 2, 2, 3, 3] : [1, 2, 4, 6];
+            const currentSize = roundSizes[currentRound - 1];
+            
             // For Level 3, update the character speech and game title
             if (currentLevel === 3) {
-                updateCharacterSpeech(`Permainan Menggabungkan Kosa Kata! Lihat gambar dan Gabungkan Katanya! 🗣️`);
+                updateCharacterSpeech(`Putaran ${currentRound}: Gabungkan ${currentSize} kata! Lihat gambar dan Gabungkan Katanya! 🎯`);
                 // Update the game title for Level 3
                 document.querySelector('#labelingGame h3').textContent = 'Menggabungkan Kosa Kata';
             } 
             // For Level 2, update the game title to "Apa Ini?"
             else if (currentLevel === 2) {
-                updateCharacterSpeech(`Sekarang giliran kamu menjawab! Lihat gambar dan katakan apa itu! 🗣️`);
+                updateCharacterSpeech(`Putaran ${currentRound}: Jawab ${currentSize} gambar! Sekarang giliran kamu menjawab! 🎯`);
                 // Update the game title for Level 2
                 document.querySelector('#labelingGame h3').textContent = 'Apa Ini?';
             } 
             else {
-                updateCharacterSpeech(`Sekarang giliran kamu menjawab! Lihat gambar dan katakan apa itu! 🗣️`);
+                updateCharacterSpeech(`Putaran ${currentRound}: Label ${currentSize} gambar! Lihat gambar dan katakan apa itu! 🎯`);
                 // Update the game title for Level 1
                 document.querySelector('#labelingGame h3').textContent = 'Melabel Benda';
             }
+            
+            // Get random items from level-specific categories
+            let allItems = [];
+            if (levelGameData[currentLevel]) {
+                allItems = Object.values(levelGameData[currentLevel]).flat();
+            } else {
+                // Fallback to all categories if level not defined
+                allItems = Object.values(gameData).flat();
+            }
+            currentItems = shuffleArray(allItems).slice(0, currentSize);
             
             setupLabelingRound();
         }
@@ -2675,6 +2786,14 @@
         function setupLabelingRound() {
             // Stop any ongoing speech
             stopCurrentSpeech();
+            
+            // Re-enable the "Benar" and "Salah" buttons at the start of each round
+            const buttons = document.querySelectorAll('#labelingGame .space-x-4 button');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                // Remove any disabled styling that might have been applied
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            });
             
             // Get items from level-specific categories
             let allItems = [];
@@ -2833,7 +2952,11 @@
 
         function validateAnswer(isCorrect) {
             const buttons = document.querySelectorAll('#labelingGame .space-x-4 button');
-            buttons.forEach(btn => btn.disabled = true);
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                // Add disabled styling
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            });
             
             // Get current item(s) for recording result
             const currentItemElement = document.getElementById('labelingImage');
@@ -2907,31 +3030,78 @@
                     }
                 }
             } else {
-                // Original single item logic for other levels
-                const currentItem = currentItemElement.dataset.currentItem;
-                const correctAnswer = itemNames[currentItem];
-                
-                // Record the result
-                const result = {
-                    question: "Apa ini?",
-                    userAnswer: isCorrect ? correctAnswer : "Jawaban salah",
-                    correct: isCorrect,
-                    correctAnswer: correctAnswer,
-                    timestamp: new Date()
-                };
-                currentSessionResults.labeling.push(result);
-                
-                if (isCorrect) {
-                    gameScore += 20;
-                    document.getElementById('labelingScore').textContent = gameScore;
-                    showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
-                } else {
-                    showFeedback(false, `Tidak apa-apa! Jawabannya adalah "${itemNames[currentItem]}". Coba lagi! 💪`);
+                // Original single item logic for other levels (Level 1 and Level 2)
+                try {
+                    // Check if dataset exists and has the required properties
+                    if (currentItemElement.dataset.currentItem) {
+                        const currentItem = currentItemElement.dataset.currentItem;
+                        const correctAnswer = itemNames[currentItem];
+                        
+                        // Record the result
+                        const result = {
+                            question: "Apa ini?",
+                            userAnswer: isCorrect ? correctAnswer : "Jawaban salah",
+                            correct: isCorrect,
+                            correctAnswer: correctAnswer,
+                            timestamp: new Date()
+                        };
+                        currentSessionResults.labeling.push(result);
+                        
+                        if (isCorrect) {
+                            gameScore += 20;
+                            document.getElementById('labelingScore').textContent = gameScore;
+                            showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
+                        } else {
+                            showFeedback(false, `Tidak apa-apa! Jawabannya adalah "${itemNames[currentItem]}". Coba lagi! 💪`);
+                        }
+                    } else {
+                        // Fallback to default behavior if dataset is missing
+                        console.error("Level 1/2 dataset missing required properties");
+                        // Use a default message when dataset is missing
+                        const result = {
+                            question: "Apa ini?",
+                            userAnswer: isCorrect ? "Benar" : "Salah",
+                            correct: isCorrect,
+                            correctAnswer: "Tidak tersedia",
+                            timestamp: new Date()
+                        };
+                        currentSessionResults.labeling.push(result);
+                        
+                        if (isCorrect) {
+                            gameScore += 20;
+                            document.getElementById('labelingScore').textContent = gameScore;
+                            showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
+                        } else {
+                            showFeedback(false, `Tidak apa-apa! Coba lagi! 💪`);
+                        }
+                    }
+                } catch (error) {
+                    // Handle any other errors
+                    console.error("Error processing Level 1/2 answer:", error);
+                    // Use a default message when processing fails
+                    const result = {
+                        question: "Apa ini?",
+                        userAnswer: isCorrect ? "Benar" : "Salah",
+                        correct: isCorrect,
+                        correctAnswer: "Tidak tersedia",
+                        timestamp: new Date()
+                    };
+                    currentSessionResults.labeling.push(result);
+                    
+                    if (isCorrect) {
+                        gameScore += 20;
+                        document.getElementById('labelingScore').textContent = gameScore;
+                        showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
+                    } else {
+                        showFeedback(false, `Tidak apa-apa! Coba lagi! 💪`);
+                    }
                 }
             }
             
             setTimeout(() => {
-                if (currentRound < 10) {
+                // Level 3 has 10 rounds, Level 2 has 10 rounds, Level 1 has 6 rounds
+                const maxRounds = currentLevel === 3 ? 10 : (currentLevel === 2 ? 10 : 6);
+                if (currentRound < maxRounds) {
                     document.getElementById('nextLabelingBtn').classList.remove('hidden');
                 } else {
                     completeGame();
@@ -2964,7 +3134,11 @@
             
             document.getElementById('nextLabelingBtn').classList.add('hidden');
             const buttons = document.querySelectorAll('#labelingGame .space-x-4 button');
-            buttons.forEach(btn => btn.disabled = false);
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                // Remove any disabled styling that might have been applied
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            });
             startLabelingGame();
         }
 
@@ -3103,7 +3277,15 @@
                 showFeedback(true, `🎊 ${currentGameType === 'matching' ? 'Mencocokkan Gambar' : 'Identifikasi Benda'} selesai! Skor: ${gameScore}. Lanjut ke ${nextGameName}!`);
                 
                 setTimeout(() => {
-                    startGame(nextGame);
+                    // For fresh start system, we don't automatically continue to next game
+                    // Instead, we show the game selection screen again
+                    if (currentLevel === 2) {
+                        showLevel2GameSelection();
+                    } else if (currentLevel === 3) {
+                        showLevel3GameSelection();
+                    } else {
+                        document.getElementById('gameTypeSelection').classList.remove('hidden');
+                    }
                 }, 3000);
             }
         }
@@ -3120,11 +3302,19 @@
             // Reset current session results for this game type
             currentSessionResults.labeling = [];
             
+            // Reset game state for fresh start
+            currentRound = 0;
+            gameScore = 0;
+            correctAnswers = 0;
+            
             // For Level 3, show the custom game selection instead of the default one
             if (currentLevel === 3) {
                 const level3Selection = document.getElementById('level3GameSelection');
                 if (level3Selection) {
                     level3Selection.classList.remove('hidden');
+                } else {
+                    // If the selection screen doesn't exist, create it
+                    showLevel3GameSelection();
                 }
             } 
             // For Level 2, show the custom game selection instead of the default one
@@ -3154,6 +3344,11 @@
             } else if (currentGameType === 'labeling') {
                 currentSessionResults.labeling = [];
             }
+            
+            // Reset game state for fresh start
+            currentRound = 0;
+            gameScore = 0;
+            correctAnswers = 0;
             
             // For Level 2, show the custom game selection instead of the default one
             if (currentLevel === 2) {
@@ -3192,6 +3387,12 @@
                 identification: [],
                 labeling: []
             };
+            
+            // Reset game state for fresh start
+            currentRound = 0;
+            gameScore = 0;
+            correctAnswers = 0;
+            currentGameType = '';
         }
 
         // Function to show feedback modal (handles both string titles and boolean success indicators)
@@ -4875,8 +5076,11 @@
             const labelingStats = calculateStats(currentSessionResults.labeling);
             
             // Create results HTML
-            // For Level 3, only show the labeling game results
-            const showMatchingAndIdentification = currentLevel !== 3;
+            // For Level 1, show all 3 games (matching, identification, labeling)
+            // For Level 2, show identification and labeling games
+            // For Level 3, show only the labeling game results
+            const showMatchingAndIdentification = currentLevel === 1;
+            const showIdentification = currentLevel === 1 || currentLevel === 2;
             
             resultsContainer.innerHTML = `
                 <h2 class="title-font text-2xl text-center mb-6 text-purple-600">📊 Hasil Permainan Level ${currentLevel}</h2>
@@ -4904,7 +5108,9 @@
                         `).join('')}
                     </div>
                 </div>
+                ` : ''}
                 
+                ${showIdentification ? `
                 <!-- Identification Game Results -->
                 <div class="mb-6">
                     <h3 class="font-bold text-lg mb-3 text-purple-600">👆 Identifikasi Benda</h3>
@@ -4924,7 +5130,7 @@
                 
                 <!-- Labeling Game Results -->
                 <div class="mb-6">
-                    <h3 class="font-bold text-lg mb-3 text-pink-600">🗣️ Melabel Benda</h3>
+                    <h3 class="font-bold text-lg mb-3 text-pink-600">🗣️ ${currentLevel === 3 ? 'Menggabungkan Kosa Kata' : 'Melabel Benda'}</h3>
                     <div class="bg-green-50 p-3 rounded-lg mb-2">
                         <p>Benar: <span class="font-bold">${labelingStats.correct}</span> | Salah: <span class="font-bold">${labelingStats.incorrect}</span> | Total: <span class="font-bold">${labelingStats.total}</span></p>
                     </div>
