@@ -251,6 +251,65 @@
             100% { box-shadow: 0 0 5px #fff; }
         }
         
+        /* Blue padding elements with circular decorations */
+        .bg-blue-100 {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bg-blue-100::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.2);
+            z-index: 0;
+        }
+        
+        .bg-blue-100::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: -8px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.2);
+            z-index: 0;
+        }
+        
+        .bg-blue-50 {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bg-blue-50::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.15);
+            z-index: 0;
+        }
+        
+        .bg-blue-50::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: -12px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.15);
+            z-index: 0;
+        }
+        
         .card-hover {
             transition: all 0.3s ease;
             transform: translateY(0);
