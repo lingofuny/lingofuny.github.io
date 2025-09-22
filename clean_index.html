@@ -238,7 +238,7 @@
             background: linear-gradient(45deg, #E91E63, #F44336);
         }
         
-        /* Card enhancements */
+        /* Card enhancements with circular decorations */
         .card-category {
             border-radius: 20px;
             overflow: hidden;
@@ -247,6 +247,32 @@
             position: relative;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
+            padding: 20px;
+        }
+        
+        /* Circular decorations for card-category */
+        .card-category::before {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, gold, orange);
+            top: -20px;
+            right: -20px;
+            z-index: 0;
+        }
+        
+        .card-category::after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, red, darkred);
+            bottom: -15px;
+            left: -15px;
+            z-index: 0;
         }
         
         .card-category:hover {
@@ -285,6 +311,8 @@
         
         .card-category h4 {
             text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
         }
         
         .card-level {
@@ -295,6 +323,32 @@
             position: relative;
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
+            padding: 20px;
+        }
+        
+        /* Circular decorations for card-level */
+        .card-level::before {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle, turquoise, teal);
+            top: -15px;
+            left: -15px;
+            z-index: 0;
+        }
+        
+        .card-level::after {
+            content: "";
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, purple, indigo);
+            bottom: -25px;
+            right: -25px;
+            z-index: 0;
         }
         
         .card-level:hover {
@@ -315,6 +369,32 @@
             position: relative;
             background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
             color: white;
+            padding: 20px;
+        }
+        
+        /* Circular decorations for card-game */
+        .card-game::before {
+            content: "";
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: radial-gradient(circle, pink, hotpink);
+            top: -15px;
+            left: -15px;
+            z-index: 0;
+        }
+        
+        .card-game::after {
+            content: "";
+            position: absolute;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: radial-gradient(circle, orange, orangered);
+            bottom: -20px;
+            right: -20px;
+            z-index: 0;
         }
         
         .card-game:hover {

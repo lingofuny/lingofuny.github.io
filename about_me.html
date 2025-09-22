@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - LingoFun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap');
+        
+        .game-font {
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .rainbow-bg {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #c2e9fb, #a1c4fd);
+            background-size: 400% 400%;
+            animation: rainbow 10s ease infinite;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen game-font bg-gray-50">
+    <!-- Header -->
+    <div class="bg-white shadow-lg p-4 rainbow-bg">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <h1 class="title-font text-2xl sm:text-3xl text-purple-600">🎮 LingoFun</h1>
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="btn-warning flex items-center space-x-2 px-4 py-2 text-sm sm:text-base bg-yellow-500 hover:bg-yellow-600 text-white rounded-full transition">
+                    <span>←</span>
+                    <span>Kembali ke Game</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto p-6">
+        <div class="bg-white rounded-xl shadow-xl p-8 mb-6">
+            <h2 class="title-font text-3xl text-center mb-8 text-purple-600">About Me</h2>
+            
+            <div class="flex flex-col md:flex-row items-center gap-8 mb-8">
+                <div class="bg-gray-200 border-2 border-dashed rounded-xl w-48 h-48 flex items-center justify-center text-gray-500">
+                    Foto Profil
+                </div>
+                <div class="text-center md:text-left">
+                    <h3 class="text-2xl font-bold text-purple-700 mb-2">Atik Nilangsari</h3>
+                    <p class="text-gray-600 mb-4">Pengembang Perangkat Lunak & Edukator</p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Web Development</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Edukasi Anak</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">UI/UX Design</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-blue-50 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-3 text-blue-700">👋 Perkenalan</h3>
+                    <p class="text-gray-700">
+                        Halo! Saya Atik Nilangsari, seorang pengembang perangkat lunak yang berfokus pada pembuatan 
+                        aplikasi edukasi untuk anak-anak. Saya memiliki passion dalam menggabungkan teknologi dengan 
+                        pendidikan untuk menciptakan pengalaman belajar yang menyenangkan dan efektif.
+                    </p>
+                </div>
+                
+                <div class="bg-green-50 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-3 text-green-700">🎓 Latar Belakang</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>Lulusan S1 Teknik Informatika</li>
+                        <li>Spesialisasi dalam pengembangan aplikasi web</li>
+                        <li>Pengalaman 5+ tahun dalam pengembangan perangkat lunak</li>
+                        <li>Fokus pada edukasi teknologi untuk anak-anak</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-purple-50 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-3 text-purple-700">💼 Pengalaman</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>Pengembang utama LingoFun - Aplikasi Pembelajaran Bahasa Indonesia</li>
+                        <li>Kontributor dalam beberapa proyek open-source edukasi</li>
+                        <li>Pembicara dalam konferensi teknologi edukasi</li>
+                        <li>Pengajar part-time dalam kursus pemrograman untuk anak-anak</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-yellow-50 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-3 text-yellow-700">🎯 Visi</h3>
+                    <p class="text-gray-700">
+                        Saya percaya bahwa teknologi dapat menjadi alat yang kuat untuk mendemokratisasi pendidikan. 
+                        Tujuan saya adalah menciptakan aplikasi yang membuat pembelajaran menjadi menyenangkan dan 
+                        mudah diakses oleh semua anak, terlepas dari latar belakang mereka.
+                    </p>
+                </div>
+                
+                <div class="bg-red-50 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-3 text-red-700">📬 Kontak</h3>
+                    <ul class="list-none text-gray-700 space-y-2">
+                        <li><strong>Email:</strong> atik.nilangsari@example.com</li>
+                        <li><strong>LinkedIn:</strong> linkedin.com/in/atiknilangsari</li>
+                        <li><strong>GitHub:</strong> github.com/atiknilangsari</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-gray-500 text-xs py-4">
+        Aplikasi LingoFun V.01<br>
+        By Atik Nilangsari
+    </footer>
+</body>
+</html>

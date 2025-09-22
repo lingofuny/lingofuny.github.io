@@ -42,7 +42,7 @@
     margin-top: 10px;
   }
   
-  /* Animated background elements */
+  /* Animated background circles for login page */
   .animated-bg {
     position: fixed;
     top: 0;
@@ -53,91 +53,156 @@
     overflow: hidden;
   }
   
-  .bubble {
+  .circle {
     position: absolute;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
-    animation: float 15s infinite ease-in-out;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #c2e9fb, #a1c4fd);
+    opacity: 0.7;
+    animation: moveCircle linear infinite;
   }
   
-  @keyframes float {
+  @keyframes moveCircle {
     0% {
-      transform: translateY(0) translateX(0) rotate(0deg);
-      opacity: 1;
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(100px, 150px) rotate(90deg);
+    }
+    50% {
+      transform: translate(200px, 50px) rotate(180deg);
+    }
+    75% {
+      transform: translate(150px, 200px) rotate(270deg);
     }
     100% {
-      transform: translateY(-1000px) translateX(1000px) rotate(720deg);
-      opacity: 0;
+      transform: translate(0, 0) rotate(360deg);
     }
   }
   
-  /* Animated colorful circular decorations */
-  .blue-bg-decoration {
+  /* Circle decorations for form section with blue padding */
+  .form-section {
     position: relative;
     overflow: hidden;
   }
   
-  .blue-bg-decoration::before {
+  .form-section::before {
     content: "";
     position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(173, 216, 230, 0.8), rgba(135, 206, 235, 0.6));
+    top: -30px;
+    right: -30px;
+    z-index: 0;
+    box-shadow: 0 0 20px rgba(173, 216, 230, 0.7);
+  }
+  
+  .form-section::after {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(135, 206, 250, 0.8), rgba(30, 144, 255, 0.6));
+    bottom: -25px;
+    left: 30px;
+    z-index: 0;
+    box-shadow: 0 0 15px rgba(135, 206, 250, 0.7);
+  }
+  
+  .form-section .small-circle {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 191, 255, 0.8), rgba(0, 0, 255, 0.6));
+    z-index: 0;
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.7);
+  }
+  
+  .form-section .circle-1 {
+    top: 20px;
+    left: 20px;
+  }
+  
+  .form-section .circle-2 {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .form-content {
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Additional aesthetic circle decorations */
+  .logo-section {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .logo-circle {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+  }
+  
+  .logo-circle.large {
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.4), rgba(255, 165, 0, 0.2));
+    top: -40px;
+    right: -40px;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+  }
+  
+  .logo-circle.medium {
     width: 80px;
     height: 80px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #FF9AA2, #FFB7B2);
-    z-index: 0;
-    animation: floatDecoration 15s infinite linear;
+    background: radial-gradient(circle, rgba(50, 205, 50, 0.4), rgba(34, 139, 34, 0.2));
+    bottom: -30px;
+    left: 20px;
+    box-shadow: 0 0 20px rgba(50, 205, 50, 0.5);
   }
   
-  .blue-bg-decoration::after {
-    content: "";
-    position: absolute;
+  .logo-circle.small {
     width: 50px;
     height: 50px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #B5EAD7, #C7CEEA);
-    z-index: 0;
-    animation: floatDecoration 20s infinite linear reverse;
+    background: radial-gradient(circle, rgba(0, 191, 255, 0.4), rgba(30, 144, 255, 0.2));
+    top: 20px;
+    left: 20px;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
   }
   
-  @keyframes floatDecoration {
+  .logo-content {
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Floating animation for logo circles */
+  @keyframes float {
     0% {
-      transform: translate(0, 0);
-    }
-    25% {
-      transform: translate(10px, 10px);
+      transform: translateY(0) rotate(0deg);
     }
     50% {
-      transform: translate(0, 20px);
-    }
-    75% {
-      transform: translate(-10px, 10px);
+      transform: translateY(-10px) rotate(180deg);
     }
     100% {
-      transform: translate(0, 0);
+      transform: translateY(0) rotate(360deg);
     }
   }
   
-  /* Positioning for logo section */
-  .logo-section.blue-bg-decoration::before {
-    top: -20px;
-    right: -20px;
+  .logo-circle.large {
+    animation: float 8s ease-in-out infinite;
   }
   
-  .logo-section.blue-bg-decoration::after {
-    bottom: -15px;
-    left: -15px;
+  .logo-circle.medium {
+    animation: float 6s ease-in-out infinite;
   }
   
-  /* Positioning for form section */
-  .form-section.blue-bg-decoration::before {
-    top: -20px;
-    right: -20px;
-  }
-  
-  .form-section.blue-bg-decoration::after {
-    bottom: -15px;
-    left: -15px;
+  .logo-circle.small {
+    animation: float 4s ease-in-out infinite;
   }
 </style>
 </head>
@@ -148,47 +213,60 @@
 <div class="w-full max-w-4xl mx-auto">
 <div class="bg-blue-800 shadow-lg rounded-lg overflow-hidden">
 <div class="flex login-container flex-col md:flex-row">
-<div class="w-full md:w-1/2 p-6 sm:p-12 flex flex-col justify-center items-center bg-blue-800 logo-section blue-bg-decoration" style="background: linear-gradient(135deg, #3b5998 0%, #2b3d6f 100%);">
-<div class="text-center">
-<span class="material-icons text-yellow-400" style="font-size: 4rem;">android</span>
-<p class="text-white text-lg mt-4">Masukan Nama Lengkap Dan Kelas</p>
-</div>
+<div class="w-full md:w-1/2 p-6 sm:p-12 flex flex-col justify-center items-center bg-blue-800 logo-section" style="background: linear-gradient(135deg, #3b5998 0%, #2b3d6f 100%);">
+  <!-- Additional aesthetic circle decorations -->
+  <div class="logo-circle large"></div>
+  <div class="logo-circle medium"></div>
+  <div class="logo-circle small"></div>
+  
+  <div class="logo-content">
+    <div class="text-center">
+      <span class="material-icons text-yellow-400" style="font-size: 4rem;">android</span>
+      <p class="text-white text-lg mt-4">Masukan Nama Lengkap Dan Kelas</p>
+    </div>
+  </div>
 </div>
 <div class="w-full h-1 md:h-auto md:w-px bg-white/25 divider"></div>
-<div class="w-full md:w-1/2 p-6 sm:p-12 bg-blue-800 form-section blue-bg-decoration" style="background: linear-gradient(135deg, #3b5998 0%, #2b3d6f 100%);">
-<div class="text-center mb-8">
-<span class="material-icons text-yellow-400" style="font-size: 3rem;">school</span>
-<h2 class="text-white text-2xl font-bold mt-2">USER LOGIN</h2>
-</div>
-<form id="loginForm">
-<div class="mb-4 relative">
-<input id="namaLengkap" class="w-full px-4 py-3 rounded-md bg-white/90 text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="Nama Lengkap" type="text" required/>
-<span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">person</span>
-</div>
-<div class="mb-4 relative">
-<input id="kelas" class="w-full px-4 py-3 rounded-md bg-white/90 text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="Kelas" type="text" required/>
-<span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">class</span>
-</div>
-<div class="flex items-center justify-between mb-6">
-<label class="flex items-center text-white text-sm">
-<input class="form-checkbox h-4 w-4 text-yellow-400 bg-gray-700 border-gray-600 rounded focus:ring-yellow-500" type="checkbox"/>
-<span class="ml-2">Remember me</span>
-</label>
-</div>
-<button class="w-full bg-yellow-400 text-blue-900 font-bold py-3 px-4 rounded-md hover:bg-yellow-500 transition duration-300" type="submit">LOGIN</button>
-<div class="loading" id="loading">
-  <p class="text-white text-center mt-4">Memproses login...</p>
-</div>
-<div class="success-message" id="successMessage">
-  <p>Login berhasil! Mengarahkan ke aplikasi...</p>
-</div>
-<div class="error-message" id="errorMessage">
-  <p>Terjadi kesalahan. Silakan coba lagi.</p>
-</div>
-<div class="already-logged-in" id="alreadyLoggedIn">
-  <p>Anda sudah login! Mengarahkan ke aplikasi...</p>
-</div>
-</form>
+<div class="w-full md:w-1/2 p-6 sm:p-12 bg-blue-800 form-section" style="background: linear-gradient(135deg, #3b5998 0%, #2b3d6f 100%);">
+  <!-- Circle decorations -->
+  <div class="small-circle circle-1"></div>
+  <div class="small-circle circle-2"></div>
+  
+  <div class="form-content">
+    <div class="text-center mb-8">
+      <span class="material-icons text-yellow-400" style="font-size: 3rem;">school</span>
+      <h2 class="text-white text-2xl font-bold mt-2">USER LOGIN</h2>
+    </div>
+    <form id="loginForm">
+      <div class="mb-4 relative">
+        <input id="namaLengkap" class="w-full px-4 py-3 rounded-md bg-white/90 text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="Nama Lengkap" type="text" required/>
+        <span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">person</span>
+      </div>
+      <div class="mb-4 relative">
+        <input id="kelas" class="w-full px-4 py-3 rounded-md bg-white/90 text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="Kelas" type="text" required/>
+        <span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">class</span>
+      </div>
+      <div class="flex items-center justify-between mb-6">
+        <label class="flex items-center text-white text-sm">
+          <input class="form-checkbox h-4 w-4 text-yellow-400 bg-gray-700 border-gray-600 rounded focus:ring-yellow-500" type="checkbox"/>
+          <span class="ml-2">Remember me</span>
+        </label>
+      </div>
+      <button class="w-full bg-yellow-400 text-blue-900 font-bold py-3 px-4 rounded-md hover:bg-yellow-500 transition duration-300" type="submit">LOGIN</button>
+      <div class="loading" id="loading">
+        <p class="text-white text-center mt-4">Memproses login...</p>
+      </div>
+      <div class="success-message" id="successMessage">
+        <p>Login berhasil! Mengarahkan ke aplikasi...</p>
+      </div>
+      <div class="error-message" id="errorMessage">
+        <p>Terjadi kesalahan. Silakan coba lagi.</p>
+      </div>
+      <div class="already-logged-in" id="alreadyLoggedIn">
+        <p>Anda sudah login! Mengarahkan ke aplikasi...</p>
+      </div>
+    </form>
+  </div>
 </div>
 </div>
 </div>
@@ -199,37 +277,46 @@
 </div>
 
 <script>
-  // Function to create animated background elements
-  function createAnimatedBackground() {
-    const bg = document.getElementById('animatedBackground');
-    const colors = ['#FF9AA2', '#FFB7B2', '#FFDAC1', '#E2F0CB', '#B5EAD7', '#C7CEEA'];
+  // Function to create animated background circles
+  function createAnimatedCircles() {
+    const animatedBg = document.getElementById('animatedBackground');
+    const colors = [
+      'rgba(255, 154, 158, 0.7)', // pink
+      'rgba(250, 208, 196, 0.7)', // peach
+      'rgba(251, 194, 235, 0.7)', // light pink
+      'rgba(166, 193, 238, 0.7)', // light blue
+      'rgba(194, 233, 251, 0.7)', // sky blue
+      'rgba(161, 196, 253, 0.7)'  // lavender
+    ];
     
-    for (let i = 0; i < 20; i++) {
-      const bubble = document.createElement('div');
-      bubble.className = 'bubble';
+    for (let i = 0; i < 15; i++) {
+      const circle = document.createElement('div');
+      circle.classList.add('circle');
       
-      // Random size
-      const size = Math.random() * 80 + 20;
-      bubble.style.width = `${size}px`;
-      bubble.style.height = `${size}px`;
-      
-      // Random position
-      bubble.style.left = `${Math.random() * 100}%`;
-      bubble.style.top = `${Math.random() * 100}%`;
-      
-      // Random color
+      // Random properties
+      const size = Math.random() * 100 + 20;
       const color = colors[Math.floor(Math.random() * colors.length)];
-      bubble.style.backgroundColor = color;
-      bubble.style.boxShadow = `0 0 20px ${color}`;
+      const left = Math.random() * 100;
+      const top = Math.random() * 100;
+      const duration = Math.random() * 20 + 10;
       
-      // Random animation delay and duration
-      bubble.style.animationDelay = `${Math.random() * 5}s`;
-      bubble.style.animationDuration = `${15 + Math.random() * 10}s`;
+      circle.style.width = `${size}px`;
+      circle.style.height = `${size}px`;
+      circle.style.background = color;
+      circle.style.left = `${left}%`;
+      circle.style.top = `${top}%`;
+      circle.style.animationDuration = `${duration}s`;
+      circle.style.animationDirection = Math.random() > 0.5 ? 'normal' : 'reverse';
       
-      bg.appendChild(bubble);
+      animatedBg.appendChild(circle);
     }
   }
   
+  // Initialize animated background when page loads
+  document.addEventListener('DOMContentLoaded', function() {
+    createAnimatedCircles();
+  });
+
   // Function to speak text using Web Speech API with female Indonesian voice
   function speakText(text) {
     // Check if speech synthesis is supported
@@ -326,9 +413,6 @@
 
   // Check if user is already logged in
   document.addEventListener('DOMContentLoaded', function() {
-    // Create animated background
-    createAnimatedBackground();
-    
     const userProfile = localStorage.getItem('userProfile');
     if (userProfile) {
       // User is already logged in, redirect to main app
