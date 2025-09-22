@@ -9204,7 +9204,31 @@
         }
 
         function fallbackToWebSpeech(text) {
+            // Stop any ongoing speech first
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            
             const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set the language to Indonesian
+            utterance.lang = 'id-ID';
+            
+            // Try to find a female Indonesian voice
+            const voices = speechSynthesis.getVoices();
+            const femaleIndonesianVoice = voices.find(voice => 
+                (voice.lang.includes('id') || voice.name.includes('Indonesian')) && 
+                (voice.name.includes('Female') || voice.name.includes('Perempuan') || voice.gender === 'female')
+            );
+            
+            if (femaleIndonesianVoice) {
+                utterance.voice = femaleIndonesianVoice;
+            }
+            
+            // Set voice properties for a clearer female voice
+            utterance.rate = 0.9;  // Slightly slower for clarity
+            utterance.pitch = 1.2; // Higher pitch for a more female-sounding voice
+            
             speechSynthesis.speak(utterance);
         }
 
