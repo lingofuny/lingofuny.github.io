@@ -1,0 +1,49 @@
+warning: in the working copy of 'index_backup_fixed.html', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/index_backup_fixed.html b/index_backup_fixed.html[m
+[1mindex 998bc64..aa96669 100644[m
+[1m--- a/index_backup_fixed.html[m
+[1m+++ b/index_backup_fixed.html[m
+[36m@@ -2454,24 +2454,30 @@[m [mfunction startGame(gameType) {[m
+                 const selectedItems = [];[m
+                 [m
+                 // Special handling for specific questions[m
+[31m-                if (currentRound === 8) {[m
+[31m-                    // Question 8: Nenek Makan Pisang Dapur[m
+[31m-                    selectedItems.push({ item: '👵', category: 'keluarga' });[m
+[32m+[m[32m                if (currentRound === 7) {[m
+[32m+[m[32m                    // Question 7: Mama Makan Burger Ruang tamu[m
+[32m+[m[32m                    selectedItems.push({ item: '👩', category: 'keluarga' });[m
+                     selectedItems.push({ item: 'makan_img', category: 'kata_kerja' });[m
+[31m-                    selectedItems.push({ item: '🍌', category: 'makanan' });[m
+[31m-                    selectedItems.push({ item: 'dapur_img', category: 'ruangan' });[m
+[31m-                } else if (currentRound === 9) {[m
+[31m-                    // Question 9: Nenek Makan Kentang Goreng garasi[m
+[32m+[m[32m                    selectedItems.push({ item: '🍔', category: 'makanan' });[m
+[32m+[m[32m                    selectedItems.push({ item: '🛋️', category: 'ruangan' });[m
+[32m+[m[32m                } else if (currentRound === 8) {[m
+[32m+[m[32m                    // Question 8: Nenek Memasak Ayam Di Dapur[m
+                     selectedItems.push({ item: '👵', category: 'keluarga' });[m
+[31m-                    selectedItems.push({ item: 'makan_img', category: 'kata_kerja' });[m
+[31m-                    selectedItems.push({ item: '🍟', category: 'makanan' });[m
+[32m+[m[32m                    selectedItems.push({ item: 'dapur_img', category: 'kata_kerja' });[m
+[32m+[m[32m                    selectedItems.push({ item: '🐔', category: 'makanan' });[m
+                     selectedItems.push({ item: 'garasi_img', category: 'ruangan' });[m
+[31m-                } else if (currentRound === 10) {[m
+[31m-                    // Question 10: Mama Makan Burger Ruang tamu[m
+[31m-                    selectedItems.push({ item: '👩', category: 'keluarga' });[m
+[32m+[m[32m                } else if (currentRound === 9) {[m
+[32m+[m[32m                    // Question 9: Papa Makan Anggur Di Ruang Tamu[m
+[32m+[m[32m                    selectedItems.push({ item: '👨', category: 'keluarga' });[m
+                     selectedItems.push({ item: 'makan_img', category: 'kata_kerja' });[m
+[31m-                    selectedItems.push({ item: '🍔', category: 'makanan' });[m
+[32m+[m[32m                    selectedItems.push({ item: '🍇', category: 'makanan' });[m
+                     selectedItems.push({ item: '🛋️', category: 'ruangan' });[m
+[32m+[m[32m                } else if (currentRound === 10) {[m
+[32m+[m[32m                    // Question 10: Kakak Memasak Bebek Di Dapur[m
+[32m+[m[32m                    selectedItems.push({ item: '👦', category: 'keluarga' });[m
+[32m+[m[32m                    selectedItems.push({ item: 'dapur_img', category: 'kata_kerja' });[m
+[32m+[m[32m                    selectedItems.push({ item: '🦆', category: 'makanan' });[m
+[32m+[m[32m                    selectedItems.push({ item: 'garasi_img', category: 'ruangan' });[m
+                 } else {[m
+                     // Default behavior for other questions[m
+                     categoriesToUse.forEach(category => {[m

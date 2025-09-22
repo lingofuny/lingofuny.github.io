@@ -2436,17 +2436,14 @@ function startGame(gameType) {
                 // Define the category combinations for each question range
                 let categoriesToUse = [];
                 
-                if (currentRound <= 3) {
+                               if (currentRound <= 3) {
                     // Questions 1-3: 2 images (Keluarga + Kata Kerja)
                     categoriesToUse = ['keluarga', 'kata_kerja'];
                 } else if (currentRound <= 6) {
-                    // Questions 4-6: 3 images (Sayuran + Keluarga + Angka)
-                    categoriesToUse = ['sayuran', 'keluarga', 'angka'];
-                } else if (currentRound <= 8) {
-                    // Questions 7-8: 3 images (Hewan + Keluarga + Angka)
+                    // Questions 4-6: 3 images (Hewan + Keluarga + Angka)
                     categoriesToUse = ['hewan', 'keluarga', 'angka'];
                 } else {
-                    // Questions 9-10: 4 images (Keluarga + Kata kerja (Makan) + Makanan + Ruangan di rumah)
+                    // Questions 7-10: 4 images (Keluarga + Kata kerja + Makanan + Ruangan/'\uD83D\uDECB\uFE0F')
                     categoriesToUse = ['keluarga', 'kata_kerja', 'makanan', 'ruangan'];
                 }
                 
@@ -2454,24 +2451,30 @@ function startGame(gameType) {
                 const selectedItems = [];
                 
                 // Special handling for specific questions
-                if (currentRound === 8) {
-                    // Question 8: Nenek Makan Pisang Dapur
-                    selectedItems.push({ item: '👵', category: 'keluarga' });
-                    selectedItems.push({ item: 'makan_img', category: 'kata_kerja' });
-                    selectedItems.push({ item: '🍌', category: 'makanan' });
-                    selectedItems.push({ item: 'dapur_img', category: 'ruangan' });
-                } else if (currentRound === 9) {
-                    // Question 9: Nenek Makan Kentang Goreng garasi
-                    selectedItems.push({ item: '👵', category: 'keluarga' });
-                    selectedItems.push({ item: 'makan_img', category: 'kata_kerja' });
-                    selectedItems.push({ item: '🍟', category: 'makanan' });
-                    selectedItems.push({ item: 'garasi_img', category: 'ruangan' });
-                } else if (currentRound === 10) {
-                    // Question 10: Mama Makan Burger Ruang tamu
+                if (currentRound === 7) {
+                    // Question 7: Mama Makan Burger Ruang tamu
                     selectedItems.push({ item: '👩', category: 'keluarga' });
                     selectedItems.push({ item: 'makan_img', category: 'kata_kerja' });
                     selectedItems.push({ item: '🍔', category: 'makanan' });
                     selectedItems.push({ item: '🛋️', category: 'ruangan' });
+                } else if (currentRound === 8) {
+                    // Question 8: Nenek Memasak Ayam Di Dapur
+                    selectedItems.push({ item: '👵', category: 'keluarga' });
+                    selectedItems.push({ item: 'cook_img', category: 'kata_kerja' });
+                    selectedItems.push({ item: '🐔', category: 'makanan' });
+                    selectedItems.push({ item: 'garasi_img', category: 'ruangan' });
+                } else if (currentRound === 9) {
+                    // Question 9: Papa Makan Anggur Di Ruang Tamu
+                    selectedItems.push({ item: '👨', category: 'keluarga' });
+                    selectedItems.push({ item: 'makan_img', category: 'kata_kerja' });
+                    selectedItems.push({ item: '🍇', category: 'makanan' });
+                    selectedItems.push({ item: '🛋️', category: 'ruangan' });
+                } else if (currentRound === 10) {
+                    // Question 10: Kakak Memasak Bebek Di Dapur
+                    selectedItems.push({ item: '👦', category: 'keluarga' });
+                    selectedItems.push({ item: 'cook_img', category: 'kata_kerja' });
+                    selectedItems.push({ item: '🦆', category: 'makanan' });
+                    selectedItems.push({ item: 'garasi_img', category: 'ruangan' });
                 } else {
                     // Default behavior for other questions
                     categoriesToUse.forEach(category => {

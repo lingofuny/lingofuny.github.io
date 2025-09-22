@@ -750,35 +750,64 @@
 
     <script>
         // Game Data
+        // Level-specific game data
+        const levelGameData = {
+            1: {
+                hewan: ['🐔', '🐄', '🦆', '🐦', '🐟'],
+                alat_sekolah: ['✏️', '📚', '🖍️', '🎒', '✂️'],
+                transportasi: ['🚂', '✈️', '🚢', '🚗', '🚲'],
+                rumah: ['meja_img', 'kursi_img', '🛏️', 'televisi_img', '🗑️'],
+                makanan: ['🍎', '🍔', '🍌', '🍟', '🍞']
+            },
+            2: {
+                keluarga: ['👩', '👨', '👦', '👴', '👵'],
+                kata_kerja: ['makan_img', 'minum_img', 'mandi_img', 'tidur_img', 'baca_buku_img', 'dapur_img', 'sikat_gigi_img'],
+                angka: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'],
+                warna: ['🔴', '🟡', '🟢', '🔵', '⚫', '⚪'],
+                profesi: ['👨‍⚕️', '👩‍🏫', '👮', '👨‍🍳', '👩‍🌾', '👨‍🔧'],
+                sayuran: ['🥕', '🥬', '🌽', '🌶️', '🥦', '🧅'] // Changed to actual vegetables to ensure no overlap with Level 1
+            },
+            3: {
+                ruangan: ['kamar_tidur_img', 'kamar_mandi_img', '🛋️', 'dapur_img', 'garasi_img'],
+                keluarga: ['👩', '👨', '👦', '👴', '👵'],
+                kata_kerja: ['makan_img', 'minum_img', 'mandi_img', 'tidur_img', 'baca_buku_img', 'dapur_img', 'sikat_gigi_img'],
+                angka: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'],
+                hewan: ['🐔', '🐄', '🦆', '🐦', '🐟'],
+                makanan: ['🍎', '🍔', '🍌', '🍟', '🍞']
+            }
+        };
+        
+        // Combined game data for backward compatibility
         const gameData = {
             hewan: ['🐔', '🐄', '🦆', '🐦', '🐟'],
-            alat_sekolah: ['✏️', '📚', '🖍️', '🎒', '✂️'],
+            alat_sekolah: ['✏️', '📚', ' crayon', '🎒', '✂️'],
             transportasi: ['🚂', '✈️', '🚢', '🚗', '🚲'],
-            rumah: ['🪑', '🛏️', '🚿', '🗑️', '🍽️'],
+            rumah: ['meja_img', 'kursi_img', '🛏️', 'televisi_img', '🗑️'],
             makanan: ['🍎', '🍔', '🍌', '🍟', '🍞'],
-            ruangan: ['🛏️', '🚿', '🛋️', '🍳', '🚗'],
+            ruangan: ['kamar_tidur_img', 'kamar_mandi_img', '🛋️', 'dapur_img', 'garasi_img'],
             keluarga: ['👩', '👨', '👦', '👴', '👵'],
-            kata_kerja: ['🍽️', '🥤', '🛁', '😴', '📖', '🍳', '🦷'],
+            kata_kerja: ['makan_img', 'minum_img', 'mandi_img', 'tidur_img', 'baca_buku_img', 'dapur_img', 'sikat_gigi_img'],
             angka: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'],
             warna: ['🔴', '🟡', '🟢', '🔵', '⚫', '⚪'],
             profesi: ['👨‍⚕️', '👩‍🏫', '👮', '👨‍🍳', '👩‍🌾', '👨‍🔧'],
-            sayuran: ['🥕', '🥬', '🍅', '🥒', '🌽', '🧅']
+            sayuran: ['🥕', '🥬', '🌽', '🌶️', '🥦', '🧅']
         };
 
         const itemNames = {
             '🐔': 'Ayam', '🐄': 'Sapi', '🦆': 'Bebek', '🐦': 'Burung', '🐟': 'Ikan',
             '✏️': 'Pensil', '📚': 'Buku', '🖍️': 'Crayon', '🎒': 'Tas', '✂️': 'Gunting',
-            '🚂': 'Kereta', '✈️': 'Pesawat', '🚢': 'Kapal', '🚲': 'Sepeda',
-            '🪑': 'Kursi', '🛏️': 'Kamar Tidur', '🚿': 'Kamar Mandi', '🗑️': 'Tempat Sampah',
+            '🚂': 'Kereta', '✈️': 'Pesawat', '🚢': 'Kapal', '🚗': 'Mobil', '🚲': 'Sepeda',
+            'meja_img': 'Meja', 'kursi_img': 'Kursi', '🛏️': 'Tempat tidur', 'televisi_img': 'Televisi', '🗑️': 'Tempat sampah',
             '🍎': 'Apel', '🍔': 'Burger', '🍌': 'Pisang', '🍟': 'Kentang Goreng', '🍞': 'Roti',
             '👩': 'Mama', '👨': 'Papa', '👦': 'Kakak', '👴': 'Kakek', '👵': 'Nenek',
-            '🛋️': 'Ruang Tamu', '🍳': 'Dapur', '🚗': 'Garasi',
-            '🍽️': 'Makan', '🥤': 'Minum', '🛁': 'Mandi', '😴': 'Tidur', '📖': 'Baca Buku', '🦷': 'Sikat Gigi',
+            'kamar_tidur_img': 'Kamar tidur', 'kamar_mandi_img': 'Kamar mandi', '🛋️': 'Ruang tamu', 'dapur_img': 'Memasak', 'garasi_img': 'Garasi',
+            'makan_img': 'Makan', 'minum_img': 'Minum', 'mandi_img': 'Mandi', 'tidur_img': 'Tidur', 'baca_buku_img': 'Baca Buku', 'sikat_gigi_img': 'Gosok Gigi',
             '1️⃣': 'Satu', '2️⃣': 'Dua', '3️⃣': 'Tiga', '4️⃣': 'Empat', '5️⃣': 'Lima', 
             '6️⃣': 'Enam', '7️⃣': 'Tujuh', '8️⃣': 'Delapan', '9️⃣': 'Sembilan', '🔟': 'Sepuluh',
             '🔴': 'Merah', '🟡': 'Kuning', '🟢': 'Hijau', '🔵': 'Biru', '⚫': 'Hitam', '⚪': 'Putih',
             '👨‍⚕️': 'Dokter', '👩‍🏫': 'Guru', '👮': 'Polisi', '👨‍🍳': 'Koki', '👩‍🌾': 'Petani', '👨‍🔧': 'Montir',
-            '🥕': 'Wortel', '🥬': 'Sawi', '🍅': 'Tomat', '🥒': 'Timun', '🌽': 'Jagung', '🧅': 'Bawang'
+            '🥕': 'Wortel', '🥬': 'Selada', '🌽': 'Jagung', '🌶️': 'Cabai', '🥦': 'Brokoli', '🧅': 'Bawang',
+            '🍇': 'Anggur'
         };
 
         const categoryTitles = {
@@ -1272,17 +1301,6 @@
             };
         }
 
-            // Speak the message
-            speakText('Halo! Aku Lingo! Mari belajar bersama!');
-            
-            // Reset current session results for next play
-            currentSessionResults = {
-                matching: [],
-                identification: [],
-                labeling: []
-            };
-        }
-
         function startMatchingGame() {
             currentRound++;
             const roundSizes = [1, 2, 4, 6];
@@ -1499,53 +1517,493 @@
             // Stop any ongoing speech
             stopCurrentSpeech();
             
+            // Get items from level-specific categories
+            let allItems = [];
+            if (levelGameData[currentLevel]) {
+                allItems = Object.values(levelGameData[currentLevel]).flat();
+            } else {
+                // Fallback to all categories if level not defined
+                allItems = Object.values(gameData).flat();
+            }
+            
+            // For Level 3, we need specific combinations based on question number
+            if (currentLevel === 3) {
+                // Define the category combinations for each question range
+                let categoriesToUse = [];
+                
+                if (currentRound <= 3) {
+                    // Questions 1-3: 2 images (Keluarga + Kata Kerja)
+                    categoriesToUse = ['keluarga', 'kata_kerja'];
+                } else if (currentRound <= 6) {
+                    // Questions 4-6: 3 images (Hewan + Keluarga + Angka)
+                    categoriesToUse = ['hewan', 'keluarga', 'angka'];
+                } else {
+                    // Questions 7-10: 4 images (Keluarga + Kata kerja + Makanan + Ruangan/'\uD83D\uDECB\uFE0F')
+                    categoriesToUse = ['keluarga', 'kata_kerja', 'makanan', 'ruangan'];
+                }
+                
+                // Get items from the specified categories
+                const selectedItems = [];
+                
+                // Special handling for specific questions
+                if (currentRound === 7) {
+                    // Question 7: Mama Makan Burger Ruang tamu
+                    selectedItems.push({ item: '👩', category: 'keluarga' });
+                    selectedItems.push({ item: 'makan_img', category: 'kata_kerja' });
+                    selectedItems.push({ item: '🍔', category: 'makanan' });
+                    selectedItems.push({ item: '🛋️', category: 'ruangan' });
+                } else if (currentRound === 8) {
+                    // Question 8: Nenek Memasak Ayam Di Dapur
+                    selectedItems.push({ item: '👵', category: 'keluarga' });
+                    selectedItems.push({ item: 'dapur_img', category: 'kata_kerja' });
+                    selectedItems.push({ item: '🐔', category: 'makanan' });
+                    selectedItems.push({ item: 'garasi_img', category: 'ruangan' });
+                } else if (currentRound === 9) {
+                    // Question 9: Papa Makan Anggur Di Ruang Tamu
+                    selectedItems.push({ item: '👨', category: 'keluarga' });
+                    selectedItems.push({ item: 'makan_img', category: 'kata_kerja' });
+                    selectedItems.push({ item: '🍇', category: 'makanan' });
+                    selectedItems.push({ item: '🛋️', category: 'ruangan' });
+                } else if (currentRound === 10) {
+                    // Question 10: Kakak Memasak Bebek Di Dapur
+                    selectedItems.push({ item: '👦', category: 'keluarga' });
+                    selectedItems.push({ item: 'dapur_img', category: 'kata_kerja' });
+                    selectedItems.push({ item: '🦆', category: 'makanan' });
+                    selectedItems.push({ item: 'garasi_img', category: 'ruangan' });
+                } else {
+                    // Default behavior for other questions
+                    categoriesToUse.forEach(category => {
+                        // Get items for this category
+                        let categoryItems = [];
+                        if (levelGameData[3] && levelGameData[3][category]) {
+                            // Use level 3 data for Level 3
+                            categoryItems = levelGameData[3][category];
+                        } else if (gameData[category]) {
+                            // Fallback to general game data
+                            categoryItems = gameData[category];
+                        }
+                        
+                        if (categoryItems.length > 0) {
+                            // Select a random item from this category
+                            const randomItem = categoryItems[Math.floor(Math.random() * categoryItems.length)];
+                            selectedItems.push({
+                                item: randomItem,
+                                category: category
+                            });
+                        }
+                    });
+                }
+                
+                // Create the HTML for displaying the images
+                let imagesHtml = '<div class="flex justify-center flex-wrap gap-4 mb-4">';
+                selectedItems.forEach((itemObj, index) => {
+                    const item = itemObj.item;
+                    // Show the actual item name instead of category name
+                    const itemLabel = itemNames[item] || item;
+                    imagesHtml += `
+                        <div class="flex flex-col items-center">
+                            ${item.endsWith('_img') ? 
+                                `<img src="${getImageUrl(item)}" alt="${itemNames[item]}" class="w-24 h-24 cursor-pointer card-hover" onclick="playTTSForItem('${item}')">` : 
+                                `<div class="text-6xl cursor-pointer card-hover" onclick="playTTSForItem('${item}')">${item}</div>`}
+                            <p class="text-sm text-gray-600 mt-2">${itemLabel}</p>
+                        </div>
+                    `;
+                });
+                imagesHtml += '</div>';
+                
+                // Create the combined text
+                let combinedText = '';
+                selectedItems.forEach((itemObj, index) => {
+                    combinedText += itemNames[itemObj.item];
+                    if (index < selectedItems.length - 1) {
+                        combinedText += ' ';
+                    }
+                });
+                
+                // Also update the speech bubble to show the combined text for all items
+                const combinedItemsText = selectedItems.map(itemObj => itemNames[itemObj.item]).join(' ');
+                updateCharacterSpeech(`Permainan Menggabungkan Kosa Kata! Lihat gambar dan Gabungkan Katanya: ${combinedItemsText}! 🗣️`);
+                
+                // Store all items for validation
+                const imageContainer = document.getElementById('labelingImage');
+                imageContainer.innerHTML = `
+                    <div class="bg-gray-100 p-8 rounded-xl inline-block">
+                        ${imagesHtml}
+                        <p class="text-lg text-gray-600">Gabungan: <strong>${combinedText}</strong></p>
+                    </div>
+                `;
+                
+                // Update the speech bubble text for Level 3
+                document.querySelector('#labelingGame .bubble p').innerHTML = '🔊 Gabungkan Kosa Katanya';
+                
+                // Store items for recording result
+                imageContainer.dataset.items = JSON.stringify(selectedItems.map(itemObj => itemObj.item));
+                imageContainer.dataset.combinedText = combinedText;
+            } else {
+                // Original single item logic for other levels
+                const currentItem = allItems[Math.floor(Math.random() * allItems.length)];
+                
+                // Speak the question "Apa ini?"
+                speakText("Apa ini?");
+                
+                const imageContainer = document.getElementById('labelingImage');
+                imageContainer.innerHTML = `
+                    <div class="bg-gray-100 p-8 rounded-xl inline-block">
+                        ${currentItem.endsWith('_img') ? `<img src="${getImageUrl(currentItem)}" alt="${itemNames[currentItem]}" class="w-24 h-24 mx-auto mb-4 cursor-pointer card-hover" onclick="playTTSForItem('${currentItem}')">` : `<div class="text-8xl mb-4 cursor-pointer card-hover" onclick="playTTSForItem('${currentItem}')">${currentItem}</div>`}
+                        <p class="text-lg text-gray-600">Jawaban yang benar: <strong>${itemNames[currentItem]}</strong></p>
+                    </div>
+                `;
+                
+                // Update the speech bubble text for other levels (Level 1 and 2)
+                document.querySelector('#labelingGame .bubble p').innerHTML = '🔊 Apa ini?';
+                
+                // Store current item for recording result
+                imageContainer.dataset.currentItem = currentItem;
+            }
+        }
+
+        // Helper function to get image URL
+        function getImageUrl(item) {
+            const imageUrls = {
+                'sikat_gigi_img': 'https://iili.io/KAtlucu.png', // Brushing teeth
+                'baca_buku_img': 'https://iili.io/KAtlA8b.png',   // Reading a book
+                'dapur_img': 'https://iili.io/KYNerAv.png',       // Kitchen/cooking
+                'tidur_img': 'https://iili.io/KAtlxM7.png',       // Sleeping
+                'minum_img': 'https://iili.io/KAtl7Ax.png',       // Drinking
+                'mandi_img': 'https://iili.io/KAtlatV.png',       // Bathing
+                'makan_img': 'https://iili.io/KAtlloB.png',       // Eating
+                'kompor_img': 'https://iili.io/K7m9LIp.png',      // Stove
+                'kursi_img': 'https://iili.io/K7m9bEX.png',       // Chair
+                'gelas_img': 'https://iili.io/K7m9SB1.png',       // Glass
+                'piring_img': 'https://iili.io/K7m9QhN.png',      // Plate
+                'meja_img': 'https://iili.io/K7m9vLP.png',        // Table
+                'kipas_angin_img': 'https://iili.io/K7m9Pkv.png', // Fan
+                'televisi_img': 'https://iili.io/K7m9UEF.png',    // Television
+                'kamar_tidur_img': 'https://iili.io/K7mvsHb.png', // Bedroom
+                'kamar_mandi_img': 'https://iili.io/K7mv4f9.png', // Bathroom
+                'garasi_img': 'https://iili.io/K7mv6le.png',      // Garage
+                'ruang_makan_img': 'https://iili.io/K7mvPUu.png',  // Dining room
+                '🛋️': 'https://iili.io/K7mvPUu.png'  // Couch/sofa
+            };
+            return imageUrls[item] || '';
+        }
+
+        function handleDragStart(e) {
+            e.dataTransfer.setData('text/plain', e.target.dataset.item);
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.target.closest('.drop-zone').classList.add('drag-over');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const dropZone = e.target.closest('.drop-zone');
+            dropZone.classList.remove('drag-over');
+            
+            const draggedItem = e.dataTransfer.getData('text/plain');
+            const targetItem = dropZone.dataset.target;
+            
+            // Record the result
+            const result = {
+                question: itemNames[targetItem],
+                userAnswer: itemNames[draggedItem],
+                correct: draggedItem === targetItem,
+                timestamp: new Date()
+            };
+            currentSessionResults.matching.push(result);
+            
+            if (draggedItem === targetItem) {
+                // Correct match
+                dropZone.classList.add('correct-answer');
+                dropZone.innerHTML = `<div class="text-4xl">${draggedItem}</div><p class="text-green-600 font-bold">✅ Benar!</p>`;
+                
+                // Remove the dragged item
+                const dragItem = document.querySelector(`[data-item="${draggedItem}"]`);
+                if (dragItem) dragItem.remove();
+                
+                correctAnswers++;
+                gameScore += 10;
+                document.getElementById('gameScore').textContent = gameScore;
+                
+                showFeedback(true, `Bagus sekali! ${itemNames[draggedItem]} cocok! 🎉`);
+                
+                // Check if all items are matched
+                if (correctAnswers === currentItems.length) {
+                    setTimeout(() => {
+                        if (currentRound < 4) {
+                            document.getElementById('nextMatchingBtn').classList.remove('hidden');
+                        } else {
+                            completeGame();
+                        }
+                    }, 1000);
+                }
+            } else {
+                // Wrong match
+                dropZone.classList.add('wrong-answer');
+                setTimeout(() => dropZone.classList.remove('wrong-answer'), 600);
+                showFeedback(false, `Coba lagi! Ini bukan ${itemNames[targetItem]} 🤔`);
+            }
+        }
+
+        function nextMatchingRound() {
+            // Stop any ongoing speech
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            
+            document.getElementById('nextMatchingBtn').classList.add('hidden');
+            correctAnswers = 0;
+            startMatchingGame();
+        }
+
+        function startIdentificationGame() {
+            currentRound++;
+            updateCharacterSpeech(`Mari bermain tebak gambar! Dengarkan baik-baik dan tunjuk gambar yang benar! 👆`);
+            setupIdentificationRound();
+        }
+
+        function setupIdentificationRound() {
+            // Stop any ongoing speech
+            stopCurrentSpeech();
+            
             const allItems = Object.values(gameData).flat();
-            const currentItem = allItems[Math.floor(Math.random() * allItems.length)];
+            const targetItem = allItems[Math.floor(Math.random() * allItems.length)];
+            const distractors = allItems.filter(item => item !== targetItem).slice(0, 2);
+            const options = shuffleArray([targetItem, ...distractors]);
             
-            // Speak the question "Apa ini?"
-            speakText("Apa ini?");
+            document.getElementById('targetWord').textContent = itemNames[targetItem];
             
-            const imageContainer = document.getElementById('labelingImage');
-            imageContainer.innerHTML = `
-                <div class="bg-gray-100 p-8 rounded-xl inline-block">
-                    <div class="text-8xl mb-4 cursor-pointer card-hover" onclick="playTTSForItem('${currentItem}')">${currentItem}</div>
-                    <p class="text-lg text-gray-600">Jawaban yang benar: <strong>${itemNames[currentItem]}</strong></p>
-                </div>
-            `;
+            // Speak the target word for identification
+            speakText(`Tunjuk gambar: ${itemNames[targetItem]}`);
             
-            // Store current item for validation
-            imageContainer.dataset.currentItem = currentItem;
+            const optionsContainer = document.getElementById('identificationOptions');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(item => {
+                const option = document.createElement('button');
+                option.className = 'card-category card-hover bg-gradient-to-br from-blue-400 to-blue-600 p-6 rounded-xl';
+                option.innerHTML = `<div class="text-6xl mb-2">${item}</div><p class="font-semibold">${itemNames[item]}</p>`;
+                option.onclick = () => {
+                    // Stop any ongoing speech first
+                    stopCurrentSpeech();
+                    
+                    // Play TTS for all items
+                    playTTSForItem(item);
+                    checkIdentification(item, targetItem);
+                };
+                optionsContainer.appendChild(option);
+            });
+        }
+
+        function checkIdentification(selected, target) {
+            const buttons = document.querySelectorAll('#identificationOptions button');
+            buttons.forEach(btn => btn.disabled = true);
+            
+            // Record the result
+            const result = {
+                question: `Tunjuk gambar: ${itemNames[target]}`,
+                userAnswer: itemNames[selected],
+                correct: selected === target,
+                timestamp: new Date()
+            };
+            currentSessionResults.identification.push(result);
+            
+            if (selected === target) {
+                event.target.classList.add('correct-answer');
+                gameScore += 15;
+                document.getElementById('identificationScore').textContent = gameScore;
+                showFeedback(true, `Hebat! Kamu benar memilih ${itemNames[target]}! 🌟`);
+                
+                setTimeout(() => {
+                    if (currentRound < 10) {
+                        document.getElementById('nextIdentificationBtn').classList.remove('hidden');
+                    } else {
+                        completeGame();
+                    }
+                }, 1500);
+            } else {
+                event.target.classList.add('wrong-answer');
+                showFeedback(false, `Bukan ${itemNames[selected]}. Coba dengarkan lagi! Yang benar adalah ${itemNames[target]} 🎧`);
+                
+                setTimeout(() => {
+                    buttons.forEach(btn => {
+                        btn.disabled = false;
+                        btn.classList.remove('wrong-answer');
+                    });
+                }, 2000);
+            }
+        }
+
+        function nextIdentificationRound() {
+            // Stop any ongoing speech
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            
+            document.getElementById('nextIdentificationBtn').classList.add('hidden');
+            startIdentificationGame();
+        }
+
+        function startLabelingGame() {
+            currentRound++;
+            updateCharacterSpeech(`Sekarang giliran kamu menjawab! Lihat gambar dan katakan apa itu! 🗣️`);
+            setupLabelingRound();
         }
 
         function validateAnswer(isCorrect) {
             const buttons = document.querySelectorAll('#labelingGame .space-x-4 button');
-            buttons.forEach(btn => btn.disabled = true);
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                // Add disabled styling
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            });
             
-            // Get current item for recording result
+            // Get current item(s) for recording result
             const currentItemElement = document.getElementById('labelingImage');
-            const currentItem = currentItemElement.dataset.currentItem;
-            const correctAnswer = itemNames[currentItem];
             
-            // Record the result
-            const result = {
-                question: "Apa ini?",
-                userAnswer: isCorrect ? correctAnswer : "Jawaban salah",
-                correct: isCorrect,
-                correctAnswer: correctAnswer,
-                timestamp: new Date()
-            };
-            currentSessionResults.labeling.push(result);
-            
-            if (isCorrect) {
-                gameScore += 20;
-                document.getElementById('labelingScore').textContent = gameScore;
-                showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
+            // For Level 3, we have multiple items to combine
+            if (currentLevel === 3) {
+                try {
+                    // Check if dataset exists and has the required properties
+                    if (currentItemElement.dataset.items && currentItemElement.dataset.combinedText) {
+                        const items = JSON.parse(currentItemElement.dataset.items);
+                        const combinedText = currentItemElement.dataset.combinedText;
+                        const correctAnswer = combinedText;
+                        
+                        // Record the result
+                        const result = {
+                            question: "Gabungkan Kosa Katanya",
+                            userAnswer: isCorrect ? correctAnswer : "Jawaban salah",
+                            correct: isCorrect,
+                            correctAnswer: correctAnswer,
+                            timestamp: new Date()
+                        };
+                        currentSessionResults.labeling.push(result);
+                        
+                        if (isCorrect) {
+                            gameScore += 20;
+                            document.getElementById('labelingScore').textContent = gameScore;
+                            showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
+                        } else {
+                            showFeedback(false, `Tidak apa-apa! Jawabannya adalah "${correctAnswer}". Coba lagi! 💪`);
+                        }
+                    } else {
+                        // Fallback to default behavior if dataset is missing
+                        console.error("Level 3 dataset missing required properties");
+                        // Use a default message when dataset is missing
+                        const result = {
+                            question: "Gabungkan Kosa Katanya",
+                            userAnswer: isCorrect ? "Benar" : "Salah",
+                            correct: isCorrect,
+                            correctAnswer: "Tidak tersedia",
+                            timestamp: new Date()
+                        };
+                        currentSessionResults.labeling.push(result);
+                        
+                        if (isCorrect) {
+                            gameScore += 20;
+                            document.getElementById('labelingScore').textContent = gameScore;
+                            showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
+                        } else {
+                            showFeedback(false, `Tidak apa-apa! Coba lagi! 💪`);
+                        }
+                    }
+                } catch (error) {
+                    // Handle JSON parsing errors
+                    console.error("Error parsing Level 3 dataset:", error);
+                    // Use a default message when parsing fails
+                    const result = {
+                        question: "Gabungkan Kosa Katanya",
+                        userAnswer: isCorrect ? "Benar" : "Salah",
+                        correct: isCorrect,
+                        correctAnswer: "Tidak tersedia",
+                        timestamp: new Date()
+                    };
+                    currentSessionResults.labeling.push(result);
+                    
+                    if (isCorrect) {
+                        gameScore += 20;
+                        document.getElementById('labelingScore').textContent = gameScore;
+                        showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
+                    } else {
+                        showFeedback(false, `Tidak apa-apa! Coba lagi! 💪`);
+                    }
+                }
             } else {
-                showFeedback(false, `Tidak apa-apa! Jawabannya adalah "${itemNames[currentItem]}". Coba lagi! 💪`);
+                // Original single item logic for other levels (Level 1 and Level 2)
+                try {
+                    // Check if dataset exists and has the required properties
+                    if (currentItemElement.dataset.currentItem) {
+                        const currentItem = currentItemElement.dataset.currentItem;
+                        const correctAnswer = itemNames[currentItem];
+                        
+                        // Record the result
+                        const result = {
+                            question: "Apa ini?",
+                            userAnswer: isCorrect ? correctAnswer : "Jawaban salah",
+                            correct: isCorrect,
+                            correctAnswer: correctAnswer,
+                            timestamp: new Date()
+                        };
+                        currentSessionResults.labeling.push(result);
+                        
+                        if (isCorrect) {
+                            gameScore += 20;
+                            document.getElementById('labelingScore').textContent = gameScore;
+                            showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
+                        } else {
+                            showFeedback(false, `Tidak apa-apa! Jawabannya adalah "${itemNames[currentItem]}". Coba lagi! 💪`);
+                        }
+                    } else {
+                        // Fallback to default behavior if dataset is missing
+                        console.error("Level 1/2 dataset missing required properties");
+                        // Use a default message when dataset is missing
+                        const result = {
+                            question: "Apa ini?",
+                            userAnswer: isCorrect ? "Benar" : "Salah",
+                            correct: isCorrect,
+                            correctAnswer: "Tidak tersedia",
+                            timestamp: new Date()
+                        };
+                        currentSessionResults.labeling.push(result);
+                        
+                        if (isCorrect) {
+                            gameScore += 20;
+                            document.getElementById('labelingScore').textContent = gameScore;
+                            showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
+                        } else {
+                            showFeedback(false, `Tidak apa-apa! Coba lagi! 💪`);
+                        }
+                    }
+                } catch (error) {
+                    // Handle any other errors
+                    console.error("Error processing Level 1/2 answer:", error);
+                    // Use a default message when processing fails
+                    const result = {
+                        question: "Apa ini?",
+                        userAnswer: isCorrect ? "Benar" : "Salah",
+                        correct: isCorrect,
+                        correctAnswer: "Tidak tersedia",
+                        timestamp: new Date()
+                    };
+                    currentSessionResults.labeling.push(result);
+                    
+                    if (isCorrect) {
+                        gameScore += 20;
+                        document.getElementById('labelingScore').textContent = gameScore;
+                        showFeedback(true, `Luar biasa! Jawaban yang tepat! 🏆`);
+                    } else {
+                        showFeedback(false, `Tidak apa-apa! Coba lagi! 💪`);
+                    }
+                }
             }
             
             setTimeout(() => {
-                if (currentRound < 10) {
+                // Level 3 has 10 rounds, Level 2 has 10 rounds, Level 1 has 6 rounds
+                const maxRounds = currentLevel === 3 ? 10 : (currentLevel === 2 ? 10 : 6);
+                if (currentRound < maxRounds) {
                     document.getElementById('nextLabelingBtn').classList.remove('hidden');
                 } else {
                     completeGame();
@@ -1716,8 +2174,6 @@
             if (speechSynthesis.onvoiceschanged !== undefined) {
                 speechSynthesis.onvoiceschanged = setupVoices;
             }
-        }
-            }
             
             document.getElementById('nextLabelingBtn').classList.add('hidden');
             const buttons = document.querySelectorAll('#labelingGame .space-x-4 button');
@@ -1855,18 +2311,7 @@
             });
         }
 
-        function showFeedback(isSuccess, message) {
-            const feedbackElement = document.getElementById('feedback');
-            feedbackElement.textContent = message;
-            feedbackElement.classList.remove('hidden');
-            feedbackElement.classList.toggle('success', isSuccess);
-            feedbackElement.classList.toggle('error', !isSuccess);
-        }
 
-        function closeFeedback() {
-            const feedbackElement = document.getElementById('feedback');
-            feedbackElement.classList.add('hidden');
-        }
 
         function backToLevelSelection() {
             // Stop any ongoing speech
