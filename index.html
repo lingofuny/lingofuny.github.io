@@ -8,6 +8,32 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://apis.google.com/js/api.js"></script>
+    <script>
+        // Prevent back navigation to login page when user is logged in
+        (function() {
+            // Check if user is logged in
+            const userProfile = localStorage.getItem('userProfile');
+            if (!userProfile) {
+                // If not logged in, redirect to login page
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Prevent back navigation by manipulating browser history
+            history.pushState(null, null, location.href);
+            window.addEventListener('popstate', function() {
+                // Check again if user is still logged in
+                const userProfile = localStorage.getItem('userProfile');
+                if (userProfile) {
+                    // If still logged in, stay on this page
+                    history.pushState(null, null, location.href);
+                } else {
+                    // If not logged in, go to login page
+                    window.location.href = 'login.html';
+                }
+            });
+        })();
+    </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap');
         
@@ -496,30 +522,7 @@
         }
         
         /* Circular decorations for card-level */
-        .card-level::before {
-            content: "";
-            position: absolute;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: radial-gradient(circle, turquoise, teal);
-            top: -15px;
-            left: -15px;
-            z-index: 0;
-        }
-        
-        .card-level::after {
-            content: "";
-            position: absolute;
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: radial-gradient(circle, purple, indigo);
-            bottom: -25px;
-            right: -25px;
-            z-index: 0;
-        }
-        
+
         .card-level:hover {
             transform: scale(1.05);
             box-shadow: 0 8px 25px rgba(0,0,0,0.2);
@@ -542,30 +545,7 @@
         }
         
         /* Circular decorations for card-game */
-        .card-game::before {
-            content: "";
-            position: absolute;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: radial-gradient(circle, pink, hotpink);
-            top: -15px;
-            left: -15px;
-            z-index: 0;
-        }
-        
-        .card-game::after {
-            content: "";
-            position: absolute;
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            background: radial-gradient(circle, orange, orangered);
-            bottom: -20px;
-            right: -20px;
-            z-index: 0;
-        }
-        
+
         .card-game:hover {
             transform: scale(1.05);
             box-shadow: 0 8px 25px rgba(0,0,0,0.2);
@@ -587,30 +567,7 @@
         }
         
         /* Circular decorations for kartu */
-        .kartu::before {
-            content: "";
-            position: absolute;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: radial-gradient(circle, orange, darkorange);
-            top: -15px;
-            right: -15px;
-            z-index: 0;
-        }
-        
-        .kartu::after {
-            content: "";
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: radial-gradient(circle, green, darkgreen);
-            bottom: -10px;
-            left: -10px;
-            z-index: 0;
-        }
-        
+
         .kartu > * {
             position: relative;
             z-index: 1;
@@ -1865,9 +1822,10 @@
             });
             
             // Give welcome message for category detail
-            updateCharacterSpeech(`Mari pelajari kategori ${categoryTitles[category]}! Klik setiap gambar untuk mendengar namanya!`);
+            const categoryMessage = category === 'angka' ? 'Mari pelajari kategori Angka 1 sampai 10! Klik setiap gambar untuk mendengar namanya!' : `Mari pelajari kategori ${categoryTitles[category]}! Klik setiap gambar untuk mendengar namanya!`;
+            updateCharacterSpeech(categoryMessage);
             // Speak the welcome message
-            speakText(`Mari pelajari kategori ${categoryTitles[category]}! Klik setiap gambar untuk mendengar namanya!`);
+            speakText(categoryMessage);
         }
 
         // Helper function to get image URL

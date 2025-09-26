@@ -7,6 +7,16 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+    // Check if user is already logged in and redirect to main app if so
+    (function() {
+        const userProfile = localStorage.getItem('userProfile');
+        if (userProfile) {
+            // User is already logged in, redirect to main app
+            window.location.href = 'index.html';
+        }
+    })();
+</script>
 <style>
   @media (max-width: 768px) {
     .login-container {
