@@ -1,7 +1,7 @@
 {
-  "name": "lingofun",
+  "name": "kapin",
   "version": "1.0.0",
-  "description": "LingoFun - Game Belajar Bahasa Indonesia",
+  "description": "KaPin - Game Belajar Bahasa Indonesia",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -14,7 +14,7 @@
     "language",
     "learning"
   ],
-  "author": "LingoFun Team",
+  "author": "KaPin Team",
   "license": "MIT",
   "dependencies": {},
   "devDependencies": {

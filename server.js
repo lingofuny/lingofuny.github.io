@@ -65,5 +65,5 @@ const server = http.createServer((req, res) => {
 
 server.listen(port, hostname, () => {
   console.log(`Server running at http://${hostname}:${port}/`);
-  console.log(`Open your browser and go to http://${hostname}:${port}/ to play LingoFun!`);
+  console.log(`Open your browser and go to http://${hostname}:${port}/ to play KaPin!`);
 });

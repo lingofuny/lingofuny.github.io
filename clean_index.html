@@ -1,46 +1,60 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LingoFun - Game Belajar Bahasa Indonesia</title>
+    <title>KaPin - Game Belajar Bahasa Indonesia</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://apis.google.com/js/api.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap');
-        
+
         .game-font {
             font-family: 'Nunito', sans-serif;
         }
-        
+
         .title-font {
             font-family: 'Fredoka One', cursive;
         }
-        
+
         .character {
             animation: bounce 2s infinite;
         }
-        
+
         @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
         }
-        
+
         .drag-item {
             cursor: grab;
             transition: all 0.3s ease;
             border-radius: 15px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
-        
+
         .drag-item:hover {
             transform: scale(1.1);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
         }
-        
+
         .drop-zone {
             border: 3px dashed #cbd5e1;
             transition: all 0.3s ease;
@@ -50,55 +64,89 @@
             align-items: center;
             justify-content: center;
         }
-        
+
         .drop-zone.drag-over {
             border-color: #3b82f6;
             background-color: #dbeafe;
             transform: scale(1.05);
         }
-        
+
         .correct-answer {
             animation: correctPulse 0.6s ease-in-out;
         }
-        
+
         @keyframes correctPulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.2); background-color: #22c55e; }
-            100% { transform: scale(1); }
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+                background-color: #22c55e;
+            }
+
+            100% {
+                transform: scale(1);
+            }
         }
-        
+
         .wrong-answer {
             animation: wrongShake 0.6s ease-in-out;
         }
-        
+
         @keyframes wrongShake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
         }
-        
+
         .star {
             animation: starTwinkle 1s ease-in-out infinite alternate;
         }
-        
+
         @keyframes starTwinkle {
-            from { opacity: 0.5; transform: scale(1); }
-            to { opacity: 1; transform: scale(1.2); }
+            from {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.2);
+            }
         }
-        
+
         /* New animations for children */
         @keyframes rainbow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
         }
-        
+
         .rainbow-bg {
             background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #c2e9fb, #a1c4fd);
             background-size: 400% 400%;
             animation: rainbow 10s ease infinite;
         }
-        
+
         .confetti {
             position: absolute;
             width: 10px;
@@ -106,40 +154,55 @@
             background-color: #f00;
             opacity: 0;
         }
-        
+
         @keyframes confetti-fall {
-            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(1000px) rotate(720deg); opacity: 0; }
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(1000px) rotate(720deg);
+                opacity: 0;
+            }
         }
-        
+
         .pulse-glow {
             animation: pulseGlow 2s infinite;
         }
-        
+
         @keyframes pulseGlow {
-            0% { box-shadow: 0 0 5px #fff; }
-            50% { box-shadow: 0 0 20px #4ade80, 0 0 30px #22d3ee; }
-            100% { box-shadow: 0 0 5px #fff; }
+            0% {
+                box-shadow: 0 0 5px #fff;
+            }
+
+            50% {
+                box-shadow: 0 0 20px #4ade80, 0 0 30px #22d3ee;
+            }
+
+            100% {
+                box-shadow: 0 0 5px #fff;
+            }
         }
-        
+
         .card-hover {
             transition: all 0.3s ease;
             transform: translateY(0);
         }
-        
+
         .card-hover:hover {
             transform: translateY(-10px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
         }
-        
+
         .bubble {
             position: relative;
             padding: 15px;
             background: #fff;
             border-radius: 15px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
-        
+
         .bubble:before {
             content: '';
             position: absolute;
@@ -151,7 +214,7 @@
             display: block;
             width: 0;
         }
-        
+
         /* Enhanced button styles */
         .btn-primary {
             background: linear-gradient(45deg, #FF9800, #FF5722);
@@ -160,16 +223,16 @@
             padding: 12px 24px;
             color: white;
             font-weight: bold;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
             transition: all 0.3s ease;
         }
-        
+
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
             background: linear-gradient(45deg, #FF5722, #FF9800);
         }
-        
+
         .btn-secondary {
             background: linear-gradient(45deg, #2196F3, #21CBF3);
             border: none;
@@ -177,16 +240,16 @@
             padding: 12px 24px;
             color: white;
             font-weight: bold;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
             transition: all 0.3s ease;
         }
-        
+
         .btn-secondary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
             background: linear-gradient(45deg, #21CBF3, #2196F3);
         }
-        
+
         .btn-success {
             background: linear-gradient(45deg, #4CAF50, #8BC34A);
             border: none;
@@ -194,16 +257,16 @@
             padding: 12px 24px;
             color: white;
             font-weight: bold;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
             transition: all 0.3s ease;
         }
-        
+
         .btn-success:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
             background: linear-gradient(45deg, #8BC34A, #4CAF50);
         }
-        
+
         .btn-warning {
             background: linear-gradient(45deg, #FFC107, #FF9800);
             border: none;
@@ -211,16 +274,16 @@
             padding: 12px 24px;
             color: white;
             font-weight: bold;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
             transition: all 0.3s ease;
         }
-        
+
         .btn-warning:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
             background: linear-gradient(45deg, #FF9800, #FFC107);
         }
-        
+
         .btn-danger {
             background: linear-gradient(45deg, #F44336, #E91E63);
             border: none;
@@ -228,28 +291,28 @@
             padding: 12px 24px;
             color: white;
             font-weight: bold;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
             transition: all 0.3s ease;
         }
-        
+
         .btn-danger:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
             background: linear-gradient(45deg, #E91E63, #F44336);
         }
-        
+
         /* Card enhancements with circular decorations */
         .card-category {
             border-radius: 20px;
             overflow: hidden;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             position: relative;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 20px;
         }
-        
+
         /* Circular decorations for card-category */
         .card-category::before {
             content: "";
@@ -262,7 +325,7 @@
             right: -20px;
             z-index: 0;
         }
-        
+
         .card-category::after {
             content: "";
             position: absolute;
@@ -274,19 +337,19 @@
             left: -15px;
             z-index: 0;
         }
-        
+
         .card-category:hover {
             transform: scale(1.05);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
         }
-        
+
         /* Special styling for animal category items */
         .card-category.hewan-item {
             animation: pulseGlow 2s infinite;
             position: relative;
             overflow: hidden;
         }
-        
+
         .card-category.hewan-item::before {
             content: "";
             position: absolute;
@@ -294,38 +357,43 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
             transform: rotate(30deg);
             animation: sparkle 3s infinite linear;
         }
-        
+
         .card-category.hewan-item:hover {
             animation: none;
             transform: scale(1.1);
         }
-        
+
         @keyframes sparkle {
-            0% { transform: rotate(30deg) translate(0, 0); }
-            100% { transform: rotate(30deg) translate(100%, 100%); }
+            0% {
+                transform: rotate(30deg) translate(0, 0);
+            }
+
+            100% {
+                transform: rotate(30deg) translate(100%, 100%);
+            }
         }
-        
+
         .card-category h4 {
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
             position: relative;
             z-index: 1;
         }
-        
+
         .card-level {
             border-radius: 20px;
             overflow: hidden;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             position: relative;
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
             padding: 20px;
         }
-        
+
         /* Circular decorations for card-level */
         .card-level::before {
             content: "";
@@ -338,7 +406,7 @@
             left: -15px;
             z-index: 0;
         }
-        
+
         .card-level::after {
             content: "";
             position: absolute;
@@ -350,28 +418,28 @@
             right: -25px;
             z-index: 0;
         }
-        
+
         .card-level:hover {
             transform: scale(1.05);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
         }
-        
+
         .card-level.locked {
             background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
             color: #333;
         }
-        
+
         .card-game {
             border-radius: 20px;
             overflow: hidden;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             position: relative;
             background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
             color: white;
             padding: 20px;
         }
-        
+
         /* Circular decorations for card-game */
         .card-game::before {
             content: "";
@@ -384,7 +452,7 @@
             left: -15px;
             z-index: 0;
         }
-        
+
         .card-game::after {
             content: "";
             position: absolute;
@@ -396,12 +464,12 @@
             right: -20px;
             z-index: 0;
         }
-        
+
         .card-game:hover {
             transform: scale(1.05);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
         }
-        
+
         /* Character enhancements */
         .character-container {
             position: relative;
@@ -420,7 +488,7 @@
             align-items: center;
             justify-content: center;
             font-size: 50px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
             border: 4px solid white;
             flex-shrink: 0;
             margin-right: 20px;
@@ -431,7 +499,7 @@
             background: white;
             padding: 15px;
             border-radius: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             max-width: 300px;
             text-align: center;
             font-weight: bold;
@@ -451,25 +519,33 @@
             display: block;
             width: 0;
         }
-        
+
         /* Game area enhancements */
         .game-container {
             background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(10px);
             border-radius: 20px;
         }
-        
+
         /* Animation for unlocked levels */
         .level-unlocked {
             animation: levelPulse 2s infinite;
         }
-        
+
         @keyframes levelPulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
         }
-        
+
         /* Confetti effect for celebrations */
         .confetti-celebration {
             position: fixed;
@@ -479,28 +555,36 @@
             top: -10px;
             animation: confetti-fall 5s linear forwards;
         }
-        
+
         /* Hidden class */
         .hidden {
             display: none;
         }
     </style>
 </head>
+
 <body class="bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 min-h-screen game-font">
     <!-- Header -->
     <div class="bg-white shadow-lg p-2 md:p-4 rainbow-bg">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-            <h1 class="title-font text-2xl md:text-3xl text-purple-600 mb-2 sm:mb-0">🎮 LingoFun</h1>
+            <div class="flex flex-col items-center sm:items-start">
+                <h1 class="title-font text-2xl md:text-3xl text-purple-600 mb-2 sm:mb-0">🎮 KaPin</h1>
+                <span class="text-xs sm:text-sm text-purple-500 font-bold -mt-1">Kata Pintar</span>
+            </div>
             <div class="flex flex-wrap items-center justify-center gap-2 md:gap-4">
-                <div id="userProfile" class="hidden bg-blue-100 px-3 py-1 md:px-4 md:py-2 rounded-full pulse-glow text-sm md:text-base">
-                    <span class="text-blue-600 font-bold">👤 <span id="userName"></span> | Kelas: <span id="userClass"></span></span>
+                <div id="userProfile"
+                    class="hidden bg-blue-100 px-3 py-1 md:px-4 md:py-2 rounded-full pulse-glow text-sm md:text-base">
+                    <span class="text-blue-600 font-bold">👤 <span id="userName"></span> | Kelas: <span
+                            id="userClass"></span></span>
                     <button onclick="logout()" class="ml-2 text-red-500 hover:text-red-700 font-bold">Logout</button>
                 </div>
-                <a href="login.html" id="loginLink" class="btn-warning flex items-center space-x-1 md:space-x-2 px-3 py-1 md:px-4 md:py-2 text-sm md:text-base">
+                <a href="login.html" id="loginLink"
+                    class="btn-warning flex items-center space-x-1 md:space-x-2 px-3 py-1 md:px-4 md:py-2 text-sm md:text-base">
                     <span>🔑</span>
                     <span>Login</span>
                 </a>
-                <a href="#" onclick="showProfile()" class="btn-primary flex items-center space-x-1 md:space-x-2 px-3 py-1 md:px-4 md:py-2 text-sm md:text-base">
+                <a href="#" onclick="showProfile()"
+                    class="btn-primary flex items-center space-x-1 md:space-x-2 px-3 py-1 md:px-4 md:py-2 text-sm md:text-base">
                     <span>👤</span>
                     <span>Profil</span>
                 </a>
@@ -529,13 +613,15 @@
         <!-- Vocabulary Learning Section -->
         <div id="vocabularySection" class="bg-white rounded-xl shadow-xl p-8 mb-6 game-container">
             <h2 class="title-font text-2xl text-center mb-6 text-purple-600">📚 Pelajari Kosa Kata</h2>
-            <p class="text-center text-gray-600 mb-6">Mari pelajari kosa kata yang akan kita gunakan dalam permainan! Klik kategori untuk melihat detail.</p>
-            
+            <p class="text-center text-gray-600 mb-6">Mari pelajari kosa kata yang akan kita gunakan dalam permainan!
+                Klik kategori untuk melihat detail.</p>
+
             <!-- Category Overview -->
             <div id="categoryOverview" class="mb-8">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <!-- Kelompok Hewan -->
-                    <div class="card-category card-hover bg-gradient-to-br from-green-200 to-green-300 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('hewan')">
+                    <div class="card-category card-hover bg-gradient-to-br from-green-200 to-green-300 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('hewan')">
                         <h4 class="font-bold mb-3 text-center">🐾 Hewan</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">🐔🐄🦆</div>
@@ -545,7 +631,8 @@
                     </div>
 
                     <!-- Kelompok Alat Sekolah -->
-                    <div class="card-category card-hover bg-gradient-to-br from-blue-400 to-blue-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('alat_sekolah')">
+                    <div class="card-category card-hover bg-gradient-to-br from-blue-400 to-blue-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('alat_sekolah')">
                         <h4 class="font-bold mb-3 text-center">📝 Alat Sekolah</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">✏️📚🎒</div>
@@ -555,7 +642,8 @@
                     </div>
 
                     <!-- Kelompok Transportasi -->
-                    <div class="card-category card-hover bg-gradient-to-br from-purple-400 to-purple-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('transportasi')">
+                    <div class="card-category card-hover bg-gradient-to-br from-purple-400 to-purple-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('transportasi')">
                         <h4 class="font-bold mb-3 text-center">🚗 Transportasi</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">🚂✈️🚢</div>
@@ -565,7 +653,8 @@
                     </div>
 
                     <!-- Benda-benda di Rumah -->
-                    <div class="card-category card-hover bg-gradient-to-br from-yellow-400 to-yellow-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('rumah')">
+                    <div class="card-category card-hover bg-gradient-to-br from-yellow-400 to-yellow-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('rumah')">
                         <h4 class="font-bold mb-3 text-center">🏠 Benda di Rumah</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">🪑🛏️🚿</div>
@@ -575,7 +664,8 @@
                     </div>
 
                     <!-- Kelompok Makanan -->
-                    <div class="card-category card-hover bg-gradient-to-br from-red-400 to-red-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('makanan')">
+                    <div class="card-category card-hover bg-gradient-to-br from-red-400 to-red-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('makanan')">
                         <h4 class="font-bold mb-3 text-center">🍎 Makanan</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">🍎🍔🍌</div>
@@ -585,7 +675,8 @@
                     </div>
 
                     <!-- Kelompok Ruangan -->
-                    <div class="card-category card-hover bg-gradient-to-br from-orange-400 to-orange-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('ruangan')">
+                    <div class="card-category card-hover bg-gradient-to-br from-orange-400 to-orange-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('ruangan')">
                         <h4 class="font-bold mb-3 text-center">🏠 Ruangan di Rumah</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">🛏️🚿🛋️</div>
@@ -595,7 +686,8 @@
                     </div>
 
                     <!-- Kelompok Keluarga -->
-                    <div class="card-category card-hover bg-gradient-to-br from-pink-400 to-pink-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('keluarga')">
+                    <div class="card-category card-hover bg-gradient-to-br from-pink-400 to-pink-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('keluarga')">
                         <h4 class="font-bold mb-3 text-center">👨‍👩‍👧‍👦 Keluarga</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">👩👨👦</div>
@@ -605,7 +697,8 @@
                     </div>
 
                     <!-- Kelompok Kata Kerja -->
-                    <div class="card-category card-hover bg-gradient-to-br from-indigo-400 to-indigo-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('kata_kerja')">
+                    <div class="card-category card-hover bg-gradient-to-br from-indigo-400 to-indigo-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('kata_kerja')">
                         <h4 class="font-bold mb-3 text-center">🏃 Kata Kerja</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">🍽️🥤🛁</div>
@@ -615,7 +708,8 @@
                     </div>
 
                     <!-- Kelompok Angka -->
-                    <div class="card-category card-hover bg-gradient-to-br from-teal-400 to-teal-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('angka')">
+                    <div class="card-category card-hover bg-gradient-to-br from-teal-400 to-teal-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('angka')">
                         <h4 class="font-bold mb-3 text-center">🔢 Angka 1-10</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">1️⃣2️⃣3️⃣</div>
@@ -625,7 +719,8 @@
                     </div>
 
                     <!-- Kelompok Warna -->
-                    <div class="card-category card-hover bg-gradient-to-br from-gray-400 to-gray-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('warna')">
+                    <div class="card-category card-hover bg-gradient-to-br from-gray-400 to-gray-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('warna')">
                         <h4 class="font-bold mb-3 text-center">🎨 Warna</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">🔴🟡🟢</div>
@@ -635,7 +730,8 @@
                     </div>
 
                     <!-- Kelompok Profesi -->
-                    <div class="card-category card-hover bg-gradient-to-br from-cyan-400 to-cyan-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('profesi')">
+                    <div class="card-category card-hover bg-gradient-to-br from-cyan-400 to-cyan-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('profesi')">
                         <h4 class="font-bold mb-3 text-center">👨‍⚕️ Profesi</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">👨‍⚕️👩‍🏫👮</div>
@@ -645,7 +741,8 @@
                     </div>
 
                     <!-- Kelompok Sayuran -->
-                    <div class="card-category card-hover bg-gradient-to-br from-lime-400 to-lime-600 p-4 rounded-lg cursor-pointer" onclick="showCategoryDetail('sayuran')">
+                    <div class="card-category card-hover bg-gradient-to-br from-lime-400 to-lime-600 p-4 rounded-lg cursor-pointer"
+                        onclick="showCategoryDetail('sayuran')">
                         <h4 class="font-bold mb-3 text-center">🥕 Sayuran</h4>
                         <div class="text-center">
                             <div class="text-4xl mb-2">🥕🥬🍅</div>
@@ -666,7 +763,7 @@
                     <h3 id="categoryTitle" class="title-font text-xl text-purple-600"></h3>
                     <div></div>
                 </div>
-                
+
                 <div id="categoryItems" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     <!-- Items will be populated by JavaScript -->
                 </div>
@@ -699,8 +796,9 @@
                         <span class="bg-white text-green-500 px-2 py-1 rounded text-xs">Terbuka</span>
                     </div>
                 </button>
-                
-                <button id="level2Btn" class="card-level card-hover locked p-6 rounded-xl cursor-not-allowed" onclick="selectLevel(2)" disabled>
+
+                <button id="level2Btn" class="card-level card-hover locked p-6 rounded-xl cursor-not-allowed"
+                    onclick="selectLevel(2)" disabled>
                     <div class="text-4xl mb-2">🔒</div>
                     <h3 class="text-xl font-bold">Level 2</h3>
                     <p class="text-sm">Kata & Angka</p>
@@ -708,8 +806,9 @@
                         <span class="bg-white text-gray-400 px-2 py-1 rounded text-xs">Terkunci</span>
                     </div>
                 </button>
-                
-                <button id="level3Btn" class="card-level card-hover locked p-6 rounded-xl cursor-not-allowed" onclick="selectLevel(3)" disabled>
+
+                <button id="level3Btn" class="card-level card-hover locked p-6 rounded-xl cursor-not-allowed"
+                    onclick="selectLevel(3)" disabled>
                     <div class="text-4xl mb-2">🔒</div>
                     <h3 class="text-xl font-bold">Level 3</h3>
                     <p class="text-sm">Membuat Kalimat</p>
@@ -746,11 +845,12 @@
                 <div class="flex justify-between items-center mb-6">
                     <h3 class="title-font text-xl text-purple-600">Cocokkan Gambar</h3>
                     <div class="flex items-center space-x-4">
-                        <span class="bg-blue-100 px-3 py-1 rounded-full text-blue-600 font-semibold">Skor: <span id="gameScore">0</span></span>
+                        <span class="bg-blue-100 px-3 py-1 rounded-full text-blue-600 font-semibold">Skor: <span
+                                id="gameScore">0</span></span>
                         <button onclick="backToGameSelection()" class="btn-secondary">Kembali</button>
                     </div>
                 </div>
-                
+
                 <div class="grid grid-cols-2 gap-8">
                     <div>
                         <h4 class="font-bold mb-4 text-center">Tarik gambar ini:</h4>
@@ -761,9 +861,10 @@
                         <div id="dropZones" class="space-y-4"></div>
                     </div>
                 </div>
-                
+
                 <div class="text-center mt-6">
-                    <button id="nextMatchingBtn" class="hidden btn-success font-bold" onclick="nextMatchingRound()">Lanjut ➡️</button>
+                    <button id="nextMatchingBtn" class="hidden btn-success font-bold"
+                        onclick="nextMatchingRound()">Lanjut ➡️</button>
                 </div>
             </div>
 
@@ -772,22 +873,25 @@
                 <div class="flex justify-between items-center mb-6">
                     <h3 class="title-font text-xl text-purple-600">Tunjuk Gambar yang Benar</h3>
                     <div class="flex items-center space-x-4">
-                        <span class="bg-blue-100 px-3 py-1 rounded-full text-blue-600 font-semibold">Skor: <span id="identificationScore">0</span></span>
+                        <span class="bg-blue-100 px-3 py-1 rounded-full text-blue-600 font-semibold">Skor: <span
+                                id="identificationScore">0</span></span>
                         <button onclick="backToGameSelection()" class="btn-secondary">Kembali</button>
                     </div>
                 </div>
-                
+
                 <div class="text-center mb-6">
                     <div class="bubble inline-block">
-                        <p class="text-lg font-bold text-yellow-800">🔊 Tunjuk gambar: <span id="targetWord" class="text-purple-600"></span></p>
+                        <p class="text-lg font-bold text-yellow-800">🔊 Tunjuk gambar: <span id="targetWord"
+                                class="text-purple-600"></span></p>
                         <button onclick="playAudio()" class="mt-2 btn-warning">🔊 Ulangi Suara</button>
                     </div>
                 </div>
-                
+
                 <div id="identificationOptions" class="grid grid-cols-3 gap-4 max-w-2xl mx-auto"></div>
-                
+
                 <div class="text-center mt-6">
-                    <button id="nextIdentificationBtn" class="hidden btn-success font-bold" onclick="nextIdentificationRound()">Lanjut ➡️</button>
+                    <button id="nextIdentificationBtn" class="hidden btn-success font-bold"
+                        onclick="nextIdentificationRound()">Lanjut ➡️</button>
                 </div>
             </div>
 
@@ -796,19 +900,20 @@
                 <div class="flex justify-between items-center mb-6">
                     <h3 class="title-font text-xl text-purple-600">Apa Ini?</h3>
                     <div class="flex items-center space-x-4">
-                        <span class="bg-blue-100 px-3 py-1 rounded-full text-blue-600 font-semibold">Skor: <span id="labelingScore">0</span></span>
+                        <span class="bg-blue-100 px-3 py-1 rounded-full text-blue-600 font-semibold">Skor: <span
+                                id="labelingScore">0</span></span>
                         <button onclick="backToGameSelection()" class="btn-secondary">Kembali</button>
                     </div>
                 </div>
-                
+
                 <div class="text-center">
                     <div class="bubble inline-block mb-6">
                         <p class="text-lg font-bold text-yellow-800">🔊 Apa ini?</p>
                         <button onclick="playAudio()" class="mt-2 btn-warning">🔊 Ulangi Suara</button>
                     </div>
-                    
+
                     <div id="labelingImage" class="mb-6"></div>
-                    
+
                     <div class="space-y-4">
                         <p class="text-lg">Anak menjawab secara lisan, lalu guru/orang tua memvalidasi:</p>
                         <div class="space-x-4">
@@ -816,16 +921,18 @@
                             <button onclick="validateAnswer(false)" class="btn-danger font-bold">❌ Salah</button>
                         </div>
                     </div>
-                    
+
                     <div class="text-center mt-6">
-                        <button id="nextLabelingBtn" class="hidden btn-success font-bold" onclick="nextLabelingRound()">Lanjut ➡️</button>
+                        <button id="nextLabelingBtn" class="hidden btn-success font-bold"
+                            onclick="nextLabelingRound()">Lanjut ➡️</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Feedback Modal -->
-        <div id="feedbackModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div id="feedbackModal"
+            class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
             <div class="bg-white rounded-xl p-8 max-w-md mx-4 text-center">
                 <div id="feedbackContent"></div>
                 <button onclick="closeFeedback()" class="mt-4 btn-primary">Tutup</button>
@@ -836,7 +943,7 @@
     <!-- Profile Section -->
     <div id="profileSection" class="hidden bg-white rounded-xl shadow-xl p-8 mb-6 game-container">
         <h2 class="title-font text-2xl text-center mb-6 text-purple-600">👤 Profil Pengguna</h2>
-        
+
         <div class="flex flex-col md:flex-row gap-8 mb-8">
             <div class="md:w-1/3">
                 <div class="bg-gradient-to-br from-purple-400 to-purple-600 rounded-xl p-6 text-center text-white">
@@ -846,17 +953,17 @@
                     <p class="text-lg mt-2">⭐ Skor: <span id="profileScore">0</span></p>
                 </div>
             </div>
-            
+
             <div class="md:w-2/3">
                 <h3 class="text-xl font-bold mb-4 text-purple-600">🛒 Toko Avatar</h3>
                 <p class="mb-4">Beli avatar baru dengan skor kamu! Setiap avatar berharga 100 poin.</p>
-                
+
                 <div id="avatarShop" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                     <!-- Avatar shop items will be populated by JavaScript -->
                 </div>
             </div>
         </div>
-        
+
         <div class="text-center">
             <button onclick="hideProfile()" class="btn-secondary flex items-center mx-auto">
                 <span>←</span>
@@ -891,7 +998,7 @@
             '👩': 'Mama', '👨': 'Papa', '👦': 'Kakak', '👴': 'Kakek', '👵': 'Nenek',
             '🛋️': 'Ruang Tamu', '🍳': 'Dapur', '🚗': 'Garasi',
             '🍽️': 'Makan', '🥤': 'Minum', '🛁': 'Mandi', '😴': 'Tidur', '📖': 'Baca Buku', '🦷': 'Sikat Gigi',
-            '1️⃣': 'Satu', '2️⃣': 'Dua', '3️⃣': 'Tiga', '4️⃣': 'Empat', '5️⃣': 'Lima', 
+            '1️⃣': 'Satu', '2️⃣': 'Dua', '3️⃣': 'Tiga', '4️⃣': 'Empat', '5️⃣': 'Lima',
             '6️⃣': 'Enam', '7️⃣': 'Tujuh', '8️⃣': 'Delapan', '9️⃣': 'Sembilan', '🔟': 'Sepuluh',
             '🔴': 'Merah', '🟡': 'Kuning', '🟢': 'Hijau', '🔵': 'Biru', '⚫': 'Hitam', '⚪': 'Putih',
             '👨‍⚕️': 'Dokter', '👩‍🏫': 'Guru', '👮': 'Polisi', '👨‍🍳': 'Koki', '👩‍🌾': 'Petani', '👨‍🔧': 'Montir',
@@ -938,37 +1045,37 @@
         let maxRounds = 6;
         let currentItems = [];
         let correctAnswers = 0;
-        
+
         // Game Results Tracking
         let gameResults = {
             matching: [],
             identification: [],
             labeling: []
         };
-        
+
         // Current game session results
         let currentSessionResults = {
             matching: [],
             identification: [],
             labeling: []
         };
-        
+
         // Your Google Cloud Text-to-Speech API Key
-        const GOOGLE_TTS_API_KEY = 'AIzaSyB0rTblD3yveKIVEEaHMBtu7rGI3Af2ql8'; 
+        const GOOGLE_TTS_API_KEY = 'AIzaSyB0rTblD3yveKIVEEaHMBtu7rGI3Af2ql8';
 
         // Initialize game
         function initGame() {
             // Load user progress
             loadUserProgress();
-            
+
             // Update UI with loaded progress
             document.getElementById('totalScore').textContent = totalScore;
             document.getElementById('currentLevel').textContent = currentLevel;
             updateLevelButtons();
-            
+
             // Load voices for Web Speech API
             loadVoices();
-            
+
             // Check if user is logged in and display profile
             const userProfile = localStorage.getItem('userProfile');
             if (userProfile) {
@@ -977,7 +1084,7 @@
                 document.getElementById('userClass').textContent = user.kelas;
                 document.getElementById('userProfile').classList.remove('hidden');
                 document.getElementById('loginLink').classList.add('hidden');
-                
+
                 // Play personalized welcome message
                 const welcomeText = `Selamat datang, ${user.namaLengkap} dari kelas ${user.kelas}! Aku Lingo, teman belajarmu. Mari kita lanjutkan belajar bahasa Indonesia dengan menyenangkan! Hari ke-${currentLevel}, skor kamu saat ini adalah ${totalScore}.`;
                 updateCharacterSpeech(welcomeText);
@@ -990,7 +1097,7 @@
                 }, 1000);
             }
         }
-        
+
         // Function to load user progress from localStorage
         function loadUserProgress() {
             const userProfile = localStorage.getItem('userProfile');
@@ -998,26 +1105,26 @@
                 const user = JSON.parse(userProfile);
                 const profileKey = user.profileKey;
                 const userData = localStorage.getItem(`userProgress_${profileKey}`);
-                
+
                 if (userData) {
                     const progress = JSON.parse(userData);
-                    
+
                     // Initialize game state with user progress
                     totalScore = progress.totalScore || 0;
                     currentLevel = progress.currentLevel || 1;
                     unlockedLevels = progress.unlockedLevels || [1];
-                    
+
                     // Set avatar if exists
                     if (progress.currentAvatar) {
                         document.querySelector('.character').textContent = progress.currentAvatar;
                     }
-                    
+
                     // Check if it's a new day to increment the level
                     const lastPlayed = new Date(progress.lastPlayed);
                     const today = new Date();
                     today.setHours(0, 0, 0, 0);
                     lastPlayed.setHours(0, 0, 0, 0);
-                    
+
                     // If it's a new day, increment the level
                     if (today > lastPlayed) {
                         currentLevel = Math.min(currentLevel + 1, 3); // Max level 3
@@ -1029,21 +1136,21 @@
                 }
             }
         }
-        
+
         // Function to save user progress to localStorage
         function saveUserProgress() {
             const userProfile = localStorage.getItem('userProfile');
             if (userProfile) {
                 const user = JSON.parse(userProfile);
                 const profileKey = user.profileKey;
-                
+
                 const progress = {
                     totalScore: totalScore,
                     currentLevel: currentLevel,
                     unlockedLevels: unlockedLevels,
                     lastPlayed: new Date().toDateString()
                 };
-                
+
                 // Add avatar data if it exists
                 const userData = localStorage.getItem(`userProgress_${profileKey}`);
                 if (userData) {
@@ -1055,7 +1162,7 @@
                         progress.currentAvatar = existingProgress.currentAvatar;
                     }
                 }
-                
+
                 localStorage.setItem(`userProgress_${profileKey}`, JSON.stringify(progress));
             }
         }
@@ -1063,7 +1170,7 @@
         function updateLevelButtons() {
             const level2Btn = document.getElementById('level2Btn');
             const level3Btn = document.getElementById('level3Btn');
-            
+
             if (unlockedLevels.includes(2)) {
                 level2Btn.disabled = false;
                 // Change to unlocked style
@@ -1073,7 +1180,7 @@
                 level2Btn.querySelector('span').className = 'bg-white text-green-500 px-2 py-1 rounded text-xs';
                 level2Btn.querySelector('.text-4xl').textContent = '⭐';
             }
-            
+
             if (unlockedLevels.includes(3)) {
                 level3Btn.disabled = false;
                 // Change to unlocked style
@@ -1083,7 +1190,7 @@
                 level3Btn.querySelector('span').className = 'bg-white text-green-500 px-2 py-1 rounded text-xs';
                 level3Btn.querySelector('.text-4xl').textContent = '🏆';
             }
-            
+
             // Save progress whenever level buttons are updated
             saveUserProgress();
         }
@@ -1091,30 +1198,30 @@
         function selectLevel(level) {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             if (!unlockedLevels.includes(level)) return;
-            
+
             currentLevel = level;
             document.getElementById('currentLevel').textContent = level;
             document.getElementById('levelSelection').classList.add('hidden');
             document.getElementById('gameArea').classList.remove('hidden');
-            
+
             // Give welcome message for level selection
             const welcomeMessages = {
                 1: "Selamat datang di Hari 1! Kamu akan belajar mengenal berbagai benda. Ayo mulai bermain!",
                 2: "Selamat datang di Hari 2! Kamu akan belajar kata dan angka. Ayo lanjutkan permainan!",
                 3: "Selamat datang di Hari 3! Kamu akan belajar membuat kalimat. Ayo tunjukkan kemampuanmu!"
             };
-            
+
             const welcomeMessage = welcomeMessages[level] || `Selamat datang di Hari ${level}! Ayo mulai bermain!`;
             updateCharacterSpeech(welcomeMessage);
-            
+
             // Speak the welcome message
             speakText(welcomeMessage);
-            
+
             // Save progress
             saveUserProgress();
-            
+
             // Automatically start with matching game after a short delay
             setTimeout(() => {
                 startGame('matching');
@@ -1125,18 +1232,18 @@
         function playTTSForItem(item) {
             // Get the item name
             const itemName = itemNames[item];
-            
+
             if (!itemName) {
                 console.error('Item name not found for item:', item);
                 return;
             }
-            
+
             // Use enhanced TTS function with fallback
             updateCharacterSpeech(`📢 Menghasilkan audio untuk ${itemName}...`);
-            
+
             // Try Google Cloud TTS first, fallback to Web Speech API
             speakText(itemName);
-            
+
             // Visual feedback - pulse animation
             const elements = document.querySelectorAll('.text-6xl');
             elements.forEach(el => {
@@ -1150,29 +1257,29 @@
         function showCategoryDetail(category) {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             document.getElementById('categoryOverview').classList.add('hidden');
             document.getElementById('categoryDetail').classList.remove('hidden');
             document.getElementById('playButtonContainer').classList.add('hidden');
-            
+
             // Add 10 points to total score when accessing material
             totalScore += 10;
             document.getElementById('totalScore').textContent = totalScore;
-            
+
             // Save progress
             saveUserProgress();
-            
+
             // Set category title
             document.getElementById('categoryTitle').textContent = categoryTitles[category];
-            
+
             // Get items for this category
             const items = gameData[category];
             const colorClass = categoryColors[category];
-            
+
             // Populate items
             const itemsContainer = document.getElementById('categoryItems');
             itemsContainer.innerHTML = '';
-            
+
             items.forEach(item => {
                 const itemDiv = document.createElement('div');
                 // Make animal category items even more vibrant
@@ -1185,26 +1292,26 @@
                     <div class="text-6xl mb-3">${item}</div>
                     <p class="font-bold text-lg">${itemNames[item]}</p>
                 `;
-                
+
                 // Add click functionality - play sound for all items using TTS and add score
                 itemDiv.onclick = () => {
                     // Stop any ongoing speech first
                     stopCurrentSpeech();
-                    
+
                     // Add 5 points for clicking on item
                     totalScore += 5;
                     document.getElementById('totalScore').textContent = totalScore;
-                    
+
                     // Save progress
                     saveUserProgress();
-                    
+
                     // Play TTS for all items
                     playTTSForItem(item);
                 };
-                
+
                 itemsContainer.appendChild(itemDiv);
             });
-            
+
             // Give welcome message for category detail
             updateCharacterSpeech(`Mari pelajari kategori ${categoryTitles[category]}! Klik setiap gambar untuk mendengar namanya!`);
             // Speak the welcome message
@@ -1214,7 +1321,7 @@
         function backToCategoryOverview() {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             document.getElementById('categoryDetail').classList.add('hidden');
             document.getElementById('categoryOverview').classList.remove('hidden');
             document.getElementById('playButtonContainer').classList.remove('hidden');
@@ -1226,7 +1333,7 @@
         function goToLevelSelection() {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             document.getElementById('vocabularySection').classList.add('hidden');
             document.getElementById('levelSelection').classList.remove('hidden');
             updateCharacterSpeech('Bagus! Sekarang kamu sudah mengenal kosa kata. Pilih level yang ingin kamu mainkan!');
@@ -1237,7 +1344,7 @@
         function backToVocabulary() {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             document.getElementById('levelSelection').classList.add('hidden');
             document.getElementById('vocabularySection').classList.remove('hidden');
             updateCharacterSpeech('Kembali ke pelajaran kosa kata.');
@@ -1248,19 +1355,19 @@
         function backToLevelSelection() {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             // Remove results container if it exists
             const resultsContainer = document.getElementById('gameResults');
             if (resultsContainer) {
                 resultsContainer.remove();
             }
-            
+
             document.getElementById('gameArea').classList.add('hidden');
             document.getElementById('levelSelection').classList.remove('hidden');
             updateCharacterSpeech('Halo! Aku Lingo! Mari belajar bersama!');
             // Speak the message
             speakText('Halo! Aku Lingo! Mari belajar bersama!');
-            
+
             // Reset current session results for next play
             currentSessionResults = {
                 matching: [],
@@ -1272,28 +1379,28 @@
         function startGame(gameType) {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             currentGameType = gameType;
             currentRound = 0;
             gameScore = 0;
             correctAnswers = 0;
-            
+
             // Hide all game sections first
             document.getElementById('gameTypeSelection').classList.add('hidden');
             document.getElementById('matchingGame').classList.add('hidden');
             document.getElementById('identificationGame').classList.add('hidden');
             document.getElementById('labelingGame').classList.add('hidden');
-            
+
             // Give welcome message for each game type
             const gameMessages = {
                 'matching': "Permainan mencocokkan gambar! Tarik gambar ke tempat yang sama!",
                 'identification': "Permainan identifikasi benda! Dengarkan baik-baik dan tunjuk gambar yang benar!",
                 'labeling': "Permainan melabel benda! Lihat gambar dan katakan apa itu!"
             };
-            
+
             const gameMessage = gameMessages[gameType] || "Ayo mulai bermain!";
             updateCharacterSpeech(gameMessage);
-            
+
             if (gameType === 'matching') {
                 document.getElementById('matchingGame').classList.remove('hidden');
                 // Speak the game introduction
@@ -1316,25 +1423,25 @@
             currentRound++;
             const roundSizes = [1, 2, 4, 6];
             const currentSize = roundSizes[currentRound - 1];
-            
+
             updateCharacterSpeech(`Putaran ${currentRound}: Cocokkan ${currentSize} gambar! Tarik gambar ke tempat yang sama! 🎯`);
-            
+
             // Get random items from all categories
             const allItems = Object.values(gameData).flat();
             currentItems = shuffleArray(allItems).slice(0, currentSize);
-            
+
             setupMatchingRound();
         }
 
         function setupMatchingRound() {
             const dragContainer = document.getElementById('dragItems');
             const dropContainer = document.getElementById('dropZones');
-            
+
             dragContainer.innerHTML = '';
             dropContainer.innerHTML = '';
-            
+
             const shuffledItems = shuffleArray([...currentItems]);
-            
+
             // Create drag items
             shuffledItems.forEach((item, index) => {
                 const dragItem = document.createElement('div');
@@ -1342,18 +1449,18 @@
                 dragItem.draggable = true;
                 dragItem.dataset.item = item;
                 dragItem.innerHTML = `<div class="text-4xl mb-2">${item}</div><p class="text-sm font-semibold">${itemNames[item]}</p>`;
-                
+
                 dragItem.addEventListener('dragstart', handleDragStart);
                 dragContainer.appendChild(dragItem);
             });
-            
+
             // Create drop zones
             currentItems.forEach((item, index) => {
                 const dropZone = document.createElement('div');
                 dropZone.className = 'drop-zone bg-gray-100 p-4 rounded-lg text-center min-h-24 flex items-center justify-center';
                 dropZone.dataset.target = item;
                 dropZone.innerHTML = `<div class="text-4xl">${item}</div>`;
-                
+
                 dropZone.addEventListener('dragover', handleDragOver);
                 dropZone.addEventListener('drop', handleDrop);
                 dropContainer.appendChild(dropZone);
@@ -1373,10 +1480,10 @@
             e.preventDefault();
             const dropZone = e.target.closest('.drop-zone');
             dropZone.classList.remove('drag-over');
-            
+
             const draggedItem = e.dataTransfer.getData('text/plain');
             const targetItem = dropZone.dataset.target;
-            
+
             // Record the result
             const result = {
                 question: itemNames[targetItem],
@@ -1385,22 +1492,22 @@
                 timestamp: new Date()
             };
             currentSessionResults.matching.push(result);
-            
+
             if (draggedItem === targetItem) {
                 // Correct match
                 dropZone.classList.add('correct-answer');
                 dropZone.innerHTML = `<div class="text-4xl">${draggedItem}</div><p class="text-green-600 font-bold">✅ Benar!</p>`;
-                
+
                 // Remove the dragged item
                 const dragItem = document.querySelector(`[data-item="${draggedItem}"]`);
                 if (dragItem) dragItem.remove();
-                
+
                 correctAnswers++;
                 gameScore += 10;
                 document.getElementById('gameScore').textContent = gameScore;
-                
+
                 showFeedback(true, `Bagus sekali! ${itemNames[draggedItem]} cocok! 🎉`);
-                
+
                 // Check if all items are matched
                 if (correctAnswers === currentItems.length) {
                     setTimeout(() => {
@@ -1424,7 +1531,7 @@
             if (speechSynthesis.speaking) {
                 speechSynthesis.cancel();
             }
-            
+
             document.getElementById('nextMatchingBtn').classList.add('hidden');
             correctAnswers = 0;
             startMatchingGame();
@@ -1439,20 +1546,20 @@
         function setupIdentificationRound() {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             const allItems = Object.values(gameData).flat();
             const targetItem = allItems[Math.floor(Math.random() * allItems.length)];
             const distractors = allItems.filter(item => item !== targetItem).slice(0, 2);
             const options = shuffleArray([targetItem, ...distractors]);
-            
+
             document.getElementById('targetWord').textContent = itemNames[targetItem];
-            
+
             // Speak the target word for identification
             speakText(`Tunjuk gambar: ${itemNames[targetItem]}`);
-            
+
             const optionsContainer = document.getElementById('identificationOptions');
             optionsContainer.innerHTML = '';
-            
+
             options.forEach(item => {
                 const option = document.createElement('button');
                 option.className = 'card-category card-hover bg-gradient-to-br from-blue-400 to-blue-600 p-6 rounded-xl';
@@ -1460,7 +1567,7 @@
                 option.onclick = () => {
                     // Stop any ongoing speech first
                     stopCurrentSpeech();
-                    
+
                     // Play TTS for all items
                     playTTSForItem(item);
                     checkIdentification(item, targetItem);
@@ -1472,7 +1579,7 @@
         function checkIdentification(selected, target) {
             const buttons = document.querySelectorAll('#identificationOptions button');
             buttons.forEach(btn => btn.disabled = true);
-            
+
             // Record the result
             const result = {
                 question: `Tunjuk gambar: ${itemNames[target]}`,
@@ -1481,13 +1588,13 @@
                 timestamp: new Date()
             };
             currentSessionResults.identification.push(result);
-            
+
             if (selected === target) {
                 event.target.classList.add('correct-answer');
                 gameScore += 15;
                 document.getElementById('identificationScore').textContent = gameScore;
                 showFeedback(true, `Hebat! Kamu benar memilih ${itemNames[target]}! 🌟`);
-                
+
                 setTimeout(() => {
                     if (currentRound < 10) {
                         document.getElementById('nextIdentificationBtn').classList.remove('hidden');
@@ -1498,7 +1605,7 @@
             } else {
                 event.target.classList.add('wrong-answer');
                 showFeedback(false, `Bukan ${itemNames[selected]}. Coba dengarkan lagi! Yang benar adalah ${itemNames[target]} 🎧`);
-                
+
                 setTimeout(() => {
                     buttons.forEach(btn => {
                         btn.disabled = false;
@@ -1513,7 +1620,7 @@
             if (speechSynthesis.speaking) {
                 speechSynthesis.cancel();
             }
-            
+
             document.getElementById('nextIdentificationBtn').classList.add('hidden');
             startIdentificationGame();
         }
@@ -1527,13 +1634,13 @@
         function setupLabelingRound() {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             const allItems = Object.values(gameData).flat();
             const currentItem = allItems[Math.floor(Math.random() * allItems.length)];
-            
+
             // Speak the question "Apa ini?"
             speakText("Apa ini?");
-            
+
             const imageContainer = document.getElementById('labelingImage');
             imageContainer.innerHTML = `
                 <div class="bg-gray-100 p-8 rounded-xl inline-block">
@@ -1541,7 +1648,7 @@
                     <p class="text-lg text-gray-600">Jawaban yang benar: <strong>${itemNames[currentItem]}</strong></p>
                 </div>
             `;
-            
+
             // Store current item for validation
             imageContainer.dataset.currentItem = currentItem;
         }
@@ -1549,12 +1656,12 @@
         function validateAnswer(isCorrect) {
             const buttons = document.querySelectorAll('#labelingGame .space-x-4 button');
             buttons.forEach(btn => btn.disabled = true);
-            
+
             // Get current item for recording result
             const currentItemElement = document.getElementById('labelingImage');
             const currentItem = currentItemElement.dataset.currentItem;
             const correctAnswer = itemNames[currentItem];
-            
+
             // Record the result
             const result = {
                 question: "Apa ini?",
@@ -1564,7 +1671,7 @@
                 timestamp: new Date()
             };
             currentSessionResults.labeling.push(result);
-            
+
             if (isCorrect) {
                 gameScore += 20;
                 document.getElementById('labelingScore').textContent = gameScore;
@@ -1572,7 +1679,7 @@
             } else {
                 showFeedback(false, `Tidak apa-apa! Jawabannya adalah "${itemNames[currentItem]}". Coba lagi! 💪`);
             }
-            
+
             setTimeout(() => {
                 if (currentRound < 10) {
                     document.getElementById('nextLabelingBtn').classList.remove('hidden');
@@ -1587,7 +1694,7 @@
             if (speechSynthesis.speaking) {
                 speechSynthesis.cancel();
             }
-            
+
             document.getElementById('nextLabelingBtn').classList.add('hidden');
             const buttons = document.querySelectorAll('#labelingGame .space-x-4 button');
             buttons.forEach(btn => btn.disabled = false);
@@ -1597,33 +1704,33 @@
         function completeGame() {
             totalScore += gameScore;
             document.getElementById('totalScore').textContent = totalScore;
-            
+
             // Save current session results to overall results
             gameResults.matching = [...gameResults.matching, ...currentSessionResults.matching];
             gameResults.identification = [...gameResults.identification, ...currentSessionResults.identification];
             gameResults.labeling = [...gameResults.labeling, ...currentSessionResults.labeling];
-            
+
             // Save progress
             saveUserProgress();
-            
+
             // Check if this is the completion of all three games in sequence
             if (currentGameType === 'labeling') {
                 // All games completed, unlock next level
                 if (!unlockedLevels.includes(currentLevel + 1) && currentLevel < 3) {
                     unlockedLevels.push(currentLevel + 1);
                     updateLevelButtons();
-                    
+
                     showFeedback(true, `🎉 SELAMAT! Kamu telah menyelesaikan semua permainan di Hari ${currentLevel}! Hari ${currentLevel + 1} sekarang terbuka! Skor total: ${totalScore}`);
-                    
+
                     // Create confetti celebration effect
                     createConfetti();
                 } else {
                     showFeedback(true, `🎊 Semua permainan selesai! Skor total: ${totalScore}. Hebat sekali!`);
-                    
+
                     // Create confetti celebration effect
                     createConfetti();
                 }
-                
+
                 // Show results summary after a delay
                 setTimeout(() => {
                     closeFeedback();
@@ -1633,7 +1740,7 @@
                 // Move to next game in sequence
                 let nextGame = '';
                 let nextGameName = '';
-                
+
                 if (currentGameType === 'matching') {
                     nextGame = 'identification';
                     nextGameName = 'Identifikasi Benda';
@@ -1641,9 +1748,9 @@
                     nextGame = 'labeling';
                     nextGameName = 'Melabel Benda';
                 }
-                
+
                 showFeedback(true, `🎊 ${currentGameType === 'matching' ? 'Mencocokkan Gambar' : 'Identifikasi Benda'} selesai! Skor: ${gameScore}. Lanjut ke ${nextGameName}!`);
-                
+
                 setTimeout(() => {
                     startGame(nextGame);
                 }, 3000);
@@ -1655,12 +1762,12 @@
             if (speechSynthesis.speaking) {
                 speechSynthesis.cancel();
             }
-            
+
             document.getElementById('matchingGame').classList.add('hidden');
             document.getElementById('identificationGame').classList.add('hidden');
             document.getElementById('labelingGame').classList.add('hidden');
             document.getElementById('gameTypeSelection').classList.remove('hidden');
-            
+
             // Reset current session results for this game type
             if (currentGameType === 'matching') {
                 currentSessionResults.matching = [];
@@ -1674,14 +1781,14 @@
         function showGameResults() {
             document.getElementById('gameResults').classList.remove('hidden');
             document.getElementById('gameTypeSelection').classList.add('hidden');
-            
+
             // Display results for each game type
             const gameTypes = ['matching', 'identification', 'labeling'];
             gameTypes.forEach(type => {
                 const results = gameResults[type];
                 const container = document.getElementById(`${type}Results`);
                 container.innerHTML = '';
-                
+
                 results.forEach(result => {
                     const resultElement = document.createElement('div');
                     resultElement.classList.add('result-item');
@@ -1703,11 +1810,11 @@
         }
 
         function saveUserProgress() {
-            localStorage.setItem('lingoFunGameResults', JSON.stringify(gameResults));
+            localStorage.setItem('kaPinGameResults', JSON.stringify(gameResults));
         }
 
         function loadUserProgress() {
-            const savedResults = localStorage.getItem('lingoFunGameResults');
+            const savedResults = localStorage.getItem('kaPinGameResults');
             if (savedResults) {
                 gameResults = JSON.parse(savedResults);
             }
@@ -1742,19 +1849,19 @@
             if (speechSynthesis.speaking) {
                 speechSynthesis.cancel();
             }
-            
+
             // Remove results container if it exists
             const resultsContainer = document.getElementById('gameResults');
             if (resultsContainer) {
                 resultsContainer.remove();
             }
-            
+
             document.getElementById('gameArea').classList.add('hidden');
             document.getElementById('levelSelection').classList.remove('hidden');
             updateCharacterSpeech('Halo! Aku Lingo! Mari belajar bersama!');
             // Speak the message
             speakText('Halo! Aku Lingo! Mari belajar bersama!');
-            
+
             // Reset current session results for next play
             currentSessionResults = {
                 matching: [],
@@ -1766,10 +1873,10 @@
         function showFeedback(isCorrect, message) {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             const modal = document.getElementById('feedbackModal');
             const content = document.getElementById('feedbackContent');
-            
+
             if (isCorrect) {
                 content.innerHTML = `
                     <div class="text-6xl mb-4">🎉</div>
@@ -1789,14 +1896,14 @@
                     <div class="text-4xl mt-4">💪</div>
                 `;
             }
-            
+
             modal.classList.remove('hidden');
-            
+
             // Clean message from emojis before speaking
             const cleanMessage = message.replace(/\p{Emoji_Presentation}/gu, '').trim();
             // Speak the feedback message using enhanced TTS
             speakText(cleanMessage);
-            
+
             // Auto close after 3 seconds
             setTimeout(() => {
                 closeFeedback();
@@ -1808,7 +1915,7 @@
             if (speechSynthesis.speaking) {
                 speechSynthesis.cancel();
             }
-            
+
             document.getElementById('feedbackModal').classList.add('hidden');
         }
 
@@ -1821,12 +1928,12 @@
             if (speechSynthesis.speaking) {
                 speechSynthesis.cancel();
             }
-            
+
             // Simulate audio play with visual feedback
             const button = event.target;
             button.classList.add('animate-pulse');
             setTimeout(() => button.classList.remove('animate-pulse'), 1000);
-            
+
             // Play relevant audio based on current game type
             if (currentGameType === 'identification') {
                 const targetWord = document.getElementById('targetWord').textContent;
@@ -1846,18 +1953,18 @@
         function playTTSForItem(item) {
             // Get the item name
             const itemName = itemNames[item];
-            
+
             if (!itemName) {
                 console.error('Item name not found for item:', item);
                 return;
             }
-            
+
             // Use enhanced TTS function with fallback
             updateCharacterSpeech(`📢 Menghasilkan audio untuk ${itemName}...`);
-            
+
             // Try Google Cloud TTS first, fallback to Web Speech API
             speakText(itemName);
-            
+
             // Visual feedback - pulse animation
             const elements = document.querySelectorAll('.text-6xl');
             elements.forEach(el => {
@@ -1879,15 +1986,15 @@
         async function speakText(text) {
             // Stop any ongoing speech first
             stopCurrentSpeech();
-            
+
             // Clean text from emojis and special characters for better TTS
             const cleanText = text.replace(/[^\p{L}\p{N}\s.,!?]/gu, '').trim();
-            
+
             if (!cleanText) {
                 console.warn('No text to speak');
                 return;
             }
-            
+
             if (!GOOGLE_TTS_API_KEY) {
                 console.error("Google Cloud TTS API Key is not set.");
                 // Fallback to Web Speech API without showing error message
@@ -1903,7 +2010,7 @@
             const requestBody = {
                 input: { text: cleanText },
                 voice: { languageCode: languageCode, name: voiceName, ssmlGender: 'FEMALE' },
-                audioConfig: { 
+                audioConfig: {
                     audioEncoding: 'MP3',
                     speakingRate: 0.9,
                     pitch: 0.0
@@ -1950,37 +2057,37 @@
         function fallbackToWebSpeech(text) {
             // Stop any ongoing speech first
             stopCurrentSpeech();
-            
+
             // Check if speech synthesis is supported
             if ('speechSynthesis' in window) {
                 // Get Indonesian voice
                 const voices = speechSynthesis.getVoices();
                 let indonesianVoice = null;
-                
+
                 // Try to find the best Indonesian female voice
                 // Priority order: Indonesian language, female gender, Google voices
                 const preferredVoices = voices.filter(voice => {
                     return (voice.lang.includes('id') || voice.name.includes('Indonsian') || voice.lang.includes('ID')) &&
-                           (voice.name.includes('Female') || voice.name.includes('Perempuan') || voice.gender === 'female' || voice.name.includes('Google'));
+                        (voice.name.includes('Female') || voice.name.includes('Perempuan') || voice.gender === 'female' || voice.name.includes('Google'));
                 });
-                
+
                 // If no specific preferred voice found, try any Indonesian voice
                 if (preferredVoices.length > 0) {
                     indonesianVoice = preferredVoices[0];
                 } else {
                     // Fallback to any Indonesian voice
-                    indonesianVoice = voices.find(voice => 
+                    indonesianVoice = voices.find(voice =>
                         voice.lang.includes('id') || voice.name.includes('Indonesian') || voice.lang.includes('ID')
                     );
                 }
-                
+
                 // Create speech utterance
                 const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = 'id-ID';
                 utterance.rate = 0.9; // Slightly slower for better clarity
                 utterance.pitch = 1.0;
                 utterance.volume = 1.0;
-                
+
                 // Use Indonesian voice if available
                 if (indonesianVoice) {
                     utterance.voice = indonesianVoice;
@@ -1990,22 +2097,22 @@
                     console.warn('No Indonesian voice found, using default voice');
                     updateCharacterSpeech(`🔊 ${text}`);
                 }
-                
+
                 // Event listeners
                 utterance.onstart = () => {
                     // Already updated speech above
                 };
-                
+
                 utterance.onend = () => {
                     console.log('Speech synthesis finished');
                 };
-                
+
                 utterance.onerror = (event) => {
                     console.error('Web Speech API error:', event);
                     // Don't show error message to user, just log it
                     console.error('Web Speech API error details:', event.error);
                 };
-                
+
                 // Speak the text
                 speechSynthesis.speak(utterance);
             } else {
@@ -2017,7 +2124,7 @@
 
         // Function to test TTS functionality
         function testTTS() {
-            const testText = "Halo! Selamat datang di LingoFun, aplikasi belajar bahasa Indonesia yang menyenangkan!";
+            const testText = "Halo! Selamat datang di KaPin, aplikasi belajar bahasa Indonesia yang menyenangkan!";
             updateCharacterSpeech("🔧 Mengujikan fungsi TTS...");
             fallbackToWebSpeech(testText);
         }
@@ -2046,21 +2153,21 @@
             // Speak the message
             speakText('Bagus! Sekarang kamu sudah mengenal kosa kata. Pilih level yang ingin kamu mainkan!');
         }
-        
+
         function showGameResults() {
             // Hide game area and show results
             document.getElementById('gameArea').classList.add('hidden');
-            
+
             // Create results container
             const resultsContainer = document.createElement('div');
             resultsContainer.id = 'gameResults';
             resultsContainer.className = 'bg-white rounded-xl shadow-xl p-8 mb-6 game-container';
-            
+
             // Calculate statistics
             const matchingStats = calculateStats(currentSessionResults.matching);
             const identificationStats = calculateStats(currentSessionResults.identification);
             const labelingStats = calculateStats(currentSessionResults.labeling);
-            
+
             // Create results HTML
             resultsContainer.innerHTML = `
                 <h2 class="title-font text-2xl text-center mb-6 text-purple-600">📊 Hasil Permainan Level ${currentLevel}</h2>
@@ -2132,29 +2239,29 @@
                     </button>
                 </div>
             `;
-            
+
             // Insert results before the feedback modal
             const gameContainer = document.querySelector('.max-w-6xl.mx-auto.p-6');
             gameContainer.appendChild(resultsContainer);
         }
-        
+
         function calculateStats(results) {
             const correct = results.filter(r => r.correct).length;
             const incorrect = results.filter(r => !r.correct).length;
             const total = results.length;
             return { correct, incorrect, total };
         }
-        
+
         function downloadResultsAsPDF() {
             // Get the results container
             const resultsElement = document.getElementById('gameResults');
-            
+
             // Use html2canvas to capture the element
             html2canvas(resultsElement).then(canvas => {
                 // Create PDF using jsPDF
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF('p', 'mm', 'a4');
-                
+
                 // Calculate dimensions
                 const imgData = canvas.toDataURL('image/png');
                 const imgWidth = 210; // A4 width in mm
@@ -2162,11 +2269,11 @@
                 const imgHeight = canvas.height * imgWidth / canvas.width;
                 let heightLeft = imgHeight;
                 let position = 0;
-                
+
                 // Add image to PDF
                 pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
                 heightLeft -= pageHeight;
-                
+
                 // Add additional pages if needed
                 while (heightLeft >= 0) {
                     position = heightLeft - imgHeight;
@@ -2174,27 +2281,27 @@
                     pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
                     heightLeft -= pageHeight;
                 }
-                
+
                 // Save the PDF
                 pdf.save(`Hasil_Permainan_Level_${currentLevel}_${new Date().toLocaleDateString('id-ID')}.pdf`);
             });
         }
-        
+
         function backToLevelSelectionFromResults() {
             // Remove results container
             const resultsContainer = document.getElementById('gameResults');
             if (resultsContainer) {
                 resultsContainer.remove();
             }
-            
+
             // Show level selection
             backToLevelSelection();
         }
-        
+
         // Create confetti celebration effect
         function createConfetti() {
             const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
-            
+
             for (let i = 0; i < 100; i++) {
                 const confetti = document.createElement('div');
                 confetti.className = 'confetti-celebration';
@@ -2204,57 +2311,57 @@
                 confetti.style.height = Math.random() * 10 + 5 + 'px';
                 confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
                 document.body.appendChild(confetti);
-                
+
                 // Remove confetti after animation completes
                 setTimeout(() => {
                     confetti.remove();
                 }, 5000);
             }
         }
-        
+
         function logout() {
             // Stop any ongoing speech
             stopCurrentSpeech();
-            
+
             // Remove user profile from localStorage
             localStorage.removeItem('userProfile');
-            
+
             // Hide user profile and show login link
             document.getElementById('userProfile').classList.add('hidden');
             document.getElementById('loginLink').classList.remove('hidden');
-            
+
             // Show logout message
             updateCharacterSpeech('Anda telah berhasil logout. Sampai jumpa!');
             speakText('Anda telah berhasil logout. Sampai jumpa!');
-            
+
             // Redirect to login page after a short delay
             setTimeout(() => {
                 window.location.href = 'login.html';
             }, 2000);
         }
-        
+
         // Profile functions
         function showProfile() {
             // Hide other sections
             document.getElementById('vocabularySection').classList.add('hidden');
             document.getElementById('levelSelection').classList.add('hidden');
             document.getElementById('gameArea').classList.add('hidden');
-            
+
             // Show profile section
             document.getElementById('profileSection').classList.remove('hidden');
-            
+
             // Load profile data
             loadProfileData();
         }
-        
+
         function hideProfile() {
             // Hide profile section
             document.getElementById('profileSection').classList.add('hidden');
-            
+
             // Show vocabulary section by default
             document.getElementById('vocabularySection').classList.remove('hidden');
         }
-        
+
         function loadProfileData() {
             const userProfile = localStorage.getItem('userProfile');
             if (userProfile) {
@@ -2262,38 +2369,38 @@
                 document.getElementById('profileName').textContent = user.namaLengkap;
                 document.getElementById('profileClass').textContent = user.kelas;
                 document.getElementById('profileScore').textContent = totalScore;
-                
+
                 // Load avatar data
                 loadAvatarData();
             }
         }
-        
+
         function loadAvatarData() {
             const userProfile = localStorage.getItem('userProfile');
             if (userProfile) {
                 const user = JSON.parse(userProfile);
                 const profileKey = user.profileKey;
                 const userData = localStorage.getItem(`userProgress_${profileKey}`);
-                
+
                 if (userData) {
                     const progress = JSON.parse(userData);
                     const ownedAvatars = progress.ownedAvatars || ['🐱']; // Default avatar
                     const currentAvatar = progress.currentAvatar || '🐱';
-                    
+
                     // Display current avatar
                     document.getElementById('currentAvatar').textContent = currentAvatar;
                     document.querySelector('.character').textContent = currentAvatar;
-                    
+
                     // Display avatar shop
                     displayAvatarShop(ownedAvatars);
                 }
             }
         }
-        
+
         function displayAvatarShop(ownedAvatars) {
             const avatarShop = document.getElementById('avatarShop');
             avatarShop.innerHTML = '';
-            
+
             // Available avatars with prices
             const avatars = [
                 { emoji: '🐱', price: 0, name: 'Kucing' },      // Free
@@ -2307,14 +2414,14 @@
                 { emoji: '🐢', price: 100, name: 'Kura-kura' },
                 { emoji: '🐙', price: 100, name: 'Gurita' }
             ];
-            
+
             avatars.forEach(avatar => {
                 const avatarElement = document.createElement('div');
                 avatarElement.className = 'card-category card-hover p-4 rounded-lg cursor-pointer text-center';
-                
+
                 const isOwned = ownedAvatars.includes(avatar.emoji);
                 const canAfford = totalScore >= avatar.price;
-                
+
                 if (avatar.price === 0 || isOwned) {
                     // Free or owned avatar
                     avatarElement.classList.add('bg-gradient-to-br', 'from-green-400', 'to-green-600');
@@ -2323,7 +2430,7 @@
                         <p class="font-bold">${avatar.name}</p>
                         <p class="text-sm">${avatar.price === 0 ? 'Gratis' : 'Dimiliki'}</p>
                     `;
-                    
+
                     avatarElement.onclick = () => selectAvatar(avatar.emoji);
                 } else if (canAfford) {
                     // Affordable avatar
@@ -2344,25 +2451,25 @@
                         <p class="text-xs mt-1">Skor tidak cukup</p>
                     `;
                 }
-                
+
                 avatarShop.appendChild(avatarElement);
             });
         }
-        
+
         function buyAvatar(avatar, price) {
             if (totalScore >= price) {
                 // Deduct price from score
                 totalScore -= price;
                 document.getElementById('totalScore').textContent = totalScore;
                 document.getElementById('profileScore').textContent = totalScore;
-                
+
                 // Update user progress
                 const userProfile = localStorage.getItem('userProfile');
                 if (userProfile) {
                     const user = JSON.parse(userProfile);
                     const profileKey = user.profileKey;
                     const userData = localStorage.getItem(`userProgress_${profileKey}`);
-                    
+
                     if (userData) {
                         const progress = JSON.parse(userData);
                         if (!progress.ownedAvatars) {
@@ -2372,9 +2479,9 @@
                             progress.ownedAvatars.push(avatar);
                         }
                         progress.totalScore = totalScore; // Update score
-                        
+
                         localStorage.setItem(`userProgress_${profileKey}`, JSON.stringify(progress));
-                        
+
                         // Update UI
                         loadAvatarData();
                         updateCharacterSpeech(`Berhasil membeli avatar ${avatar}!`);
@@ -2386,7 +2493,7 @@
                 speakText('Skor tidak cukup untuk membeli avatar ini!');
             }
         }
-        
+
         function selectAvatar(avatar) {
             // Update user progress
             const userProfile = localStorage.getItem('userProfile');
@@ -2394,24 +2501,24 @@
                 const user = JSON.parse(userProfile);
                 const profileKey = user.profileKey;
                 const userData = localStorage.getItem(`userProgress_${profileKey}`);
-                
+
                 if (userData) {
                     const progress = JSON.parse(userData);
                     progress.currentAvatar = avatar;
-                    
+
                     localStorage.setItem(`userProgress_${profileKey}`, JSON.stringify(progress));
-                    
+
                     // Update current avatar display
                     document.getElementById('currentAvatar').textContent = avatar;
                     document.querySelector('.character').textContent = avatar;
-                    
+
                     // Update UI
                     updateCharacterSpeech(`Avatar diubah menjadi ${avatar}!`);
                     speakText(`Avatar diubah menjadi ${avatar}!`);
                 }
             }
         }
-        
+
         // Function to load and initialize voices for Web Speech API
         function loadVoices() {
             // Function to set up voices once they're available
@@ -2419,11 +2526,11 @@
                 const voices = speechSynthesis.getVoices();
                 console.log('Voices loaded:', voices.length);
                 // Log available Indonesian voices
-                const indonesianVoices = voices.filter(voice => 
+                const indonesianVoices = voices.filter(voice =>
                     voice.lang.includes('id') || voice.name.includes('Indonesian') || voice.lang.includes('ID')
                 );
                 console.log('Indonesian voices available:', indonesianVoices);
-                
+
                 // If we have Indonesian voices, show a message
                 if (indonesianVoices.length > 0) {
                     console.log('Indonesian voices found, TTS will use local voice');
@@ -2431,22 +2538,23 @@
                     console.warn('No Indonesian voices found, TTS may use accented English');
                 }
             }
-            
+
             // Check if voices are already loaded
             if (speechSynthesis.getVoices().length > 0) {
                 setupVoices();
                 return;
             }
-            
+
             // Wait for voices to be loaded
             if (speechSynthesis.onvoiceschanged !== undefined) {
                 speechSynthesis.onvoiceschanged = setupVoices;
             }
         }
-        
+
         // Initialize game when page loads
         // This should be at the end of the file
         initGame();
     </script>
 </body>
+
 </html>

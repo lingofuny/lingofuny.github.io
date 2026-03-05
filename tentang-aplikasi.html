@@ -1,53 +1,70 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tentang Aplikasi - LingoFun</title>
+    <title>Tentang Aplikasi - KaPin</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap');
-        
+
         .game-font {
             font-family: 'Nunito', sans-serif;
         }
-        
+
         .title-font {
             font-family: 'Fredoka One', cursive;
         }
-        
+
         .rainbow-bg {
             background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #c2e9fb, #a1c4fd);
             background-size: 400% 400%;
             animation: rainbow 10s ease infinite;
         }
-        
+
         @keyframes rainbow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
         }
-        
+
         .card-hover {
             transition: all 0.3s ease;
             transform: translateY(0);
         }
-        
+
         .card-hover:hover {
             transform: translateY(-10px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
         }
-        
+
         .pulse-glow {
             animation: pulseGlow 2s infinite;
         }
-        
+
         @keyframes pulseGlow {
-            0% { box-shadow: 0 0 5px #fff; }
-            50% { box-shadow: 0 0 20px #4ade80, 0 0 30px #22d3ee; }
-            100% { box-shadow: 0 0 5px #fff; }
+            0% {
+                box-shadow: 0 0 5px #fff;
+            }
+
+            50% {
+                box-shadow: 0 0 20px #4ade80, 0 0 30px #22d3ee;
+            }
+
+            100% {
+                box-shadow: 0 0 5px #fff;
+            }
         }
-        
+
         /* Animated background circles */
         .animated-bg {
             position: fixed;
@@ -58,7 +75,7 @@
             z-index: -1;
             overflow: hidden;
         }
-        
+
         .circle {
             position: absolute;
             border-radius: 50%;
@@ -66,26 +83,31 @@
             opacity: 0.7;
             animation: moveCircle linear infinite;
         }
-        
+
         @keyframes moveCircle {
             0% {
                 transform: translate(0, 0) rotate(0deg);
             }
+
             25% {
                 transform: translate(100px, 150px) rotate(90deg);
             }
+
             50% {
                 transform: translate(200px, 50px) rotate(180deg);
             }
+
             75% {
                 transform: translate(150px, 200px) rotate(270deg);
             }
+
             100% {
                 transform: translate(0, 0) rotate(360deg);
             }
         }
     </style>
 </head>
+
 <body class="min-h-screen game-font">
     <!-- Animated Background Elements -->
     <div class="animated-bg" id="animatedBackground"></div>
@@ -93,9 +115,13 @@
     <!-- Header -->
     <div class="bg-white shadow-lg p-4 rainbow-bg relative">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 relative z-10">
-            <h1 class="title-font text-2xl sm:text-3xl text-purple-600">🎮 LingoFun</h1>
+            <div class="flex flex-col items-center sm:items-start">
+                <h1 class="title-font text-2xl sm:text-3xl text-purple-600">🎮 KaPin</h1>
+                <span class="text-xs sm:text-sm text-purple-500 font-bold -mt-1">Kata Pintar</span>
+            </div>
             <div class="flex items-center space-x-2 sm:space-x-4">
-                <a href="index.html" class="btn-warning flex items-center space-x-1 sm:space-x-2 px-2 py-1 sm:px-4 sm:py-2 text-sm sm:text-base">
+                <a href="index.html"
+                    class="btn-warning flex items-center space-x-1 sm:space-x-2 px-2 py-1 sm:px-4 sm:py-2 text-sm sm:text-base">
                     <span>←</span>
                     <span>Kembali</span>
                 </a>
@@ -107,32 +133,34 @@
     <div class="max-w-6xl mx-auto p-6">
         <div class="bg-white rounded-xl shadow-xl p-8 mb-6 game-container">
             <h2 class="title-font text-3xl text-center mb-8 text-purple-600">Tentang Aplikasi</h2>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                 <div class="card-hover bg-gradient-to-br from-purple-100 to-purple-200 p-6 rounded-xl">
                     <h3 class="text-xl font-bold mb-4 text-purple-700">🎯 Tujuan Aplikasi</h3>
                     <p class="text-gray-700">
-                        LingoFun dirancang untuk membantu anak-anak belajar bahasa Indonesia dengan cara yang menyenangkan dan interaktif. 
-                        Aplikasi ini menggunakan berbagai permainan edukatif untuk meningkatkan keterampilan bahasa anak.
+                        KaPin dirancang untuk membantu anak-anak belajar bahasa Indonesia dengan cara yang
+                        menyenangkan dan interaktif.
+                        Aplikasi ini menggunakan berbagai permainan edukatif untuk meningkatkan keterampilan bahasa
+                        anak.
                     </p>
                 </div>
-                
+
                 <div class="card-hover bg-gradient-to-br from-blue-100 to-blue-200 p-6 rounded-xl">
                     <h3 class="text-xl font-bold mb-4 text-blue-700">🎮 Metode Pembelajaran</h3>
                     <p class="text-gray-700">
-                        Kami menggunakan pendekatan berbasis permainan yang membuat proses belajar menjadi menyenangkan. 
+                        Kami menggunakan pendekatan berbasis permainan yang membuat proses belajar menjadi menyenangkan.
                         Dengan berbagai level dan jenis permainan, anak dapat belajar sambil bermain.
                     </p>
                 </div>
-                
+
                 <div class="card-hover bg-gradient-to-br from-green-100 to-green-200 p-6 rounded-xl">
                     <h3 class="text-xl font-bold mb-4 text-green-700">📚 Materi Pembelajaran</h3>
                     <p class="text-gray-700">
-                        Aplikasi mencakup berbagai kategori kosa kata seperti hewan, alat sekolah, transportasi, 
+                        Aplikasi mencakup berbagai kategori kosa kata seperti hewan, alat sekolah, transportasi,
                         benda di rumah, makanan, keluarga, kata kerja, angka, warna, profesi, dan sayuran.
                     </p>
                 </div>
-                
+
                 <div class="card-hover bg-gradient-to-br from-yellow-100 to-yellow-200 p-6 rounded-xl">
                     <h3 class="text-xl font-bold mb-4 text-yellow-700">🌟 Fitur Unggulan</h3>
                     <ul class="text-gray-700 list-disc pl-5 space-y-2">
@@ -144,11 +172,11 @@
                     </ul>
                 </div>
             </div>
-            
+
             <div class="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-xl p-6 text-white text-center">
                 <h3 class="text-2xl font-bold mb-4">🎉 Bergabunglah dengan Petualangan Belajar!</h3>
                 <p class="text-lg mb-6">
-                    Jadikan proses belajar bahasa Indonesia sebagai petualangan yang menyenangkan bersama LingoFun!
+                    Jadikan proses belajar bahasa Indonesia sebagai petualangan yang menyenangkan bersama KaPin!
                 </p>
                 <a href="index.html" class="btn-warning inline-block px-6 py-3 font-bold rounded-full">
                     Kembali ke Beranda
@@ -158,7 +186,7 @@
     </div>
 
     <footer class="text-center text-gray-500 text-xs py-4">
-        Aplikasi LingoFun V.01<br>
+        Aplikasi KaPin V.01<br>
         By Atik Nilangsari
     </footer>
 
@@ -167,16 +195,16 @@
         function createAnimatedCircles() {
             const background = document.getElementById('animatedBackground');
             const colors = [
-                '#FF6B6B', '#4ECDC4', '#45B7D1', '#FFBE0B', '#FB5607', 
+                '#FF6B6B', '#4ECDC4', '#45B7D1', '#FFBE0B', '#FB5607',
                 '#FF006E', '#8338EC', '#3A86FF', '#38B000', '#9EF01A',
                 '#FF9E00', '#00F5D4', '#9B5DE5', '#F15BB5', '#00BBF9'
             ];
-            
+
             // Create 20 circles with random properties
             for (let i = 0; i < 20; i++) {
                 const circle = document.createElement('div');
                 circle.classList.add('circle');
-                
+
                 // Random properties
                 const size = Math.floor(Math.random() * 120) + 30; // 30-150px
                 const color = colors[Math.floor(Math.random() * colors.length)];
@@ -184,7 +212,7 @@
                 const top = Math.floor(Math.random() * 100); // 0-100%
                 const duration = Math.floor(Math.random() * 25) + 15; // 15-40s
                 const delay = Math.floor(Math.random() * 10); // 0-10s
-                
+
                 // Apply styles
                 circle.style.width = `${size}px`;
                 circle.style.height = `${size}px`;
@@ -193,16 +221,17 @@
                 circle.style.top = `${top}%`;
                 circle.style.animationDuration = `${duration}s`;
                 circle.style.animationDelay = `${delay}s`;
-                
+
                 // Add to background
                 background.appendChild(circle);
             }
         }
-        
+
         // Initialize the animated background when page loads
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             createAnimatedCircles();
         });
     </script>
 </body>
+
 </html>
