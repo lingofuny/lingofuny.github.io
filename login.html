@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>Login Page - KaPin</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
     // Check if user is already logged in and redirect to main app if so
     (function () {
@@ -19,359 +17,492 @@
     })();
   </script>
   <style>
-    @media (max-width: 768px) {
-      .login-container {
-        flex-direction: column;
-      }
-
-      .logo-section,
-      .form-section {
-        width: 100% !important;
-      }
-
-      .divider {
-        width: 100% !important;
-        height: 1px !important;
-      }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .loading {
-      display: none;
-    }
-
-    .success-message {
-      display: none;
-      color: #4CAF50;
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    .error-message {
-      display: none;
-      color: #f44336;
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    .already-logged-in {
-      display: none;
-      color: #2196F3;
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    /* Animated background circles for login page */
-    .animated-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      overflow: hidden;
-    }
-
-    .circle {
-      position: absolute;
-      border-radius: 50%;
-      background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #c2e9fb, #a1c4fd);
-      opacity: 0.7;
-      animation: moveCircle linear infinite;
-    }
-
-    @keyframes moveCircle {
-      0% {
-        transform: translate(0, 0) rotate(0deg);
-      }
-
-      25% {
-        transform: translate(100px, 150px) rotate(90deg);
-      }
-
-      50% {
-        transform: translate(200px, 50px) rotate(180deg);
-      }
-
-      75% {
-        transform: translate(150px, 200px) rotate(270deg);
-      }
-
-      100% {
-        transform: translate(0, 0) rotate(360deg);
-      }
-    }
-
-    /* Circle decorations for form section with blue padding */
-    .form-section {
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #2d1b5e;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
       position: relative;
       overflow: hidden;
     }
 
-    .form-section::before {
-      content: "";
-      position: absolute;
-      width: 100px;
-      height: 100px;
+    /* Animated background blobs */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(173, 216, 230, 0.8), rgba(135, 206, 235, 0.6));
-      top: -30px;
-      right: -30px;
+      background: radial-gradient(circle, rgba(120, 60, 200, 0.5), rgba(80, 30, 160, 0.2));
+      animation: blobFloat 8s ease-in-out infinite;
       z-index: 0;
-      box-shadow: 0 0 20px rgba(173, 216, 230, 0.7);
     }
 
-    .form-section::after {
-      content: "";
-      position: absolute;
-      width: 70px;
-      height: 70px;
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -80px;
+      right: -80px;
+      width: 250px;
+      height: 250px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(135, 206, 250, 0.8), rgba(30, 144, 255, 0.6));
-      bottom: -25px;
-      left: 30px;
+      background: radial-gradient(circle, rgba(100, 50, 180, 0.4), rgba(60, 20, 130, 0.2));
+      animation: blobFloat 10s ease-in-out infinite reverse;
       z-index: 0;
-      box-shadow: 0 0 15px rgba(135, 206, 250, 0.7);
     }
 
-    .form-section .small-circle {
-      position: absolute;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 191, 255, 0.8), rgba(0, 0, 255, 0.6));
-      z-index: 0;
-      box-shadow: 0 0 10px rgba(0, 191, 255, 0.7);
+    @keyframes blobFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
     }
 
-    .form-section .circle-1 {
-      top: 20px;
-      left: 20px;
-    }
-
-    .form-section .circle-2 {
-      bottom: 20px;
-      right: 20px;
-    }
-
-    .form-content {
+    /* Main login card */
+    .login-wrapper {
+      width: 100%;
+      max-width: 820px;
       position: relative;
       z-index: 1;
     }
 
-    /* Additional aesthetic circle decorations */
+    .login-card {
+      background: transparent;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    /* LEFT SECTION - Logo */
     .logo-section {
+      width: 42%;
+      background: linear-gradient(145deg, #6a3db8 0%, #5230a0 50%, #3d2080 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 30px;
       position: relative;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
-    .logo-circle {
+    .logo-section::before {
+      content: '';
       position: absolute;
-      border-radius: 50%;
-      z-index: 0;
-    }
-
-    .logo-circle.large {
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(circle, rgba(255, 215, 0, 0.4), rgba(255, 165, 0, 0.2));
       top: -40px;
       right: -40px;
-      box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
     }
 
-    .logo-circle.medium {
-      width: 80px;
-      height: 80px;
-      background: radial-gradient(circle, rgba(50, 205, 50, 0.4), rgba(34, 139, 34, 0.2));
-      bottom: -30px;
-      left: 20px;
-      box-shadow: 0 0 20px rgba(50, 205, 50, 0.5);
-    }
-
-    .logo-circle.small {
-      width: 50px;
-      height: 50px;
-      background: radial-gradient(circle, rgba(0, 191, 255, 0.4), rgba(30, 144, 255, 0.2));
-      top: 20px;
-      left: 20px;
-      box-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+    .logo-section::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      left: -50px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
     }
 
     .logo-content {
       position: relative;
       z-index: 1;
+      text-align: center;
     }
 
-    /* Floating animation for logo circles */
-    @keyframes float {
-      0% {
-        transform: translateY(0) rotate(0deg);
+    .logo-icon {
+      font-size: 70px;
+      display: block;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.3));
+      animation: iconBounce 3s ease-in-out infinite;
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .app-title {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .app-subtitle {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f5c518;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+    }
+
+    .title-divider {
+      width: 50px;
+      height: 3px;
+      background: #f5c518;
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+
+    /* RIGHT SECTION - Form */
+    .form-section {
+      flex: 1;
+      background: #1e1535;
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .form-title-divider {
+      width: 45px;
+      height: 3px;
+      background: #f5c518;
+      border-radius: 2px;
+      margin: 0 auto 32px auto;
+    }
+
+    /* Input fields */
+    .input-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 15px 50px 15px 20px;
+      border-radius: 12px;
+      background: #2d2448;
+      border: 1.5px solid rgba(255,255,255,0.08);
+      color: #cccccc;
+      font-size: 0.95rem;
+      font-family: 'Nunito', sans-serif;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input::placeholder {
+      color: #888888;
+    }
+
+    .input-group input:focus {
+      border-color: #7c52d0;
+      background: #332a55;
+      box-shadow: 0 0 0 3px rgba(124, 82, 208, 0.2);
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      background: #3d3060;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaaaaa;
+      font-size: 0.85rem;
+    }
+
+    /* Remember me */
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .remember-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      accent-color: #7c52d0;
+      flex-shrink: 0;
+    }
+
+    .remember-row label {
+      color: #cccccc;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Login button */
+    .login-btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      background: #f5c518;
+      border: none;
+      color: #1a0f3a;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Nunito', sans-serif;
+      box-shadow: 0 6px 20px rgba(245, 197, 24, 0.35);
+    }
+
+    .login-btn:hover {
+      background: #ffd700;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(245, 197, 24, 0.5);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(245, 197, 24, 0.3);
+    }
+
+    /* Status messages */
+    .loading {
+      display: none;
+      color: #cccccc;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    .success-message {
+      display: none;
+      color: #4ade80;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .error-message {
+      display: none;
+      color: #f87171;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .already-logged-in {
+      display: none;
+      color: #60a5fa;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Footer text */
+    .footer-text {
+      text-align: center;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.75rem;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+
+    /* ===================== */
+    /* MOBILE RESPONSIVE     */
+    /* ===================== */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+        align-items: flex-start;
+        padding-top: 30px;
       }
 
-      50% {
-        transform: translateY(-10px) rotate(180deg);
+      .login-wrapper {
+        max-width: 100%;
       }
 
-      100% {
-        transform: translateY(0) rotate(360deg);
+      .login-card {
+        flex-direction: column;
+        border-radius: 20px;
+      }
+
+      /* Mobile: Logo section on top */
+      .logo-section {
+        width: 100%;
+        padding: 36px 24px 30px;
+        border-radius: 0;
+      }
+
+      .logo-icon {
+        font-size: 56px;
+        margin-bottom: 10px;
+      }
+
+      .app-title {
+        font-size: 2.4rem;
+      }
+
+      /* Mobile: Form section below */
+      .form-section {
+        padding: 36px 24px 36px;
+        border-radius: 0;
+      }
+
+      .form-title {
+        font-size: 1.4rem;
+      }
+
+      .form-title-divider {
+        margin-bottom: 24px;
+      }
+
+      .input-group input {
+        padding: 13px 48px 13px 18px;
+        font-size: 0.9rem;
+      }
+
+      .login-btn {
+        padding: 14px;
+        font-size: 0.95rem;
       }
     }
 
-    .logo-circle.large {
-      animation: float 8s ease-in-out infinite;
-    }
-
-    .logo-circle.medium {
-      animation: float 6s ease-in-out infinite;
-    }
-
-    .logo-circle.small {
-      animation: float 4s ease-in-out infinite;
+    @media (max-width: 400px) {
+      .app-title {
+        font-size: 2rem;
+      }
     }
   </style>
 </head>
 
-<body class="bg-gray-100 flex items-center justify-center h-screen p-4">
-  <!-- Animated Background Elements -->
-  <div class="animated-bg" id="animatedBackground"></div>
+<body>
+  <div class="login-wrapper">
+    <div class="login-card">
 
-  <div class="w-full max-w-4xl mx-auto">
-    <div class="bg-blue-800 shadow-lg rounded-lg overflow-hidden">
-      <div class="flex login-container flex-col md:flex-row">
-        <div class="w-full md:w-1/2 p-6 sm:p-12 flex flex-col justify-center items-center bg-blue-800 logo-section"
-          style="background: linear-gradient(135deg, #3b5998 0%, #2b3d6f 100%);">
-          <!-- Additional aesthetic circle decorations -->
-          <div class="logo-circle large"></div>
-          <div class="logo-circle medium"></div>
-          <div class="logo-circle small"></div>
-
-          <div class="logo-content">
-            <div class="text-center">
-              <span class="material-icons text-yellow-400" style="font-size: 4rem;">android</span>
-              <p class="text-white text-lg mt-4">Masukan Nama Lengkap Dan Kelas</p>
-            </div>
-          </div>
-        </div>
-        <div class="w-full h-1 md:h-auto md:w-px bg-white/25 divider"></div>
-        <div class="w-full md:w-1/2 p-6 sm:p-12 bg-blue-800 form-section"
-          style="background: linear-gradient(135deg, #3b5998 0%, #2b3d6f 100%);">
-          <!-- Circle decorations -->
-          <div class="small-circle circle-1"></div>
-          <div class="small-circle circle-2"></div>
-
-          <div class="form-content">
-            <div class="text-center mb-8">
-              <span class="material-icons text-yellow-400" style="font-size: 3rem;">school</span>
-              <h2 class="text-white text-2xl font-bold mt-2">USER LOGIN</h2>
-            </div>
-            <form id="loginForm">
-              <div class="mb-4 relative">
-                <input id="namaLengkap"
-                  class="w-full px-4 py-3 rounded-md bg-white/90 text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
-                  placeholder="Nama Lengkap" type="text" required />
-                <span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">person</span>
-              </div>
-              <div class="mb-4 relative">
-                <input id="kelas"
-                  class="w-full px-4 py-3 rounded-md bg-white/90 text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
-                  placeholder="Kelas" type="text" required />
-                <span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">class</span>
-              </div>
-              <div class="flex items-center justify-between mb-6">
-                <label class="flex items-center text-white text-sm">
-                  <input
-                    class="form-checkbox h-4 w-4 text-yellow-400 bg-gray-700 border-gray-600 rounded focus:ring-yellow-500"
-                    type="checkbox" />
-                  <span class="ml-2">Remember me</span>
-                </label>
-              </div>
-              <button
-                class="w-full bg-yellow-400 text-blue-900 font-bold py-3 px-4 rounded-md hover:bg-yellow-500 transition duration-300"
-                type="submit">LOGIN</button>
-              <div class="loading" id="loading">
-                <p class="text-white text-center mt-4">Memproses login...</p>
-              </div>
-              <div class="success-message" id="successMessage">
-                <p>Login berhasil! Mengarahkan ke aplikasi...</p>
-              </div>
-              <div class="error-message" id="errorMessage">
-                <p>Terjadi kesalahan. Silakan coba lagi.</p>
-              </div>
-              <div class="already-logged-in" id="alreadyLoggedIn">
-                <p>Anda sudah login! Mengarahkan ke aplikasi...</p>
-              </div>
-            </form>
-          </div>
+      <!-- LEFT / TOP: Logo Section -->
+      <div class="logo-section">
+        <div class="logo-content">
+          <span class="logo-icon">🎮</span>
+          <div class="app-title">KAPiN</div>
+          <div class="app-subtitle">(Kata Pintar)</div>
+          <div class="title-divider"></div>
         </div>
       </div>
+
+      <!-- RIGHT / BOTTOM: Form Section -->
+      <div class="form-section">
+        <h2 class="form-title">USER LOGIN</h2>
+        <div class="form-title-divider"></div>
+
+        <form id="loginForm">
+          <!-- Nama Lengkap -->
+          <div class="input-group">
+            <input
+              id="namaLengkap"
+              type="text"
+              placeholder="Nama Lengkap"
+              required
+              autocomplete="off"
+            />
+            <div class="input-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Kelas -->
+          <div class="input-group">
+            <input
+              id="kelas"
+              type="text"
+              placeholder="Kelas"
+              required
+              autocomplete="off"
+            />
+            <div class="input-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Remember me -->
+          <div class="remember-row">
+            <input type="checkbox" id="rememberMe" />
+            <label for="rememberMe">Remember me</label>
+          </div>
+
+          <!-- Submit -->
+          <button class="login-btn" type="submit">LOGIN</button>
+
+          <!-- Status messages -->
+          <div class="loading" id="loading">
+            <p>Memproses login...</p>
+          </div>
+          <div class="success-message" id="successMessage">
+            <p>Login berhasil! Mengarahkan ke aplikasi...</p>
+          </div>
+          <div class="error-message" id="errorMessage">
+            <p>Terjadi kesalahan. Silakan coba lagi.</p>
+          </div>
+          <div class="already-logged-in" id="alreadyLoggedIn">
+            <p>Anda sudah login! Mengarahkan ke aplikasi...</p>
+          </div>
+        </form>
+      </div>
+
     </div>
-    <p class="text-center text-gray-500 text-xs mt-4">
+    <p class="footer-text">
       Aplikasi KaPin V.01<br>
       By Atik Nilangsari
     </p>
   </div>
 
   <script>
-    // Function to create animated background circles
-    function createAnimatedCircles() {
-      const animatedBg = document.getElementById('animatedBackground');
-      const colors = [
-        'rgba(255, 154, 158, 0.7)', // pink
-        'rgba(250, 208, 196, 0.7)', // peach
-        'rgba(251, 194, 235, 0.7)', // light pink
-        'rgba(166, 193, 238, 0.7)', // light blue
-        'rgba(194, 233, 251, 0.7)', // sky blue
-        'rgba(161, 196, 253, 0.7)'  // lavender
-      ];
-
-      for (let i = 0; i < 15; i++) {
-        const circle = document.createElement('div');
-        circle.classList.add('circle');
-
-        // Random properties
-        const size = Math.random() * 100 + 20;
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        const left = Math.random() * 100;
-        const top = Math.random() * 100;
-        const duration = Math.random() * 20 + 10;
-
-        circle.style.width = `${size}px`;
-        circle.style.height = `${size}px`;
-        circle.style.background = color;
-        circle.style.left = `${left}%`;
-        circle.style.top = `${top}%`;
-        circle.style.animationDuration = `${duration}s`;
-        circle.style.animationDirection = Math.random() > 0.5 ? 'normal' : 'reverse';
-
-        animatedBg.appendChild(circle);
-      }
-    }
-
-    // Initialize animated background when page loads
-    document.addEventListener('DOMContentLoaded', function () {
-      createAnimatedCircles();
-    });
-
     // Function to speak text using Web Speech API with female Indonesian voice
     function speakText(text) {
-      // Check if speech synthesis is supported
       if ('speechSynthesis' in window) {
-        // Function to speak with Indonesian female voice
         function speakWithVoice() {
-          // Get all available voices
           const voices = speechSynthesis.getVoices();
           let indonesianFemaleVoice = null;
 
-          // Try to find a female Indonesian voice
-          // Priority order: Indonesian language, female gender, Google voices
           const preferredVoices = voices.filter(voice => {
             return (
-              // Check for Indonesian language codes
               (voice.lang.startsWith('id') ||
                 voice.lang.includes('ID') ||
                 voice.name.includes('Indonesian') ||
                 voice.name.includes('Bahasa')) &&
-              // Check for female indicators
               (voice.name.includes('Female') ||
                 voice.name.includes('Perempuan') ||
                 voice.gender === 'female' ||
@@ -379,70 +510,51 @@
             );
           });
 
-          // Sort voices to prioritize Indonesian female voices
           preferredVoices.sort((a, b) => {
-            // Prioritize Indonesian language
             const aIsIndonesian = a.lang.startsWith('id') || a.lang.includes('ID') || a.name.includes('Indonesian') || a.name.includes('Bahasa');
             const bIsIndonesian = b.lang.startsWith('id') || b.lang.includes('ID') || b.name.includes('Indonesian') || b.name.includes('Bahasa');
-
             if (aIsIndonesian && !bIsIndonesian) return -1;
             if (!aIsIndonesian && bIsIndonesian) return 1;
 
-            // Prioritize female voices
             const aIsFemale = a.name.includes('Female') || a.name.includes('Perempuan') || a.gender === 'female';
             const bIsFemale = b.name.includes('Female') || b.name.includes('Perempuan') || b.gender === 'female';
-
             if (aIsFemale && !bIsFemale) return -1;
             if (!aIsFemale && bIsFemale) return 1;
 
-            // Prioritize Google voices
             const aIsGoogle = a.name.includes('Google');
             const bIsGoogle = b.name.includes('Google');
-
             if (aIsGoogle && !bIsGoogle) return -1;
             if (!aIsGoogle && bIsGoogle) return 1;
 
             return 0;
           });
 
-          // Select the best voice
           if (preferredVoices.length > 0) {
             indonesianFemaleVoice = preferredVoices[0];
           }
 
-          // Create speech utterance
           const utterance = new SpeechSynthesisUtterance(text);
           utterance.lang = 'id-ID';
-          utterance.rate = 0.9; // Slightly slower for better clarity
-          utterance.pitch = 1.2; // Slightly higher pitch for a more female-like voice
+          utterance.rate = 0.9;
+          utterance.pitch = 1.2;
           utterance.volume = 1.0;
 
-          // Use Indonesian female voice if available
           if (indonesianFemaleVoice) {
             utterance.voice = indonesianFemaleVoice;
-            console.log('Using voice:', indonesianFemaleVoice.name);
-          } else {
-            console.warn('No Indonesian female voice found, using default voice');
           }
 
-          // Speak the text
           speechSynthesis.speak(utterance);
         }
 
-        // Check if voices are already loaded
         if (speechSynthesis.getVoices().length > 0) {
           speakWithVoice();
         } else {
-          // Wait for voices to be loaded
           if (speechSynthesis.onvoiceschanged !== undefined) {
             speechSynthesis.onvoiceschanged = speakWithVoice;
           } else {
-            // Fallback: try after a short delay
             setTimeout(speakWithVoice, 500);
           }
         }
-      } else {
-        console.error('Web Speech API is not supported in this browser.');
       }
     }
 
@@ -450,7 +562,6 @@
     document.addEventListener('DOMContentLoaded', function () {
       const userProfile = localStorage.getItem('userProfile');
       if (userProfile) {
-        // User is already logged in, redirect to main app
         document.getElementById('alreadyLoggedIn').style.display = 'block';
         setTimeout(() => {
           window.location.href = 'index.html';
@@ -514,7 +625,6 @@
             };
             localStorage.setItem(`userProgress_${profileKey}`, JSON.stringify(newUserProgress));
           }
-          // For returning users, we don't need to do anything - their data is already saved
 
           // Store current user profile
           localStorage.setItem('userProfile', JSON.stringify({
@@ -523,7 +633,7 @@
             profileKey: profileKey
           }));
 
-          // Show success message with enhanced indicator
+          // Show success message
           const successMessage = document.getElementById('successMessage');
           successMessage.innerHTML = '<p>Login berhasil! Mengarahkan ke aplikasi...</p>';
           successMessage.style.display = 'block';
